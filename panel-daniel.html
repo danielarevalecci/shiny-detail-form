@@ -357,6 +357,9 @@ main{max-width:760px;margin:0 auto;padding:20px;}
 const SHEETS_URL='https://script.google.com/macros/s/AKfycbwE9v3w5n_CjRu9E0FshcIjf_c5RfCJrklg4UTye-AvnWj2pN9SImjOq_3V94vMvj4L/exec';
 let allRecordsCache=[];
 let cachedEmployees=[];
+// Días de descanso / falta / vacaciones (se guardan en la pestaña "Descansos" del Sheet)
+let daysOffMap={}; // 'Empleado|AAAA-MM-DD' -> 'Descanso'|'Falta'|'Vacaciones'
+let daysOffOk=false;
 let calYear, calMonth;
 let customRange=null; // {start:Date, end:Date} cuando el usuario elige fechas propias
 
@@ -389,10 +392,12 @@ showDashboard();
 
 async function load(){
 try{
-const [cfgRes,histRes]=await Promise.all([
+const [cfgRes,histRes,offRes]=await Promise.all([
 fetch(SHEETS_URL+'?action=config').then(r=>r.json()),
-fetch(SHEETS_URL+'?action=history').then(r=>r.json())
+fetch(SHEETS_URL+'?action=history').then(r=>r.json()),
+fetch(SHEETS_URL+'?action=daysoff').then(r=>r.json()).catch(()=>null)
 ]);
+if(offRes&&Array.isArray(offRes.items)){daysOffMap={};offRes.items.forEach(i=>{daysOffMap[i.employee+'|'+i.date]=i.type;});daysOffOk=true;}
 const employees=cfgRes.employees||[];
 const records=histRes.records||[];
 allRecordsCache=records;
@@ -654,15 +659,16 @@ return lk&&diffDays(lk,todayK)<=31;
 const idleInfo=e=>{
 const lk=lastKeyOf(e);
 if(!lk)return {n:null,txt:'Nunca ha registrado carros',lvl:'red'};
-const n=diffDays(lk,todayK);
+let n=0,m=0;
+for(let k=addDays(lk,1);k<=todayK;k=addDays(k,1)){if(daysOffMap[e+'|'+k])m++;else n++;}
 if(n<2)return null;
-return {n,txt:`Sin carros registrados hace ${n} días (último: ${labDay(lk,{weekday:'short',day:'numeric',month:'short'})})`,lvl:n>=4?'red':'amber'};
+return {n,txt:`Sin carros registrados hace ${n} días (último: ${labDay(lk,{weekday:'short',day:'numeric',month:'short'})})`+(m?` · sin contar ${m} día${m>1?'s':''} marcado${m>1?'s':''} (descanso/falta/vacaciones)`:''),lvl:n>=4?'red':'amber'};
 };
 const idleBadge=e=>{const i=idleInfo(e);return i?`<div class="idle-${i.lvl}">⚠️ ${i.txt}</div>`:'';};
 
 // ── Resumen por empleado: Hoy / Semana / Mes ──
 const rows=allEmpNames.map(e=>{
-const r={e,hoy:0,sem:0,mes:0,cHoy:0,cSem:0,cMes:0,dMes:0,rngHoy:''};
+const r={e,hoy:0,sem:0,mes:0,cHoy:0,cSem:0,cMes:0,dMes:0,rngHoy:'',dOff:Object.keys(daysOffMap).filter(x=>x.startsWith(e+'|'+monthPrefix)&&daysOffMap[x]==='Descanso').length};
 Object.entries(days[e]||{}).forEach(([k,x])=>{
 const h=hrs(x);
 if(k.startsWith(monthPrefix)){r.mes+=h;r.cMes+=x.n;r.dMes++;}
@@ -677,7 +683,7 @@ const mesName=nowD.toLocaleDateString('es-MX',{month:'long',timeZone:TZ});
 const cell=(h,sub)=>`<div class="hrs-big2">${fmt(h)}</div><div class="hrs-sub">${sub}</div>`;
 let h=`<div class="hrs-legend"><b>Horas</b> = de que lavan el <b>primer carro</b> a que terminan el <b>último</b> del día (hora Dallas). Un día con un solo carro cuenta 0h.</div>
 <table class="hrs-tbl"><tr><th>Empleado</th><th>Hoy</th><th>Semana</th><th>${mesName}</th><th>Días</th></tr>`+
-rows.map(r=>`<tr><td>${r.e}${idleBadge(r.e)}</td><td>${cell(r.hoy,r.cHoy?r.rngHoy:'—')}</td><td>${cell(r.sem,r.cSem+' carros')}</td><td>${cell(r.mes,r.cMes+' carros')}</td><td>${r.dMes}</td></tr>`).join('')+'</table>';
+rows.map(r=>`<tr><td>${r.e}${idleBadge(r.e)}</td><td>${cell(r.hoy,r.cHoy?r.rngHoy:'—')}</td><td>${cell(r.sem,r.cSem+' carros')}</td><td>${cell(r.mes,r.cMes+' carros')}</td><td>${r.dMes}${r.dOff?`<div class="hrs-sub">${r.dOff} desc.</div>`:''}</td></tr>`).join('')+'</table>';
 
 // ── Reporte semanal por empleado (lunes a domingo, con navegación) ──
 const wkStart=addDays(mon,hrsWeekOff*7), wkEnd=addDays(wkStart,6);
@@ -693,25 +699,27 @@ const avgFirst=act.reduce((a,x)=>a+minsOfDay(x.first),0)/act.length;
 const avgLast=act.reduce((a,x)=>a+minsOfDay(x.last),0)/act.length;
 return {e,ds,tot,cars,nd:act.length,avgFirst,avgLast,avgH:withSpan.length?withSpan.reduce((a,x)=>a+hrs(x),0)/withSpan.length:0};
 }).sort((a,b)=>b.tot-a.tot);
+const offSummary=(e,keys)=>{const c={Descanso:0,Falta:0,Vacaciones:0};keys.forEach(k=>{const t=daysOffMap[e+'|'+k];if(t)c[t]++;});const p=[];if(c.Descanso)p.push(`<span><b>${c.Descanso}</b> descanso${c.Descanso>1?'s':''}</span>`);if(c.Falta)p.push(`<span><b>${c.Falta}</b> falta${c.Falta>1?'s':''}</span>`);if(c.Vacaciones)p.push(`<span><b>${c.Vacaciones}</b> vacaciones</span>`);return p.join('');};
 const wkTitle=labDay(wkStart,{day:'numeric',month:'short'})+' – '+labDay(wkEnd,{day:'numeric',month:'short'});
 h+=`<div class="wk-nav"><button onclick="setHoursWeek(-1)">‹</button><div class="wk-title">Reporte semanal · ${wkTitle}${hrsWeekOff===0?' <span class="wk-now">en curso</span>':''}</div><button onclick="setHoursWeek(1)" ${hrsWeekOff===0?'disabled':''}>›</button></div>`;
 if(!empWk.length){
 h+='<div class="empty-state" style="padding:14px 0;">Sin empleados.</div>';
 }else{
 h+=empWk.map(w=>{
-if(w.empty){
-return `<div class="wk-card"><div class="wk-head"><b>${w.e}</b><span class="wk-tot" style="color:var(--muted);">0h</span></div><div class="wk-kpis"><span>Sin carros esta semana</span></div>${idleBadge(w.e)||''}</div>`;
-}
 const dayRows=wkKeys.map((k,i)=>{
 const x=w.ds[i];
 const lab=labDay(k,{weekday:'short',day:'numeric'});
-if(!x)return `<tr class="wk-off"><td>${lab}</td><td colspan="4">—</td></tr>`;
+if(!x){
+const t=daysOffMap[w.e+'|'+k];
+const chip=t?`<span class="off-chip off-${t}">${t==='Descanso'?'😴 Descanso':t==='Falta'?'❌ Falta':'🌴 Vacaciones'}</span>`:'<span class="off-add">— marcar</span>';
+return `<tr class="wk-off"><td>${lab}</td><td colspan="4" class="wk-pick" onclick="pickDayOff('${w.e}','${k}')">${chip}</td></tr>`;
+}
 return `<tr><td>${lab}</td><td>${hm(x.first)}</td><td>${hm(x.last)}</td><td class="wk-h">${fmt(hrs(x))}</td><td>${x.n}</td></tr>`;
 }).join('');
 return `<div class="wk-card">
-<div class="wk-head"><b>${w.e}</b><span class="wk-tot">${fmt(w.tot)}</span></div>
+<div class="wk-head"><b>${w.e}</b><span class="wk-tot"${w.empty?' style="color:var(--muted);"':''}>${fmt(w.tot)}</span></div>
 ${idleBadge(w.e)}
-<div class="wk-kpis"><span><b>${w.nd}</b> días</span><span><b>${w.cars}</b> carros</span><span><b>${fmt(w.avgH)}</b> prom./día</span><span>Arranca ~<b>${fmtMin(w.avgFirst)}</b></span><span>Termina ~<b>${fmtMin(w.avgLast)}</b></span></div>
+<div class="wk-kpis">${w.empty?'<span>Sin carros esta semana</span>':`<span><b>${w.nd}</b> días</span><span><b>${w.cars}</b> carros</span><span><b>${fmt(w.avgH)}</b> prom./día</span><span>Arranca ~<b>${fmtMin(w.avgFirst)}</b></span><span>Termina ~<b>${fmtMin(w.avgLast)}</b></span>`}${offSummary(w.e,wkKeys)}</div>
 <table class="wk-tbl"><tr><th>Día</th><th>1er carro</th><th>Último</th><th>Horas</th><th>Carros</th></tr>${dayRows}</table>
 </div>`;
 }).join('');
@@ -1150,7 +1158,63 @@ ${rows}
 .rpt-go button.alt{background:#fff;color:var(--text);border:1.5px solid var(--text);}
 .rpt-go button:disabled{opacity:.5;}
 #rptMsg{font-size:12px;font-weight:700;margin-top:10px;min-height:16px;color:var(--muted);}
+
+.off-add{color:#b5b1a9;font-weight:700;}
+.wk-pick{text-align:left!important;cursor:pointer;}
+.off-chip{display:inline-block;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:800;}
+.off-Descanso{background:#e8f1ff;color:#1d4e9e;}
+.off-Falta{background:#fcebeb;color:#a32d2d;}
+.off-Vacaciones{background:#e6f7ec;color:#17692f;}
+#offOverlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:210;align-items:flex-end;justify-content:center;}
+#offOverlay.on{display:flex;}
+.off-card{background:#fff;width:100%;max-width:420px;border-radius:20px 20px 0 0;padding:18px 16px 22px;}
+@media(min-width:600px){#offOverlay{align-items:center}.off-card{border-radius:20px;}}
+.off-card h3{font-size:16px;font-weight:900;margin-bottom:2px;}
+.off-card p{font-size:12px;color:var(--muted);font-weight:700;margin-bottom:12px;}
+.off-card button{display:block;width:100%;text-align:left;border:1.5px solid var(--border);background:#fff;border-radius:12px;padding:13px 14px;margin-top:8px;font:800 14px 'Nunito',sans-serif;cursor:pointer;}
+.off-card button.cur{border-color:var(--text);background:#f5f4f0;}
+.off-card button.clr{color:var(--muted);border-style:dashed;}
 </style>
+<div id="offOverlay" onclick="if(event.target===this)closeOff()"><div class="off-card">
+<h3 id="offWho"></h3><p id="offDay"></p>
+<button data-t="Descanso" onclick="setDayOff('Descanso')">😴 Descanso</button>
+<button data-t="Falta" onclick="setDayOff('Falta')">❌ Falta</button>
+<button data-t="Vacaciones" onclick="setDayOff('Vacaciones')">🌴 Vacaciones / permiso</button>
+<button class="clr" data-t="" onclick="setDayOff('')">Quitar marca</button>
+<div id="offMsg" style="font-size:12px;font-weight:700;margin-top:10px;min-height:14px;color:var(--muted);"></div>
+</div></div>
+<script>
+let offTarget=null;
+function pickDayOff(emp,k){
+ if(!daysOffOk){alert('Para marcar descansos hay que actualizar el Code.gs en Apps Script (nueva versión). Mientras tanto no se puede guardar.');return;}
+ offTarget={emp,k};
+ const cur=daysOffMap[emp+'|'+k]||'';
+ document.getElementById('offWho').textContent=emp;
+ const [y,m,d]=k.split('-').map(Number);
+ document.getElementById('offDay').textContent=new Date(Date.UTC(y,m-1,d,12)).toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'});
+ document.getElementById('offMsg').textContent='';
+ document.querySelectorAll('#offOverlay button').forEach(b=>b.classList.toggle('cur',b.dataset.t===cur&&cur!==''));
+ document.getElementById('offOverlay').classList.add('on');
+}
+function closeOff(){document.getElementById('offOverlay').classList.remove('on');offTarget=null;}
+async function setDayOff(status){
+ if(!offTarget)return;
+ const {emp,k}=offTarget, key=emp+'|'+k, prev=daysOffMap[key];
+ if(status)daysOffMap[key]=status;else delete daysOffMap[key];
+ renderHours(allRecordsCache);
+ document.getElementById('offMsg').textContent='Guardando…';
+ try{
+  const res=await fetch(SHEETS_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'dayoff',employee:emp,date:k,status:status})});
+  const d=await res.json();
+  if(!d.success)throw new Error(d.error||'error');
+  closeOff();
+ }catch(e){
+  if(prev)daysOffMap[key]=prev;else delete daysOffMap[key];
+  renderHours(allRecordsCache);
+  document.getElementById('offMsg').textContent='No se pudo guardar. Intenta de nuevo.';
+ }
+}
+</script>
 <div id="rptOverlay" onclick="if(event.target===this)closeReport()">
 <div class="rpt-card">
 <div class="rpt-h"><b>📄 Descargar reporte</b><button class="rpt-x" onclick="closeReport()">×</button></div>
@@ -1253,7 +1317,12 @@ function compute(from,to,emps){
   const D=days[e]||{},ks=Object.keys(D).sort();
   let h=0,n=0,v=0,s=0,f=0;
   ks.forEach(k=>{const x=D[k];h+=(x.last-x.first)/3600000;n+=x.n;v+=x.total;s+=minsOf(x.first);f+=minsOf(x.last);});
-  return {e,ks,D,dias:ks.length,h,n,v,avg:ks.length?h/ks.length:0,ini:ks.length?s/ks.length:null,fin:ks.length?f/ks.length:null};
+  const offs=Object.keys(daysOffMap).filter(x=>x.startsWith(e+'|')).map(x=>[x.slice(e.length+1),daysOffMap[x]]).filter(o=>o[0]>=from&&o[0]<=to).sort();
+  const oc={Descanso:0,Falta:0,Vacaciones:0};offs.forEach(o=>oc[o[1]]++);
+  const offTxt=[oc.Descanso?oc.Descanso+' desc.':'',oc.Falta?oc.Falta+' falta'+(oc.Falta>1?'s':''):'',oc.Vacaciones?oc.Vacaciones+' vac.':''].filter(Boolean).join(' · ')||'—';
+  const items=[...new Set([...ks,...offs.map(o=>o[0])])].sort();
+  const offOf={};offs.forEach(o=>offOf[o[0]]=o[1]);
+  return {e,ks,D,offs,offTxt,items,offOf,dias:ks.length,h,n,v,avg:ks.length?h/ks.length:0,ini:ks.length?s/ks.length:null,fin:ks.length?f/ks.length:null};
  });
  return {rows,recs};
 }
@@ -1341,12 +1410,12 @@ function makePdf(c){
  const note=txt=>{doc.setFont('helvetica','italic');doc.setFontSize(8);doc.setTextColor(...GRAY);const l=doc.splitTextToSize(txt,W-2*M);doc.text(l,M,y-12);y+=l.length*9-2;};
  if(c.o.res){
   section('Resumen por empleado');
-  const body=rows.map(r=>[r.e,r.dias,r.n,fmtH(r.h),fmtH(r.avg),r.ini==null?'—':clock(r.ini),r.fin==null?'—':clock(r.fin)]);
-  body.push(['TOTAL',t.d,t.n,fmtH(t.h),'','','']);
-  tbl(['Empleado','Días','Carros','Horas','Prom./día','Arranca (prom.)','Termina (prom.)'],body,{
-   columnStyles:{1:{halign:'right'},2:{halign:'right'},3:{halign:'right',fontStyle:'bold'},4:{halign:'right'},5:{halign:'right'},6:{halign:'right'}},
+  const body=rows.map(r=>[r.e,r.dias,r.offTxt,r.n,fmtH(r.h),fmtH(r.avg),r.ini==null?'—':clock(r.ini),r.fin==null?'—':clock(r.fin)]);
+  body.push(['TOTAL',t.d,'',t.n,fmtH(t.h),'','','']);
+  tbl(['Empleado','Días','Descansos','Carros','Horas','Prom./día','Arranca','Termina'],body,{
+   columnStyles:{1:{halign:'right'},2:{halign:'left'},3:{halign:'right'},4:{halign:'right',fontStyle:'bold'},5:{halign:'right'},6:{halign:'right'},7:{halign:'right'}},
    didParseCell:d=>{if(d.section==='body'&&d.row.index===body.length-1){d.cell.styles.fontStyle='bold';d.cell.styles.fillColor=[232,230,224];}
-    if(d.section==='head'&&d.column.index>0)d.cell.styles.halign='right';}
+    if(d.section==='head'&&d.column.index>0&&d.column.index!==2)d.cell.styles.halign='right';}
   });
   note(NOTE);
  }
@@ -1354,8 +1423,11 @@ function makePdf(c){
   section('Horarios diarios (1er carro a último carro)');
   const body=[],meta=[];
   rows.forEach(r=>{
-   if(!r.ks.length){body.push([r.e,'Sin carros en el periodo','','','','']);meta.push('empty');return;}
-   r.ks.forEach((k,i)=>{const x=r.D[k];body.push([i?'':r.e,lab(k,{weekday:'short',day:'numeric',month:'short'}),hm(x.first),hm(x.last),fmtH((x.last-x.first)/3600000),x.n]);meta.push('row');});
+   if(!r.items.length){body.push([r.e,'Sin carros en el periodo','','','','']);meta.push('empty');return;}
+   r.items.forEach((k,i)=>{const x=r.D[k],dl=lab(k,{weekday:'short',day:'numeric',month:'short'});
+    if(x){body.push([i?'':r.e,dl,hm(x.first),hm(x.last),fmtH((x.last-x.first)/3600000),x.n]);meta.push('row');}
+    else{body.push([i?'':r.e,dl,{content:r.offOf[k],colSpan:4,styles:{halign:'left',fontStyle:'italic',textColor:[29,78,158]}}]);meta.push('row');}
+   });
    body.push(['','Total '+r.e,'','',fmtH(r.h),r.n]);meta.push('tot');
   });
   tbl(['Empleado','Día','1er carro','Último carro','Horas','Carros'],body,{
@@ -1440,12 +1512,12 @@ async function makeXlsx(c){
  const H='[h]:mm',hv=h=>Math.max(0,h)/24;
  const L='left',R='right';
  // Resumen ejecutivo
- const rs=mk('Resumen',[26,12,12,14,14,18,18],'Resumen por empleado');
+ const rs=mk('Resumen',[26,12,20,12,14,14,18,18],'Resumen por empleado');
  rs.getCell('A3').value=null;
- head(rs,['Empleado','Días','Carros','Horas','Prom./día','Arranca (prom.)','Termina (prom.)'],[L,R,R,R,R,R,R]);
+ head(rs,['Empleado','Días','Descansos','Carros','Horas','Prom./día','Arranca (prom.)','Termina (prom.)'],[L,R,L,R,R,R,R,R]);
  if(c.o.res||!c.o.hor){
-  rows.forEach((r,i)=>{const x=add(rs,[r.e,r.dias,r.n,hv(r.h),hv(r.avg),r.ini==null?'—':clock(r.ini),r.fin==null?'—':clock(r.fin)],[L,R,R,R,R,R,R],{zebra:i%2});x.getCell(4).numFmt=H;x.getCell(5).numFmt=H;x.getCell(4).font={size:10,bold:true};});
-  const x=add(rs,['TOTAL',t.d,t.n,hv(t.h),'','',''],[L,R,R,R,R,R,R],{bold:true,fill:TOT});x.getCell(4).numFmt=H;
+  rows.forEach((r,i)=>{const x=add(rs,[r.e,r.dias,r.offTxt,r.n,hv(r.h),hv(r.avg),r.ini==null?'—':clock(r.ini),r.fin==null?'—':clock(r.fin)],[L,R,L,R,R,R,R,R],{zebra:i%2});x.getCell(5).numFmt=H;x.getCell(6).numFmt=H;x.getCell(5).font={size:10,bold:true};});
+  const x=add(rs,['TOTAL',t.d,'',t.n,hv(t.h),'','',''],[L,R,L,R,R,R,R,R],{bold:true,fill:TOT});x.getCell(5).numFmt=H;
   rs.addRow([]);const nr=rs.addRow([NOTE]);nr.getCell(1).font={italic:true,size:9,color:{argb:'FF6E6A64'}};
   const kr=rs.addRow([]);
  }
@@ -1454,8 +1526,11 @@ async function makeXlsx(c){
   const ws=mk('Horarios diarios',[22,18,14,14,12,10],'Horarios diarios (1er carro → último carro)');
   head(ws,['Empleado','Día','1er carro','Último carro','Horas','Carros'],[L,L,R,R,R,R]);
   rows.forEach(r=>{
-   if(!r.ks.length){add(ws,[r.e,'Sin carros en el periodo','','','',''],[L,L,R,R,R,R]);return;}
-   r.ks.forEach((k,i)=>{const x=r.D[k];const row=add(ws,[r.e,lab(k,{weekday:'short',day:'numeric',month:'short'}),hm(x.first),hm(x.last),hv((x.last-x.first)/3600000),x.n],[L,L,R,R,R,R],{zebra:i%2});row.getCell(5).numFmt=H;});
+   if(!r.items.length){add(ws,[r.e,'Sin carros en el periodo','','','',''],[L,L,R,R,R,R]);return;}
+   r.items.forEach((k,i)=>{const x=r.D[k],dl=lab(k,{weekday:'short',day:'numeric',month:'short'});
+    if(x){const row=add(ws,[r.e,dl,hm(x.first),hm(x.last),hv((x.last-x.first)/3600000),x.n],[L,L,R,R,R,R],{zebra:i%2});row.getCell(5).numFmt=H;}
+    else{const row=add(ws,[r.e,dl,r.offOf[k],'','',''],[L,L,L,R,R,R],{zebra:i%2});row.getCell(3).font={size:10,italic:true,color:{argb:'FF1D4E9E'}};}
+   });
    const tr=add(ws,[r.e,'Total','','',hv(r.h),r.n],[L,L,R,R,R,R],{bold:true,fill:TOT});tr.getCell(5).numFmt=H;
   });
  }
