@@ -711,7 +711,7 @@ const x=w.ds[i];
 const lab=labDay(k,{weekday:'short',day:'numeric'});
 if(!x){
 const t=daysOffMap[w.e+'|'+k];
-const chip=t?`<span class="off-chip off-${t}">${t==='Descanso'?'😴 Descanso':t==='Falta'?'❌ Falta':'🌴 Vacaciones'}</span>`:'<span class="off-add">— marcar</span>';
+const chip=t?`<span class="off-chip off-${t}">${t==='Descanso'?'😴 Descanso':t==='Falta'?'❌ Falta':'🌴 Vacaciones'}</span>`:'<span class="off-add">＋ marcar descanso</span>';
 return `<tr class="wk-off"><td>${lab}</td><td colspan="4" class="wk-pick" onclick="pickDayOff('${w.e}','${k}')">${chip}</td></tr>`;
 }
 return `<tr><td>${lab}</td><td>${hm(x.first)}</td><td>${hm(x.last)}</td><td class="wk-h">${fmt(hrs(x))}</td><td>${x.n}</td></tr>`;
@@ -1159,12 +1159,13 @@ ${rows}
 .rpt-go button:disabled{opacity:.5;}
 #rptMsg{font-size:12px;font-weight:700;margin-top:10px;min-height:16px;color:var(--muted);}
 
-.off-add{color:#b5b1a9;font-weight:700;}
+.off-add{display:inline-block;color:#1d4e9e;background:#eaf2ff;border:1.5px dashed #6a9be0;border-radius:999px;padding:3px 12px;font-size:11px;font-weight:800;}
+.wk-pick:hover .off-add,.wk-pick:active .off-add{background:#d6e6ff;}
 .wk-pick{text-align:left!important;cursor:pointer;}
-.off-chip{display:inline-block;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:800;}
-.off-Descanso{background:#e8f1ff;color:#1d4e9e;}
-.off-Falta{background:#fcebeb;color:#a32d2d;}
-.off-Vacaciones{background:#e6f7ec;color:#17692f;}
+.off-chip{display:inline-block;border-radius:999px;padding:3px 12px;font-size:11px;font-weight:800;}
+.off-Descanso{background:#2f6fdb;color:#fff;}
+.off-Falta{background:#d93a3a;color:#fff;}
+.off-Vacaciones{background:#1f9d55;color:#fff;}
 #offOverlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:210;align-items:flex-end;justify-content:center;}
 #offOverlay.on{display:flex;}
 .off-card{background:#fff;width:100%;max-width:420px;border-radius:20px 20px 0 0;padding:18px 16px 22px;}
