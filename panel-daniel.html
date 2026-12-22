@@ -224,6 +224,23 @@ main{max-width:940px;padding:22px 16px}
 .vw{position:fixed;inset:0;z-index:400;background:#0a1826f2;color:#fff;display:none;flex-direction:column;padding:12px}.vw.on{display:flex}.vw header{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:700}.vw header span{flex:1;min-width:0}.vw button{min-width:50px;min-height:50px;border:0;border-radius:14px;background:#ffffff26;color:#fff;font-size:24px;cursor:pointer}
 .vw-p{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.vw-p.one{grid-template-columns:1fr}.vw figure{margin:0;min-height:0;display:flex;flex-direction:column;gap:6px}.vw figcaption{font-weight:700;border-radius:9px;padding:5px 12px;align-self:center;background:#966848}.vw figcaption.d{background:var(--green)}.vw figcaption.n{background:var(--accent)}.vw img{flex:1;min-height:0;width:100%;object-fit:contain}
 @media(max-width:680px){.lv-g{grid-template-columns:1fr}.lv-g>div{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px}.lv-g p{grid-column:1/-1;text-align:left;margin:6px 0 0}.ph{margin:0}.lv-d{grid-template-columns:1fr 1fr}.lv-h{grid-template-columns:auto minmax(0,1fr)}.lv-h>.go2{display:none}.lv-t{flex-direction:column}.vw-p{grid-template-columns:1fr}.header .live{margin-left:0}.live-feed-row{align-items:flex-start}}
+/* ── Secciones ── */
+.shell{--nb:#fff;max-width:1320px;margin:auto;display:grid;grid-template-columns:172px minmax(0,1fr)}
+main{max-width:none!important;margin:0!important;width:auto!important;padding:22px 20px 50px 6px!important}.xmas main,.xmas .nav{padding-top:40px!important}
+.nav{position:sticky;top:0;align-self:start;padding:22px 14px;display:flex;flex-direction:column;gap:8px}.nav a{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;color:var(--muted);text-decoration:none;font:600 18px Fredoka,Figtree,sans-serif}.nav svg{width:24px;height:24px;flex:none}.nav a.on{background:var(--accent);color:#fff;--nb:#3a76a8}.nav a:focus-visible,.lv button:focus-visible,.mos button:focus-visible{outline:3px solid #ff7a1a;outline-offset:2px}
+.vista[hidden]{display:none}.card,.card .cal-card,.card .chart-wrap,.card .pulse-card{background:#fff}.card{border-radius:24px;box-shadow:var(--shadow);padding:18px;margin-bottom:18px}.card .cal-card,.card .chart-wrap,.card .pulse-card{box-shadow:none;border:0;padding:0;margin:0}.card .section-title{margin-top:0}.card h2,.hero h1{font:600 21px Fredoka,Figtree,sans-serif;margin:0 0 12px;color:var(--text)}
+.g2{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(280px,1fr);gap:18px}.g3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.hero{background:var(--accent);color:#fff;border-radius:26px;padding:20px 24px;margin-bottom:18px;display:flex;flex-wrap:wrap;gap:14px 34px;align-items:center}.hero h1{color:#fff;font-size:34px;line-height:1.05;margin:0 0 4px}.hero p{margin:0;font-size:17px;color:#e6f1fa}.hero>div:first-child{flex:1 1 320px}.hero dl{display:flex;gap:26px;margin:0}.hero dt{font-size:14px;color:#e6f1fa}.hero dd{margin:0;font:600 27px/1.1 Fredoka,sans-serif}
+.tl{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px 10px;align-items:center;font-weight:700;font-size:15px}.tl .ln{position:relative;height:40px;background:var(--bg);border-radius:12px}.tl .ln button{position:absolute;top:5px;bottom:5px;border:0;border-radius:8px;background:var(--accent);cursor:pointer;min-width:7px;padding:0}.tl .ln button.o{background:repeating-linear-gradient(45deg,#f0b93a 0 7px,#f8d684 7px 14px)}.tl .ln button.v{background:#8fb4d0}.tl .hr{position:relative;height:18px;font-size:13px;font-weight:600;color:var(--muted)}.tl .hr span{position:absolute;transform:translateX(-50%);white-space:nowrap}.tl-k{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--muted);margin-top:12px}.tl-k i{display:inline-block;width:16px;height:12px;border-radius:4px;margin-right:6px;background:var(--accent)}
+.mos{display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:14px}.mos button{display:flex;flex-direction:column;justify-content:flex-start;border:0;background:var(--bg);border-radius:18px;overflow:hidden;padding:0;text-align:left;cursor:pointer;color:var(--text);font-size:14px;line-height:1.35}.mos .im{width:100%;flex:none;display:grid;grid-template-columns:1fr 1fr;gap:2px;height:104px;background:#fff}.mos img,.mos .im i{width:100%;height:104px;object-fit:cover;background:#dfe9ef;display:block}.mos .tx{display:block;padding:10px 12px 12px}.mos b{font:600 16px/1.2 Fredoka,sans-serif;display:block}
+.rv{display:block;width:100%;text-align:left;border:0;background:#fdf0d2;color:#5e3500;border-radius:14px;padding:10px 14px;margin-bottom:8px;cursor:pointer;font-size:14px;line-height:1.35}.rv b{display:block;font-size:15px}
+.feed #liveFeed{max-height:330px;overflow:auto}.feed .live-feed-row{font-size:14px}.feed .pace-icon{display:none}
+.md{display:grid;grid-template-columns:minmax(300px,390px) minmax(0,1fr);gap:18px}#lvL{max-height:calc(100vh - 330px);min-height:420px;overflow:auto;padding-right:6px}.lv-i.sel{border-color:var(--accent);background:#eef5fa}#lvDt h2{font-size:25px;margin:0 0 4px}#lvDt .lv-b{border:0;padding:0}#lvDt{min-width:0}
+@media(min-width:900px){.md .lv-h{grid-template-columns:auto minmax(0,1fr);gap:12px}.md .go2{display:none}.md .lv-t img:nth-child(2),.md .lv-t i:nth-child(2){display:none}#lvDt .lv-d{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#empCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;align-items:start}#empCards .emp-card{margin:0}#hoursBox{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px;align-items:start}#hoursBox>*:not(.wk-card){grid-column:1/-1}#hoursBox .wk-card{margin:0}
+.kpi-row{margin-bottom:18px}.kpi-label,.goal-label,.goal-history-label{text-transform:none!important;letter-spacing:0!important;font-size:14px!important}.goal-card{margin-bottom:18px}.goal-dates{font-size:14px;color:#e6f1fa}.goal-history-sub,.gh-legend,.gh-label,.goal-money-label,.compare-bar-label{font-size:13px!important;color:#dbe9f4!important}.goal-delta,.gh-count{font-size:14px}.goal-history-chart{height:120px}.bar-label,.bar-count,.emp-last,.emp-money,.emp-week,.hrs-legend,.wk-kpis{font-size:13px!important}.chart-wrap{height:200px!important;overflow-x:auto}.bar.part{opacity:.45}.hrs-tbl,.wk-tbl{font-size:14px}.hrs-tbl th,.wk-tbl th{font-size:13px;text-transform:none}.hrs-sub{font-size:12px}.rank-name{font-size:16px}.cal-daynum{font-size:12px}.cal-count{font-size:15px}.cal-dow{font-size:13px}
+@media(max-width:1080px){.g2,.g3{grid-template-columns:minmax(0,1fr);gap:0}.g2>div:nth-child(2){display:block}}
+@media(max-width:899px){.shell{display:block}main{padding:16px 14px 110px!important}.xmas main{padding-top:40px!important}.nav,.xmas .nav{position:fixed;top:auto;left:0;right:0;bottom:0;z-index:100;flex-direction:row;background:#fff;box-shadow:0 -5px 18px #0b4a8a26;padding:8px 8px calc(8px + env(safe-area-inset-bottom))!important;gap:4px}.nav a{flex:1;flex-direction:column;gap:2px;font-size:14px;padding:7px 4px}.md{display:block}#lvL{max-height:none;padding:0}#lvDt{display:none}.lv-i.sel{border-color:var(--border);background:none}.hero h1{font-size:29px}.hero dl{gap:20px}.hero dd{font-size:23px}.mos{grid-template-columns:1fr 1fr;gap:10px}.mos .im,.mos img,.mos .im i{height:84px}}
 </style>
 </head>
 <body>
@@ -249,9 +266,10 @@ main{max-width:940px;padding:22px 16px}
 <div class="update-time" id="updateTime"></div>
 </div>
 
+<div class="shell"><nav class="nav" id="nav" aria-label="Secciones"><a href="#hoy" data-n="hoy"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 12l8-8 8 8v8h-5v-6H9v6H4z"/></svg><span>Hoy</span></a><a href="#fotos" data-n="fotos"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 4h6l2 3h4v13H3V7h4z"/><circle cx="12" cy="13" r="3.6" fill="var(--nb)"/></svg><span>Fotos</span></a><a href="#equipo" data-n="equipo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="8" cy="8" r="4"/><path d="M1 20q0-7 7-7t7 7z"/><circle cx="17" cy="9" r="3"/><path d="M16.500 13.500Q23 13 23 20h-5.500q0-4-1-6.500z"/></svg><span>Equipo</span></a><a href="#numeros" data-n="numeros"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 20V11h4v9zM10 20V4h4v16zM17 20v-6h4v6z"/></svg><span>Números</span></a></nav>
 <main>
-<section class="lv"><h2>Antes y después</h2><div class="lv-f"><input id="lvS" type="search" placeholder="Busca placa, N° de auto, VIN o modelo" aria-label="Buscar carro"/><select id="lvE" aria-label="Empleado"></select></div><div class="lv-f" id="lvP"><button class="lv-c" data-p="hoy">Hoy</button><button class="lv-c" data-p="ayer">Ayer</button><button class="lv-c" data-p="sem">7 días</button><button class="lv-c" data-p="todo">Todos</button></div><div class="lv-k" id="lvK"></div><div id="lvL"></div></section>
-<div class="pulse-card">
+<section class="vista" id="v-hoy"><div class="hero" id="hoyTop"></div><div class="g2"><div><div class="card"><h2>Así va el día</h2><div id="hoyTl"></div></div><div class="card"><h2>Carros de hoy</h2><div class="mos" id="hoyMos"></div></div></div><div><div class="card" id="hoyRev"></div><div class="card"><div class="section-title">Ranking de hoy</div>
+<div id="todayRankList"></div></div><div class="card feed"><div class="pulse-card">
 <div class="pace-row">
 <div class="pace-icon">⏱️</div>
 <div>
@@ -260,14 +278,17 @@ main{max-width:940px;padding:22px 16px}
 </div>
 </div>
 <div id="liveFeed"></div>
-</div>
-<div class="pulse-card" id="openBox" style="display:none">
-</div>
-
-<div class="section-title">Avance y metas</div>
-<div class="period-toggle">
+</div></div><div class="pulse-card" id="openBox" style="display:none">
+</div></div></div></section>
+<section class="vista" id="v-fotos" hidden><section class="lv"><div class="lv-f"><input id="lvS" type="search" placeholder="Busca placa, N° de auto, VIN o modelo" aria-label="Buscar carro"/><select id="lvE" aria-label="Empleado"></select></div><div class="lv-f" id="lvP"><button class="lv-c" data-p="hoy">Hoy</button><button class="lv-c" data-p="ayer">Ayer</button><button class="lv-c" data-p="sem">7 días</button><button class="lv-c" data-p="todo">Todos</button></div><div class="lv-k" id="lvK"></div><div class="md"><div id="lvL"></div><div id="lvDt"></div></div></section></section>
+<section class="vista" id="v-equipo" hidden><div class="slot"></div><div class="section-title">Por empleado <span id="empPeriodLabel"></span></div>
+<div id="empCards"><div class="empty-state">Cargando...</div></div><div class="section-title">Horas trabajadas <span style="font-weight:600;color:var(--muted);font-size:10px;">(1er carro → último carro)</span><button class="rpt-btn" onclick="openReport()">Descargar reporte</button></div>
+<div id="hoursBox"><div class="empty-state">Cargando...</div></div><div class="g3"><div><div class="section-title">Ranking por $ generado <span id="rankPeriodLabel"></span></div>
+<div id="rankList"></div></div><div><div class="section-title">Ranking de sucursales <span id="branchPeriodLabel"></span></div>
+<div id="branchRankList"></div></div></div></section>
+<section class="vista" id="v-numeros" hidden><div class="slot"><div id="perBar"><div class="period-toggle">
 <button class="period-btn active" id="thisWeekBtn" onclick="setThisWeek()">Esta semana (lun–dom)</button>
-<button class="period-btn" id="customBtn" onclick="toggleCustomRange()">📅 Personalizado</button>
+<button class="period-btn" id="customBtn" onclick="toggleCustomRange()">Personalizado</button>
 </div>
 
 <div class="custom-range" id="customRangePanel" style="display:none;">
@@ -282,9 +303,11 @@ main{max-width:940px;padding:22px 16px}
 </div>
 </div>
 <button class="period-btn active" style="width:100%;" onclick="applyCustomRange()">Aplicar</button>
-</div>
-
-<div class="goal-card">
+</div></div></div><div class="kpi-row">
+<div class="kpi"><div class="kpi-val" id="kpiToday">—</div><div class="kpi-label">Carros hoy</div></div>
+<div class="kpi"><div class="kpi-val" id="kpiWeek">—</div><div class="kpi-label" id="kpiWeekLabel">Período</div></div>
+<div class="kpi"><div class="kpi-val" id="kpiActive">—</div><div class="kpi-label">Activos hoy</div></div>
+</div><div class="g3"><div><div class="goal-card">
 <div class="goal-top">
 <span class="goal-label" id="goalLabel">🎯 Meta — superar el período anterior</span>
 <span class="goal-delta" id="goalDelta"></span>
@@ -316,44 +339,10 @@ main{max-width:940px;padding:22px 16px}
 <span><span class="gh-legend-dot" style="background:var(--gold);"></span>En curso</span>
 </div>
 </div>
-</div>
-
-<div class="kpi-row">
-<div class="kpi"><div class="kpi-val" id="kpiToday">—</div><div class="kpi-label">Carros hoy</div></div>
-<div class="kpi"><div class="kpi-val" id="kpiWeek">—</div><div class="kpi-label" id="kpiWeekLabel">Período</div></div>
-<div class="kpi"><div class="kpi-val" id="kpiActive">—</div><div class="kpi-label">Activos hoy</div></div>
-</div>
-
-<div class="section-title">📈 Tendencia general — desde el primer registro</div>
-<div class="section-sub">Carros lavados por mes, desde que empezamos. Sirve para ver de un vistazo si vamos subiendo o bajando.</div>
-<div class="chart-wrap" id="trendChart"></div>
-<div class="kpi-row" style="margin-top:10px;">
-<div class="kpi"><div class="kpi-val" id="kpiAllTime">—</div><div class="kpi-label">Total histórico</div></div>
-<div class="kpi"><div class="kpi-val" id="kpiAllTimeMoney" style="font-size:22px;">—</div><div class="kpi-label">$ histórico</div></div>
-<div class="kpi"><div class="kpi-val" id="kpiTrendArrow" style="font-size:22px;">—</div><div class="kpi-label" id="kpiTrendLabel">Tendencia</div></div>
-</div>
-
-<div class="section-title">🏆 Ranking de hoy</div>
-<div id="todayRankList"></div>
-
-<div class="section-title">Por empleado <span id="empPeriodLabel"></span></div>
-<div id="empCards"><div class="empty-state">Cargando...</div></div>
-
-<div class="section-title">⏱️ Horas trabajadas <span style="font-weight:600;color:var(--muted);font-size:10px;">(1er carro → último carro)</span><button class="rpt-btn" onclick="openReport()">📄 Descargar reporte</button></div>
-<div id="hoursBox"><div class="empty-state">Cargando...</div></div>
-
-<div class="section-title">🏆 Ranking por $ generado <span id="rankPeriodLabel"></span></div>
-<div id="rankList"></div>
-
-<div class="section-title">🏢 Ranking de sucursales <span id="branchPeriodLabel"></span></div>
-<div id="branchRankList"></div>
-
-<div class="section-title">📅 Últimos 7 días — carros y tendencia</div>
-<div class="section-sub" style="font-size:11px;color:var(--muted);margin-bottom:10px;">Cada barra = un día. El número arriba = carros lavados. Hoy se marca en negro.</div>
+</div></div><div class="card"><div class="section-title">Últimos 7 días — carros y tendencia</div>
+<div class="section-sub" style="font-size:11px;color:var(--muted);margin-bottom:10px;">Cada barra = un día. El número arriba = carros lavados. Hoy se marca en azul.</div>
 <div class="chart-wrap" id="weekChart"></div>
-<div id="weekSummary" style="display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;"></div>
-
-<div class="section-title">📅 Vista mensual</div>
+<div id="weekSummary" style="display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;"></div></div></div><div class="g3"><div class="card"><div class="section-title">Vista mensual</div>
 <div class="cal-card">
 <div class="cal-header">
 <button onclick="calPrev()">‹</button>
@@ -371,8 +360,15 @@ main{max-width:940px;padding:22px 16px}
 <span>Más</span>
 </div>
 </div>
-<div id="calDayDetail"></div>
-</main>
+<div id="calDayDetail"></div></div><div class="card"><div class="section-title">Tendencia general — desde el primer registro</div>
+<div class="section-sub">Carros lavados por mes, desde que empezamos. Sirve para ver de un vistazo si vamos subiendo o bajando.</div>
+<div class="chart-wrap" id="trendChart"></div>
+<div class="kpi-row" style="margin-top:10px;">
+<div class="kpi"><div class="kpi-val" id="kpiAllTime">—</div><div class="kpi-label">Total histórico</div></div>
+<div class="kpi"><div class="kpi-val" id="kpiAllTimeMoney" style="font-size:22px;">—</div><div class="kpi-label">$ histórico</div></div>
+<div class="kpi"><div class="kpi-val" id="kpiTrendArrow" style="font-size:22px;">—</div><div class="kpi-label" id="kpiTrendLabel">Tendencia</div></div>
+</div></div></div></section>
+</main></div>
 </div>
 
 <script>
@@ -585,13 +581,13 @@ const chartEl=document.getElementById('trendChart');
 if(keys.length===0){
 chartEl.innerHTML='<div class="empty-state">Sin datos todavía.</div>';
 }else{
-const maxCount=Math.max(1,...keys.map(k=>byMonth[k].count));
+const maxCount=Math.max(1,...keys.map(k=>byMonth[k].count)),hoyM=new Date(),curKey=hoyM.getFullYear()+'-'+String(hoyM.getMonth()+1).padStart(2,'0');
 chartEl.innerHTML=keys.map(k=>{
 const m=byMonth[k];
 return `<div class="bar-col">
 <div class="bar-count">${m.count}</div>
-<div class="bar" style="height:${Math.max(3,Math.round(m.count/maxCount*100))}%"></div>
-<div class="bar-label">${monthNamesShort[m.month]} ${String(m.year).slice(2)}</div>
+<div class="bar${k===curKey?' part':''}" style="height:calc((100% - 46px)*${m.count/maxCount})"></div>
+<div class="bar-label">${monthNamesShort[m.month]}</div>
 </div>`;
 }).join('');
 }
@@ -603,16 +599,17 @@ document.getElementById('kpiAllTimeMoney').textContent='$'+totalMoney.toLocaleSt
 
 const trendEl=document.getElementById('kpiTrendArrow');
 const trendLabelEl=document.getElementById('kpiTrendLabel');
-if(keys.length<4){
+const hm=new Date(),full=keys.filter(k=>k!==hm.getFullYear()+'-'+String(hm.getMonth()+1).padStart(2,'0'));
+if(full.length<4){
 trendEl.textContent='—';
 trendEl.style.color='';
 trendLabelEl.textContent='Tendencia (faltan meses de datos)';
 }else{
-const last=keys.slice(-2);
-const prev=keys.slice(-4,-2);
+const last=full.slice(-2);
+const prev=full.slice(-4,-2);
 const lastAvg=last.reduce((s,k)=>s+byMonth[k].count,0)/last.length;
 const prevAvg=prev.reduce((s,k)=>s+byMonth[k].count,0)/prev.length;
-trendLabelEl.textContent='Tendencia (últ. 2 meses vs 2 antes)';
+const nm=a=>a.map(k=>monthNamesShort[byMonth[k].month]).join('–');trendLabelEl.textContent=nm(last)+' contra '+nm(prev)+' (meses completos)';
 if(prevAvg===0){
 trendEl.textContent=lastAvg>0?'🎉 Nuevo':'—';
 trendEl.style.color='';
@@ -656,7 +653,7 @@ cls=w.count>=weeks[idx-1].count?'beat':'miss';
 }
 return `<div class="gh-col">
 <div class="gh-count">${w.count}</div>
-<div class="gh-bar ${cls}" style="height:${Math.max(4,Math.round(w.count/max*100))}%"></div>
+<div class="gh-bar ${cls}" style="height:calc((100% - 34px)*${w.count/max})"></div>
 <div class="gh-label">${fmt(w.start)}</div>
 </div>`;
 }).join('');
@@ -880,7 +877,7 @@ periodLabel='el período elegido';
 periodStart=mondayOf(now);
 periodEnd=now;
 prevStart=new Date(periodStart.getTime()-7*24*60*60*1000);
-prevEnd=new Date(periodStart.getTime()-1); // domingo 23:59:59.999 anterior
+prevEnd=new Date(prevStart.getTime()+(now-periodStart)); // mismos días y hora de la semana pasada
 periodLabel='esta semana (lunes a domingo)';
 }
 
@@ -920,14 +917,14 @@ if(dayKeyOf(d)===todayKey)byEmp[empKey].today++;
 
 // ── Meta del período — barras comparativas lado a lado ──
 const fmtShort=d=>d.toLocaleDateString('es-MX',{day:'numeric',month:'short'});
-document.getElementById('goalLabel').textContent=`🎯 Meta — superar ${periodLabel}`;
+document.getElementById('goalLabel').textContent=customRange?'🎯 Meta: superar el período anterior':'🎯 Meta: superar la semana pasada';
 document.getElementById('kpiWeekLabel').textContent=customRange?'Período elegido':periodLabel.replace('los ','');
 document.getElementById('empPeriodLabel').textContent=customRange?'· período elegido':`· ${periodLabel}`;
 document.getElementById('rankPeriodLabel').textContent=customRange?'· período elegido':`· ${periodLabel}`;
 document.getElementById('cmpCurrentVal').textContent=thisPeriodTotal;
 document.getElementById('cmpPrevVal').textContent=lastPeriodTotal;
 document.getElementById('goalDates').textContent=
-`Este período: ${fmtShort(periodStart)}–${fmtShort(periodEnd)} · Anterior: ${fmtShort(prevStart)}–${fmtShort(prevEnd)}`;
+customRange?`Este período: ${fmtShort(periodStart)}–${fmtShort(periodEnd)} · Anterior: ${fmtShort(prevStart)}–${fmtShort(prevEnd)}`:`Comparado con los mismos días de la semana pasada, hasta esta hora. La semana pasada completa cerró en ${records.filter(x=>{const d=new Date(x.timestamp);return d>=prevStart&&d<periodStart}).length} carros.`;
 document.getElementById('goalMoney').textContent=
 `$${thisPeriodMoney.toLocaleString()} vs $${lastPeriodMoney.toLocaleString()}`;
 
@@ -1004,13 +1001,13 @@ return `<div class="emp-card" onclick="toggleEmpDetail(${idx})">
 <div class="emp-name">${e.label}<span class="arrow" id="arrow-${idx}">▸</span></div>
 <div style="text-align:right;">
   <div style="font-size:32px;font-weight:900;line-height:1;color:var(--text);">${e.week}</div>
-  <div style="font-size:10px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.04em;">esta semana</div>
+  <div style="font-size:10px;font-weight:700;color:var(--text-muted);">${customRange?'en el período':'esta semana'}</div>
 </div>
 </div>
 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--border);">
   <div style="font-size:13px;color:var(--text-muted);">Hoy: <strong style="color:var(--text);font-size:16px;">${e.today}</strong></div>
   <div class="emp-money">💰 $${e.money.toLocaleString()}</div>
-  ${e.week>0||e.prevWeek>0?`<div class="emp-week" style="color:${e.week>=e.prevWeek?'#15803d':'#a32d2d'};background:${e.week>=e.prevWeek?'var(--green-bg)':'#fcebeb'};">${e.week>=e.prevWeek?'▲ +':'▼ '}${Math.abs(e.week-e.prevWeek)} vs sem. ant. (${fmtShort(prevStart)}–${fmtShort(prevEnd)})</div>`:''}
+  ${e.week>0||e.prevWeek>0?`<div class="emp-week" style="color:${e.week>=e.prevWeek?'#15803d':'#a32d2d'};background:${e.week>=e.prevWeek?'var(--green-bg)':'#fcebeb'};">${e.week>=e.prevWeek?'▲ +':'▼ '}${Math.abs(e.week-e.prevWeek)} ${customRange?'vs período anterior':'vs sem. pasada a esta hora'}</div>`:''}
 </div>
 <div class="emp-last" style="margin-top:8px;">🕐 ${lastText}</div>
 <div class="emp-detail" id="detail-${idx}">${detailHtml}</div>
@@ -1088,7 +1085,7 @@ const best7=days.reduce((a,b)=>b.count>a.count?b:a,days[0]);
 document.getElementById('weekChart').innerHTML=days.map(d=>`
 <div class="bar-col">
 <div class="bar-count" style="font-weight:${d.isToday?900:700};color:${d.isToday?'var(--accent)':'var(--muted)'}">${d.count}</div>
-<div class="bar ${d.isToday?'':'gray'}" style="height:${Math.max(3,Math.round(d.count/max*100))}%;background:${d.isToday?'var(--accent)':d.count===best7.count&&d.count>0?'#22c55e':'var(--border)'};"></div>
+<div class="bar ${d.isToday?'':'gray'}" style="height:calc((100% - 58px)*${d.count/max});background:${d.isToday?'var(--accent)':d.count===best7.count&&d.count>0?'#22c55e':'var(--border)'};"></div>
 <div class="bar-label" style="font-weight:${d.isToday?800:600}">${d.label}</div>
 <div class="bar-label" style="font-size:9px;color:var(--muted);margin-top:1px;">${d.date}</div>
 </div>`).join('');
@@ -1618,22 +1615,22 @@ window.__rpt={compute,range};
 {
 const $=i=>document.getElementById(i),TZ='America/Chicago',POSN=['Piloto','Copiloto','Atrás izquierda','Atrás derecha','Cajuela o caja'];
 {const n=new Date();if(n.getMonth()===11||(n.getMonth()===0&&n.getDate()<7))document.body.classList.add('xmas');}
-const F={p:'hoy',e:'',s:'',n:20},open=new Set();let list=[],sig='',vw=null;
+const F={p:'hoy',e:'',s:'',n:20},open=new Set(),wide=matchMedia('(min-width:900px)');let sel='';let list=[],sig='',vw=null;
 const day=d=>new Intl.DateTimeFormat('en-CA',{timeZone:TZ}).format(d),hr=d=>new Date(d).toLocaleTimeString('es-MX',{timeZone:TZ,hour:'numeric',minute:'2-digit'}),fecha=d=>new Date(d).toLocaleDateString('es-MX',{timeZone:TZ,weekday:'short',day:'numeric',month:'short'});
 const img=(id,w)=>'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w'+w,fid=u=>(String(u||'').match(/\/d\/([-\w]{20,})/)||[])[1];
 const norm=x=>String(x??'').toUpperCase().replace(/[^A-Z0-9]/g,''),dur=m=>m<60?m+' min':Math.floor(m/60)+' h '+m%60+' min';
 window.renderWashes=function(washes,records){
-  const s=washes.length+'|'+records.length+'|'+JSON.stringify(washes.slice(-40))+(records[0]?.timestamp||'');if(s===sig)return;sig=s;
+  const s=washes.length+'|'+records.length+'|'+JSON.stringify(washes.slice(-40))+(records[0]?.timestamp||'');if(s===sig){hoy();return}sig=s;
   const by={};washes.forEach(w=>by[w.folder]=w);const seen={};
   list=records.map(r=>{const w=by[r.folder];return{k:w?w.id:r.timestamp+r.vin,t:new Date(r.timestamp),start:w?.start||r.received||'',end:r.timestamp,emp:r.employee,num:r.carNumber,plate:r.plate,vin:String(r.vin||''),model:r.model,branch:r.branch,mgr:r.manager,region:r.region,svc:r.service,total:r.total,folder:w?r.folder:'',isNew:!!w,pics:w?w.pics:{car:fid(r.carPhoto),vin:fid(r.vinPhoto)}}});
   const done=new Set(list.filter(x=>x.isNew).map(x=>x.folder));
   washes.filter(w=>!done.has(w.folder)).forEach(w=>list.push({k:w.id,t:new Date(w.start),start:w.start,end:'',emp:w.employee,num:w.carNumber,plate:w.plate,vin:String(w.vin),model:w.model,folder:w.folder,isNew:true,open:true,pics:w.pics}));
   list=list.filter(x=>!isNaN(x.t)).sort((a,b)=>a.t-b.t);
-  list.forEach(x=>{x.w=[];if(x.isNew){const need=x.open?7:12,n=Object.keys(x.pics).length;if(n<need)x.w.push('Faltan '+(need-n)+' fotos');x.full=!x.open&&n>=12;
+  list.forEach(x=>{x.w=[];if(x.isNew){const need=x.open?7:12,n=Object.keys(x.pics).length;if(n<need)x.w.push(((n)=>n===1?'Falta 1 foto':'Faltan '+n+' fotos')((need-n)));x.full=!x.open&&n>=12;
       if(!x.open){x.min=Math.max(0,Math.round((new Date(x.end)-new Date(x.start))/6e4));if(x.min<10)x.w.push('Solo '+x.min+' min entre recibido y terminado')}}
     if(x.vin.length===17){const p=seen[x.vin];if(p&&x.t-p.t<3*864e5&&p.k!==x.k)x.w.push('Repetido: '+p.emp+' el '+fecha(p.t));seen[x.vin]=x}
     if(x.region&&!/^(cc|dd?|ee|national|nat)$/i.test(x.region))x.w.push('Región: '+x.region)});
-  list.reverse();const es=[...new Set(list.slice(0,1500).map(x=>x.emp).filter(e=>e&&e!=='SIN ASIGNAR'))].sort();
+  list.reverse();hoy();const es=[...new Set(list.slice(0,1500).map(x=>x.emp).filter(e=>e&&e!=='SIN ASIGNAR'))].sort();
   $('lvE').innerHTML='<option value="">Todos los empleados</option>'+es.map(e=>`<option ${e===F.e?'selected':''}>${esc(e)}</option>`).join('');paint();
 };
 function pick(){const q=norm(F.s),now=new Date(),h=day(now),y=day(new Date(now-864e5));
@@ -1643,13 +1640,28 @@ function paint(){
   const L=pick(),nw=L.filter(x=>x.isNew);
   document.querySelectorAll('#lvP button').forEach(b=>b.classList.toggle('on',!F.s&&b.dataset.p===F.p));
   $('lvK').innerHTML=[[L.filter(x=>!x.open).length,'carros terminados'],[nw.filter(x=>x.full).length,'con las 12 fotos'],[L.filter(x=>x.w.length).length,'por revisar']].map(k=>`<div><span class="lv-n">${k[0]}</span>${k[1]}</div>`).join('');
-  $('lvL').innerHTML=L.length?L.slice(0,F.n).map(x=>{const o=open.has(x.k),a=x.pics.a1||x.pics.car,b=x.pics.d1||x.pics.vin;
-    return `<article class="lv-i"><button class="lv-h" data-o="${esc(x.k)}" aria-expanded="${o}"><span class="lv-t">${[a,b].map(i=>i?`<img loading="lazy" src="${img(i,200)}" alt="">`:'<i></i>').join('')}</span><span><h3>${esc([x.num,x.model].filter(Boolean).join(' · ')||'Sin datos')}</h3><span class="lv-s">${esc(x.emp)} · Placa ${esc(x.plate||'—')}<br>${fecha(x.t)}, ${x.open?'recibido '+hr(x.start):x.isNew?hr(x.start)+' a '+hr(x.end)+' ('+dur(x.min)+')':hr(x.end)}</span><br>${x.open?'<span class="tag p">En proceso</span>':x.full?'<span class="tag">12 fotos</span>':''}${x.w.map(w=>`<span class="tag w">${esc(w)}</span>`).join('')}</span><span class="go2 tag p">${o?'Cerrar':'Ver detalle'}</span></button>${o?body(x):''}</article>`}).join('')+(L.length>F.n?`<button class="lv-c" id="lvM" style="width:100%">Ver más (${L.length-F.n})</button>`:''):`<p class="lv-s" style="text-align:center;padding:18px">${F.s?'No encontré ningún carro con ese dato.':'Todavía no hay carros en este periodo.'}</p>`;
+  if(wide.matches){const c=L.find(x=>x.k===sel)||L[0];sel=c?c.k:'';$('lvDt').innerHTML=c?`<h2>${esc([c.num,c.model].filter(Boolean).join(' · ')||'Sin datos')}</h2>${c.w.map(w=>`<span class="tag w">${esc(w)}</span>`).join('')}${body(c)}`:''}
+  $('lvL').innerHTML=L.length?L.slice(0,F.n).map(x=>{const o=!wide.matches&&open.has(x.k),a=x.pics.a1||x.pics.car,b=x.pics.d1||x.pics.vin;
+    return `<article class="lv-i ${wide.matches&&x.k===sel?'sel':''}"><button class="lv-h" data-o="${esc(x.k)}" aria-expanded="${o}"><span class="lv-t">${[a,b].map(i=>i?`<img loading="lazy" src="${img(i,200)}" alt="">`:'<i></i>').join('')}</span><span><h3>${esc([x.num,x.model].filter(Boolean).join(' · ')||'Sin datos')}</h3><span class="lv-s">${esc(x.emp)} · Placa ${esc(x.plate||'—')}<br>${fecha(x.t)}, ${x.open?'recibido '+hr(x.start):x.isNew?hr(x.start)+' a '+hr(x.end)+' ('+dur(x.min)+')':hr(x.end)}</span><br>${x.open?'<span class="tag p">En proceso</span>':x.full?'<span class="tag">12 fotos</span>':''}${x.w.map(w=>`<span class="tag w">${esc(w)}</span>`).join('')}</span><span class="go2 tag p">${o?'Cerrar':'Ver detalle'}</span></button>${o?body(x):''}</article>`}).join('')+(L.length>F.n?`<button class="lv-c" id="lvM" style="width:100%">Ver más (${L.length-F.n})</button>`:''):`<p class="lv-s" style="text-align:center;padding:18px">${F.s?'No encontré ningún carro con ese dato.':'Todavía no hay carros en este periodo.'}</p>`;
 }
 function body(x){
   const D=[['Recibido',x.start?fecha(x.start)+', '+hr(x.start):'—'],['Terminado',x.open?'Todavía no':fecha(x.end)+', '+hr(x.end)],['Tiempo',x.min===undefined?'—':dur(x.min)],['Empleado',x.emp],['N° de auto',x.num],['Placa',x.plate],['VIN',x.vin],['Modelo',x.model],['Servicio',x.svc],['Total',x.total?'$'+x.total:''],['Sucursal',x.branch],['Manager',x.mgr],['Región',x.region]].filter(d=>d[1]!==''&&d[1]!=null);
   return `<div class="lv-b">${x.isNew?`<div class="lv-g">${POSN.map((n,i)=>`<div><p>${n}</p>${ph(x,'a'+(i+1),'Antes','')}${ph(x,'d'+(i+1),'Después','d')}</div>`).join('')}</div>`:'<p class="lv-s" style="margin-top:12px">Capturado con la app anterior: solo tiene fotos de placa y VIN.</p>'}<div class="lv-g" style="grid-template-columns:repeat(2,minmax(0,170px))">${ph(x,'car','Placa','n')}${ph(x,'vin','Etiqueta','n')}</div><dl class="lv-d">${D.map(d=>`<div><dt>${d[0]}</dt><dd>${esc(d[1])}</dd></div>`).join('')}</dl>${x.folder?`<a href="${esc(x.folder)}" target="_blank" rel="noopener">Abrir carpeta en Drive</a>`:''}</div>`;
 }
+// ── Pantalla "Hoy" ──
+const mins=d=>{const p=new Intl.DateTimeFormat('en-GB',{timeZone:TZ,hour:'2-digit',minute:'2-digit'}).format(new Date(d)).split(':');return p[0]*60+ +p[1]};
+function hoy(){
+  const now=new Date(),k=day(now),k7=day(new Date(now-7*864e5)),T=list.filter(x=>x.open||day(x.t)===k),D=T.filter(x=>!x.open),O=T.filter(x=>x.open),ant=list.filter(x=>!x.open&&day(x.t)===k7&&mins(x.t)<=mins(now)).length,dn=now.toLocaleDateString('es-MX',{timeZone:TZ,weekday:'long'}),df=D.length-ant,pl=(n,a)=>n+' '+a+(n===1?'':'s');
+  $('hoyTop').innerHTML=`<div><h1>${D.length?(D.length===1?'Hoy va 1 carro':'Hoy van '+D.length+' carros'):'Hoy todavía no hay carros terminados'}</h1><p>${ant||D.length?`El ${dn} pasado a esta hora iban ${ant}: ${df===0?'van igual':df>0?pl(df,'carro')+' más':pl(-df,'carro')+' menos'}.`:''}</p></div><dl><div><dt>Generado hoy</dt><dd>$${D.reduce((a,x)=>a+(+x.total||0),0).toLocaleString('en-US')}</dd></div><div><dt>En proceso</dt><dd>${O.length}</dd></div><div><dt>Con 12 fotos</dt><dd>${D.filter(x=>x.full).length} de ${D.length}</dd></div></dl>`;
+  const E=[...new Set(T.map(x=>x.emp))].sort(),H=T.filter(x=>day(x.t)===k),a=Math.floor(Math.min(480,...H.map(x=>mins(x.start||x.end)))/60)*60,b=Math.ceil(Math.max(1020,mins(now),...H.map(x=>mins(x.end||now)))/60)*60,X=m=>Math.max(0,Math.min(100,(m-a)/(b-a)*100)),hs=[];for(let h=a/60;h<=b/60;h+=2)hs.push(h);
+  $('hoyTl').innerHTML=E.length?`<div class="tl">${E.map(e=>`<span>${esc(e)}</span><div class="ln">${H.filter(x=>x.emp===e).map(x=>{const f=mins(x.end||now),s=x.start?mins(x.start):f;return`<button class="${x.open?'o':x.start?'':'v'}" data-go="${esc(x.k)}" style="left:${X(s)}%;width:${x.start?X(f)-X(s):.8}%" title="${esc(x.num+' '+x.model)}, ${x.start?hr(x.start)+' a ':''}${x.open?'en proceso':hr(x.end)}" aria-label="${esc(x.num+' '+x.model)}"></button>`}).join('')}</div>`).join('')}<span></span><div class="hr">${hs.map(h=>`<span style="left:${Math.min(96,Math.max(3,X(h*60)))}%">${h%12||12} ${h<12?'am':'pm'}</span>`).join('')}</div></div><div class="tl-k"><span><i></i>Terminado</span><span><i style="background:#f0b93a"></i>En proceso</span>${H.some(x=>!x.start)?'<span><i style="background:#8fb4d0;width:7px"></i>App anterior (solo hora final)</span>':''}</div>`:'<p class="lv-s">Aquí verás a qué hora trabajó cada quien en cuanto entre el primer carro.</p>';
+  $('hoyMos').innerHTML=T.length?T.map(x=>{const i=x.pics.a1||x.pics.car,j=x.pics.d1||(x.isNew?'':x.pics.vin);return`<button data-go="${esc(x.k)}"><span class="im">${[i,j].map(z=>z?`<img loading="lazy" src="${img(z,300)}" alt="">`:'<i></i>').join('')}</span><span class="tx"><b>${esc(x.model||x.num||'Sin datos')}</b>${esc(x.emp)} · ${esc(x.num)}<br>${x.open?'<span class="tag p">En proceso</span>':hr(x.end)+(x.min!==undefined?', '+dur(x.min):'')}</span></button>`}).join(''):'<p class="lv-s">Sin carros todavía.</p>';
+  const R=[];O.forEach(x=>{const m=Math.round((now-new Date(x.start))/6e4);if(m>=45)R.push([x,'Lleva '+dur(m)+' sin terminar'])});D.forEach(x=>x.w.forEach(w=>R.push([x,w])));
+  $('hoyRev').innerHTML=`<h2>Por revisar${R.length?' ('+R.length+')':''}</h2>`+(R.length?R.map(q=>`<button class="rv" data-go="${esc(q[0].k)}"><b>${esc(q[0].num)} · ${esc(q[0].emp)}</b>${esc(q[1])}</button>`).join(''):'<p class="lv-s">Todo en orden.</p>');
+}
+function ruta(){const v=['hoy','fotos','equipo','numeros'].includes(location.hash.slice(1))?location.hash.slice(1):'hoy';document.querySelectorAll('.vista').forEach(e=>e.hidden=e.id!=='v-'+v);document.querySelectorAll('#nav a').forEach(e=>{const o=e.dataset.n===v;e.classList.toggle('on',o);o?e.setAttribute('aria-current','page'):e.removeAttribute('aria-current')});const z=document.querySelector('#v-'+v+' .slot');if(z)z.append($('perBar'));scrollTo(0,0)}
+addEventListener('hashchange',ruta);ruta();wide.addEventListener('change',()=>paint());
+$('v-hoy').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;const x=list.find(y=>y.k===g.dataset.go);if(!x)return;F.s=$('lvS').value='';F.e=$('lvE').value='';F.p='hoy';sel=x.k;open.clear();open.add(x.k);location.hash='fotos';paint();if(!wide.matches)setTimeout(()=>document.querySelector(`[data-o="${CSS.escape(x.k)}"]`)?.scrollIntoView(),60)});
 // Visor: compara antes y después de la misma puerta
 function show(){const {x,seq,i}=vw,s=seq[i],pair=/^[1-5]$/.test(s),P=pair?[['a'+s,'Antes',''],['d'+s,'Después','d']]:[[s,s==='car'?'Placa':'Etiqueta','n']];
   $('vwT').textContent=[x.num,pair?POSN[s-1]:P[0][1]].filter(Boolean).join(' · ');$('vwB').className='vw-p'+(pair?'':' one');
@@ -1657,8 +1669,9 @@ function show(){const {x,seq,i}=vw,s=seq[i],pair=/^[1-5]$/.test(s),P=pair?[['a'+
 const mv=n=>{vw.i=(vw.i+n+vw.seq.length)%vw.seq.length;show()},close=()=>{$('vw').classList.remove('on');vw=null};
 $('vwP').onclick=()=>mv(-1);$('vwN').onclick=()=>mv(1);$('vwX').onclick=close;
 document.addEventListener('keydown',e=>{if(!vw)return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')mv(-1);if(e.key==='ArrowRight')mv(1)});
-$('lvL').addEventListener('click',e=>{const v=e.target.closest('[data-v]'),o=e.target.closest('[data-o]');
+document.querySelector('.md').addEventListener('click',e=>{const v=e.target.closest('[data-v]'),o=e.target.closest('[data-o]');
   if(v){const [k,s]=v.dataset.v.split('|'),x=list.find(y=>y.k===k),seq=(x.isNew?['1','2','3','4','5']:[]).concat(['car','vin'].filter(z=>x.pics[z]));vw={x,seq,i:Math.max(0,seq.indexOf(/^[ad]\d/.test(s)?s[1]:s))};show();$('vwX').focus()}
+  else if(o&&wide.matches){sel=o.dataset.o;paint()}
   else if(o){const k=o.dataset.o;open.has(k)?open.delete(k):open.add(k);paint()}else if(e.target.id==='lvM'){F.n+=30;paint()}});
 $('lvP').addEventListener('click',e=>{if(e.target.dataset.p){F.p=e.target.dataset.p;F.s=$('lvS').value='';F.n=20;paint()}});
 $('lvE').onchange=e=>{F.e=e.target.value;F.n=20;paint()};let to;$('lvS').oninput=e=>{clearTimeout(to);to=setTimeout(()=>{F.s=e.target.value.trim();F.n=20;paint()},200)};
