@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>Acknowledge report | Shiny Detail</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500&family=Fredoka:wght@500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f7fa;color:#2a4359;font:400 17px/1.5 Figtree,system-ui,sans-serif}
+main{max-width:460px;margin:0 auto;padding:28px 18px 48px}img{mix-blend-mode:multiply;display:block;width:190px;height:auto;margin:0 0 18px}
+section{background:#fff;border:1px solid #dfe9f0;border-radius:22px;padding:24px 22px}
+h1{font:500 27px/1.2 Fredoka,sans-serif;color:#2f6a97;margin:0 0 6px}p{margin:0 0 16px}.m{color:#546b80}
+label{display:block;font-weight:500;margin:0 0 14px}input,textarea{display:block;width:100%;margin-top:5px;padding:12px 14px;font:inherit;font-weight:400;color:inherit;border:1px solid #bdd2df;border-radius:12px;background:#f8fbfd}textarea{min-height:76px;resize:vertical}
+button{width:100%;min-height:56px;border:0;border-radius:14px;background:#2f6a97;color:#fff;font:500 19px Fredoka,sans-serif;cursor:pointer}button:disabled{opacity:.55}
+:focus-visible{outline:3px solid #f0b93a;outline-offset:2px}.e{color:#a33c31;font-weight:500;margin:12px 0 0}.ok{background:#e0f1e8;color:#1f6345;border-radius:14px;padding:14px 16px;margin:0}
+.s{font:500 25px/1.2 Fredoka,sans-serif;border-bottom:1px solid #bdd2df;padding:0 0 6px;margin:4px 0 6px;overflow-wrap:anywhere}[hidden]{display:none!important}
+</style></head><body><main><img src="/logo-shiny.png" alt="Shiny Detail"><section aria-live="polite" id="b"><p class="m" style="margin:0">Loading the report…</p></section></main>
+<script>
+const API='https://script.google.com/macros/s/AKfycbwE9v3w5n_CjRu9E0FshcIjf_c5RfCJrklg4UTye-AvnWj2pN9SImjOq_3V94vMvj4L/exec',B=document.getElementById('b'),T=new URLSearchParams(location.search).get('t')||'';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),day=k=>new Date(k+'T18:00:00Z').toLocaleDateString('en-US',{timeZone:'UTC',weekday:'long',month:'long',day:'numeric',year:'numeric'}),
+when=s=>new Date(s).toLocaleString('en-US',{timeZone:'America/Chicago',month:'long',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'})+' (Dallas time)';
+const head=d=>`<h1>Report ${esc(d.report)}</h1><p class="m">${day(d.date)}<br>${d.vehicles} ${d.vehicles===1?'vehicle':'vehicles'} detailed</p>`;
+const done=d=>{B.innerHTML=head(d)+`<p style="margin:0" class="m">Acknowledged by</p><div class="s">${esc(d.name)}</div><p class="m">${when(d.at)}</p><p class="ok">This report is acknowledged. Thank you.</p>`};
+const fail=(t,again)=>{B.innerHTML=`<h1>We couldn't open this report</h1><p>${t}</p>${again?'<button onclick="location.reload()">Try again</button>':''}`};
+function form(d){B.innerHTML=head(d)+`<form><label>Your full name<input id="n" name="name" autocomplete="name" maxlength="80" required></label><label>Comment (optional)<textarea id="c" maxlength="500"></textarea></label><button>I acknowledge this report</button><p class="m" style="margin:12px 0 0;font-size:15px">Your name, comment, date and time will be saved with this report.</p><p class="e" id="e" role="alert" hidden></p></form>`;
+  B.querySelector('form').onsubmit=async ev=>{ev.preventDefault();const b=B.querySelector('button'),e=document.getElementById('e'),n=document.getElementById('n').value.trim();e.hidden=true;if(n.length<2){e.textContent='Please write your full name.';e.hidden=false;return}
+    b.disabled=true;b.textContent='Saving…';try{const r=await(await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'ack',t:T,name:n,comment:document.getElementById('c').value})})).json();if(!r.success)throw 0;done(r)}catch(_){e.textContent="It wasn't saved. Check your connection and try again.";e.hidden=false;b.disabled=false;b.textContent='I acknowledge this report'}}}
+(async()=>{if(!/^[a-f0-9]{32}$/.test(T))return fail('The link is incomplete. Please open it again from the email.');
+  try{const d=await(await fetch(API+'?action=acuse&t='+T)).json();if(!d.success)return fail('This link is not valid. Please open it again from the email.');d.at?done(d):form(d)}catch(_){fail('Check your connection and try again.',1)}})();
+</script></body></html>

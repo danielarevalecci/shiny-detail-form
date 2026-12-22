@@ -260,6 +260,7 @@ body{font-weight:400}b,strong{font-weight:500}h1,h2,h3,.section-title{font-weigh
 .bar{background:#7fb0d3}.cal-cell{background:#f6fafc}.cal-cell.lvl1{background:#fdf3d6}.cal-cell.lvl2{background:#fae3a6}.cal-cell.lvl3{background:#f6d27a}.cal-cell.lvl4{background:#a9cde5}.cal-cell .cal-count{color:#4a4a35!important;font-weight:500}.cal-cell .cal-daynum{color:#66747f!important}.cal-cell.lvl4 .cal-count,.cal-cell.lvl4 .cal-daynum{color:#234a68!important}
 .rpt-btn{background:#e6f0f7;color:#2f6a97;font:500 14px Figtree,sans-serif;padding:8px 14px;border-radius:12px}
 .live-feed-row a{color:#2f6a97!important}
+.ackr{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding:10px 0;border-top:1px solid var(--border);font-size:15px;line-height:1.45;color:var(--muted)}.ackr b{color:var(--text)}.ackr:first-child{border:0}
 @media(max-width:899px){.nav{box-shadow:none!important;border-top:1px solid var(--border)}.nav a{font-size:14px;padding:7px 4px}.hero h1{font-size:27px}.hero dd{font-size:21px}}
 </style>
 </head>
@@ -306,7 +307,7 @@ body{font-weight:400}b,strong{font-weight:500}h1,h2,h3,.section-title{font-weigh
 <div id="hoursBox"><div class="empty-state">Cargando...</div></div><div class="g3"><div><div class="section-title">Ranking por $ generado <span id="rankPeriodLabel"></span></div>
 <div id="rankList"></div></div><div><div class="section-title">Ranking de sucursales <span id="branchPeriodLabel"></span></div>
 <div id="branchRankList"></div></div></div></section>
-<section class="vista" id="v-numeros" hidden><div class="card" id="entCard"><h2>Reporte para Enterprise</h2><p class="lv-s" style="margin:0 0 12px">En inglés, con el folio de cada carro. No incluye precios ni horarios.</p><div class="lv-f" style="margin:0 0 10px" id="entPer"></div><div class="rpt-dates" id="entDates" style="max-width:420px;margin:0 0 10px"><input type="date" id="entFrom" aria-label="Desde"><input type="date" id="entTo" aria-label="Hasta"></div><p class="lv-s" id="entMsg" style="margin:0 0 12px"></p><div class="lv-f" style="margin:0"><button class="lv-c on" id="entPdf">Descargar PDF</button><button class="lv-c on" id="entXls">Descargar Excel</button></div></div><div class="slot"><div id="perBar"><div class="period-toggle">
+<section class="vista" id="v-numeros" hidden><div class="card" id="entCard"><h2>Reporte para Enterprise</h2><p class="lv-s" style="margin:0 0 12px">En inglés, con el folio de cada carro. No incluye precios ni horarios.</p><div class="lv-f" style="margin:0 0 10px" id="entPer"></div><div class="rpt-dates" id="entDates" style="max-width:420px;margin:0 0 10px"><input type="date" id="entFrom" aria-label="Desde"><input type="date" id="entTo" aria-label="Hasta"></div><p class="lv-s" id="entMsg" style="margin:0 0 12px"></p><div class="lv-f" style="margin:0"><button class="lv-c on" id="entPdf">Descargar PDF</button><button class="lv-c on" id="entXls">Descargar Excel</button></div><div id="entAck" hidden><h2 style="margin:22px 0 4px">Vistos buenos</h2><div id="entAckL"></div></div></div><div class="slot"><div id="perBar"><div class="period-toggle">
 <button class="period-btn active" id="thisWeekBtn" onclick="setThisWeek()">Esta semana (lun–dom)</button>
 <button class="period-btn" id="customBtn" onclick="toggleCustomRange()">Personalizado</button>
 </div>
@@ -1680,6 +1681,9 @@ window.__rpt={compute,range};
  const corre=f=>async()=>{const D=data();if(D.a>D.b){$('entMsg').textContent='La fecha inicial es posterior a la final.';return;}$('entPdf').disabled=$('entXls').disabled=true;$('entMsg').textContent='Preparando '+D.L.length.toLocaleString('en-US')+' carros…';await new Promise(r=>setTimeout(r,60));try{await f(D);pinta();$('entMsg').textContent+=' Listo, se descargó.';}catch(e){console.error(e);pinta();$('entMsg').textContent='No se pudo generar: '+e.message;}};
  $('entPdf').onclick=corre(pdf);$('entXls').onclick=corre(xls);
  $('entCard').addEventListener('click',e=>{const b=e.target.closest('[data-ep]');if(b){E.per=b.dataset.ep;if(E.per==='custom'&&!$('entFrom').value){const h=dayOf(new Date());$('entFrom').value=h.slice(0,8)+'01';$('entTo').value=h;}pinta();}});
+ async function vistos(){try{const j=await(await fetch(q('acks')+'&_='+Date.now())).json(),L=(j.items||[]).slice(0,12);$('entAck').hidden=!L.length;const f=s=>new Date(s).toLocaleString('es-MX',{timeZone:TZ,day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}),x=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+  $('entAckL').innerHTML=L.map(a=>`<div class="ackr"><span><b>${x(a.report)}</b> · ${a.vehicles} carros<br>${x(a.to)}</span><span>${a.at?`<span class="tag">Visto bueno</span> ${x(a.name)}, ${f(a.at)}${a.comment?`<br>“${x(a.comment)}”`:''}`:`<span class="tag w">Pendiente</span> enviado ${f(a.sent)}`}</span></div>`).join('');}catch(e){}}
+ addEventListener('hashchange',()=>{if(location.hash==='#numeros')vistos();});setTimeout(vistos,2500);
  ['entFrom','entTo'].forEach(i=>$(i).addEventListener('change',pinta));
  addEventListener('hashchange',()=>{if(location.hash==='#numeros')pinta();});setTimeout(function esp(){typeof allRecordsCache!=='undefined'&&allRecordsCache.length?pinta():setTimeout(esp,1500);},1500);
 })();
