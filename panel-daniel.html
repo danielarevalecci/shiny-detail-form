@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Shiny Detail — Dashboard</title>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800;900&family=Fredoka:wght@500;600&display=swap" rel="stylesheet"/>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;}
 :root{
@@ -196,6 +196,34 @@ main{max-width:760px;margin:0 auto;padding:20px;}
 .idle-amber,.idle-red{display:block;font-size:11px;font-weight:800;margin-top:4px;padding:4px 8px;border-radius:8px;}
 .idle-amber{background:#fff3cd;color:#7c3d00;}
 .idle-red{background:#fcebeb;color:#a32d2d;}
+/* ── Estilo 2026: mismo look que la app ── */
+:root{--bg:#f1f7fa;--border:#d3e2ea;--text:#0c2340;--muted:#4d6580;--text-muted:#4d6580;--accent:#3a76a8;--gold:#f0b93a;--green:#2b8060;--green-bg:#e0f1e9;--radius:20px;--radius-sm:13px;--shadow:0 5px 18px rgba(11,74,138,.10);}
+body,button,input,select{font-family:Figtree,system-ui,sans-serif!important}
+.h-title,.section-title,.lock-title,.lv h3,.lv h2,.lv-n{font-family:Fredoka,Figtree,sans-serif!important;font-weight:600}
+main{max-width:940px;padding:22px 16px}
+.header{background:var(--accent);color:#fff;border:0;padding:14px 18px;flex-wrap:wrap}.header .h-title{font-size:21px}.header .h-sub,.header .update-time{color:#e3f0ff;font-size:13px}.header a{color:#fff!important;font-size:14px!important}.header .live{color:#d8f7c8;font-size:12px}.logo{background:none;color:#f6cf62;font-size:28px}
+.xmas .header:after{content:"";position:absolute;left:0;right:0;top:100%;height:26px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='26'%3E%3Cpath d='M0 2q20 12 40 0t40 0 40 0 40 0' fill='none' stroke='%2323445f' stroke-width='2'/%3E%3Cellipse cx='20' cy='15' rx='5' ry='7' fill='%23e07a70'/%3E%3Cellipse cx='60' cy='15' rx='5' ry='7' fill='%23f0b93a'/%3E%3Cellipse cx='100' cy='15' rx='5' ry='7' fill='%2370b78f'/%3E%3Cellipse cx='140' cy='15' rx='5' ry='7' fill='%238fbfdf'/%3E%3C/svg%3E") repeat-x 50% 0}.xmas main{padding-top:38px}
+.section-title{font-size:19px;text-transform:none;letter-spacing:0;color:var(--text);margin:28px 0 12px}
+.pace-text{font-size:17px}.pace-sub,.section-sub{font-size:14px}.live-feed-row{font-size:15px;padding:10px 0}.live-feed-time{font-size:13px}.live-feed-exact{font-size:12px;opacity:1}.period-btn{font-size:15px;padding:12px}
+.goal-card{background:#2c5d86}
+/* Galería */
+.lv{background:var(--white);border-radius:24px;box-shadow:var(--shadow);padding:18px;margin-bottom:22px}
+.lv h2{font-size:24px;margin:0 0 12px}.lv-f{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.lv-f input,.lv-f select{min-height:46px;border:2px solid var(--border);border-radius:13px;padding:6px 14px;font-size:16px;font-weight:600;background:#f8fbfd;color:var(--text)}.lv-f input{flex:1 1 260px;min-width:0}
+.lv button{cursor:pointer;color:inherit}.lv-c{min-height:46px;border:2px solid var(--border);background:#fff;border-radius:13px;padding:6px 16px;font-size:15px;font-weight:700}.lv-c.on{background:var(--accent);border-color:var(--accent);color:#fff!important}
+.lv-k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}.lv-k div{background:var(--bg);border-radius:16px;padding:12px 14px;font-size:14px;color:var(--muted)}.lv-n{display:block;font-size:29px;line-height:1.05;color:var(--text)}
+.lv-i{border:2px solid var(--border);border-radius:18px;margin-bottom:12px;overflow:hidden}
+.lv-h{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;background:none;border:0;padding:12px;font-size:15px}
+.lv-t{display:flex;gap:4px}.lv-t img,.lv-t i{width:74px;height:62px;object-fit:cover;border-radius:12px;background:var(--bg);display:block}
+.lv h3{font-size:19px;margin:0 0 2px;line-height:1.15}.lv-s{color:var(--muted);font-size:15px;line-height:1.4}
+.tag{display:inline-block;border-radius:9px;padding:3px 9px;font-size:13px;font-weight:700;margin:5px 5px 0 0;background:var(--green-bg);color:#1c5e45}.tag.w{background:#fdf0d2;color:#7a4300}.tag.p{background:#e0edf4;color:#275a82}
+.lv-b{padding:4px 14px 16px;border-top:2px solid var(--border)}
+.lv-g{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0}.lv-g p{margin:0 0 4px;font-size:14px;font-weight:700;text-align:center}
+.ph{position:relative;display:block;width:100%;aspect-ratio:4/3;border:0;border-radius:12px;overflow:hidden;background:var(--bg);padding:0;margin-bottom:8px;color:var(--muted)!important;font-size:13px}.ph img{width:100%;height:100%;object-fit:cover;display:block}.ph b{position:absolute;left:6px;bottom:6px;border-radius:7px;padding:2px 8px;font-size:12px;color:#fff;background:#966848}.ph b.d{background:var(--green)}.ph b.n{background:var(--accent)}
+.lv-d{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 16px;margin:14px 0 4px}.lv-d dt{font-size:13px;color:var(--muted)}.lv-d dd{margin:0;font-size:16px;font-weight:700;overflow-wrap:anywhere}.lv-b a{color:#275a82;font-weight:700}
+.vw{position:fixed;inset:0;z-index:400;background:#0a1826f2;color:#fff;display:none;flex-direction:column;padding:12px}.vw.on{display:flex}.vw header{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:700}.vw header span{flex:1;min-width:0}.vw button{min-width:50px;min-height:50px;border:0;border-radius:14px;background:#ffffff26;color:#fff;font-size:24px;cursor:pointer}
+.vw-p{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.vw-p.one{grid-template-columns:1fr}.vw figure{margin:0;min-height:0;display:flex;flex-direction:column;gap:6px}.vw figcaption{font-weight:700;border-radius:9px;padding:5px 12px;align-self:center;background:#966848}.vw figcaption.d{background:var(--green)}.vw figcaption.n{background:var(--accent)}.vw img{flex:1;min-height:0;width:100%;object-fit:contain}
+@media(max-width:680px){.lv-g{grid-template-columns:1fr}.lv-g>div{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px}.lv-g p{grid-column:1/-1;text-align:left;margin:6px 0 0}.ph{margin:0}.lv-d{grid-template-columns:1fr 1fr}.lv-h{grid-template-columns:auto minmax(0,1fr)}.lv-h>.go2{display:none}.lv-t{flex-direction:column}.vw-p{grid-template-columns:1fr}.header .live{margin-left:0}.live-feed-row{align-items:flex-start}}
 </style>
 </head>
 <body>
@@ -222,6 +250,7 @@ main{max-width:760px;margin:0 auto;padding:20px;}
 </div>
 
 <main>
+<section class="lv"><h2>Antes y después</h2><div class="lv-f"><input id="lvS" type="search" placeholder="Busca placa, N° de auto, VIN o modelo" aria-label="Buscar carro"/><select id="lvE" aria-label="Empleado"></select></div><div class="lv-f" id="lvP"><button class="lv-c" data-p="hoy">Hoy</button><button class="lv-c" data-p="ayer">Ayer</button><button class="lv-c" data-p="sem">7 días</button><button class="lv-c" data-p="todo">Todos</button></div><div class="lv-k" id="lvK"></div><div id="lvL"></div></section>
 <div class="pulse-card">
 <div class="pace-row">
 <div class="pace-icon">⏱️</div>
@@ -235,6 +264,7 @@ main{max-width:760px;margin:0 auto;padding:20px;}
 <div class="pulse-card" id="openBox" style="display:none">
 </div>
 
+<div class="section-title">Avance y metas</div>
 <div class="period-toggle">
 <button class="period-btn active" id="thisWeekBtn" onclick="setThisWeek()">Esta semana (lun–dom)</button>
 <button class="period-btn" id="customBtn" onclick="toggleCustomRange()">📅 Personalizado</button>
@@ -392,15 +422,16 @@ load();
 setInterval(()=>{if(!document.hidden)load();},60000);
 }
 
-tryUnlock(true);
+document.addEventListener('DOMContentLoaded',()=>tryUnlock(true));
 
 async function load(){
 try{
-const [cfgRes,histRes,offRes,openRes]=await Promise.all([
+const [cfgRes,histRes,offRes,openRes,washRes]=await Promise.all([
 fetch(SHEETS_URL+'?action=config').then(r=>r.json()),
 fetch(q('history')).then(r=>r.json()),
 fetch(q('daysoff')).then(r=>r.json()).catch(()=>null),
-fetch(q('openwashes')).then(r=>r.json()).catch(()=>null)
+fetch(q('openwashes')).then(r=>r.json()).catch(()=>null),
+fetch(q('washes')).then(r=>r.json()).catch(()=>null)
 ]);
 if(offRes&&Array.isArray(offRes.items)){daysOffMap={};offRes.items.forEach(i=>{daysOffMap[i.employee+'|'+i.date]=i.type;});daysOffOk=true;}
 const employees=cfgRes.employees||[];
@@ -408,6 +439,7 @@ if(histRes.error==='CLAVE'){try{localStorage.removeItem('shinyPanelClave');}catc
 if(histRes.error)throw new Error(histRes.error);
 const records=(histRes.records||[]).map(r=>{const o={};for(const k in r)o[k]=typeof r[k]==='string'?r[k].replace(/[<>"]/g,''):r[k];return o;});
 renderOpen(openRes&&openRes.items||[]);
+window.renderWashes(washRes&&washRes.items||[],records);
 allRecordsCache=records;
 render(employees,records);
 renderPulse(records);
@@ -431,7 +463,7 @@ document.getElementById('updateTime').textContent='Error al actualizar — reint
 // ── Carros recibidos que todavía no se terminan ──
 function renderOpen(items){
 const box=document.getElementById('openBox');
-box.style.display=items.length?'block':'none';
+box.style.display='none'; // ahora salen en la galería
 box.innerHTML='<div class="section-title" style="margin-top:0">En proceso ('+items.length+')</div>'+items.map(o=>`<div class="live-feed-row"><div><span class="live-feed-who">${esc(o.employee)}</span> <span class="live-feed-what">· #${esc(o.carNumber)} · ${esc(o.model)} ${/^https:/.test(o.folder)?`· <a href="${esc(o.folder)}" target="_blank" rel="noopener">Ver fotos</a>`:''}</span></div><div class="live-feed-time">${timeAgo(new Date(o.since))}</div></div>`).join('');
 }
 const pics=r=>/^https:/.test(r.folder||r.carPhoto)?` · <a href="${esc(r.folder||r.carPhoto)}" target="_blank" rel="noopener">Ver fotos</a>`:'';
@@ -1580,5 +1612,57 @@ window.__rpt={compute,range};
 })();
 </script>
 
+<div class="vw" id="vw" role="dialog" aria-modal="true" aria-label="Fotos"><header><button id="vwP" aria-label="Anterior">&larr;</button><span id="vwT"></span><button id="vwN" aria-label="Siguiente">&rarr;</button><button id="vwX" aria-label="Cerrar">&times;</button></header><div class="vw-p" id="vwB"></div></div>
+<script>
+// ═══ Galería: antes y después de cada carro ═══
+{
+const $=i=>document.getElementById(i),TZ='America/Chicago',POSN=['Piloto','Copiloto','Atrás izquierda','Atrás derecha','Cajuela o caja'];
+{const n=new Date();if(n.getMonth()===11||(n.getMonth()===0&&n.getDate()<7))document.body.classList.add('xmas');}
+const F={p:'hoy',e:'',s:'',n:20},open=new Set();let list=[],sig='',vw=null;
+const day=d=>new Intl.DateTimeFormat('en-CA',{timeZone:TZ}).format(d),hr=d=>new Date(d).toLocaleTimeString('es-MX',{timeZone:TZ,hour:'numeric',minute:'2-digit'}),fecha=d=>new Date(d).toLocaleDateString('es-MX',{timeZone:TZ,weekday:'short',day:'numeric',month:'short'});
+const img=(id,w)=>'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w'+w,fid=u=>(String(u||'').match(/\/d\/([-\w]{20,})/)||[])[1];
+const norm=x=>String(x??'').toUpperCase().replace(/[^A-Z0-9]/g,''),dur=m=>m<60?m+' min':Math.floor(m/60)+' h '+m%60+' min';
+window.renderWashes=function(washes,records){
+  const s=washes.length+'|'+records.length+'|'+JSON.stringify(washes.slice(-40))+(records[0]?.timestamp||'');if(s===sig)return;sig=s;
+  const by={};washes.forEach(w=>by[w.folder]=w);const seen={};
+  list=records.map(r=>{const w=by[r.folder];return{k:w?w.id:r.timestamp+r.vin,t:new Date(r.timestamp),start:w?.start||r.received||'',end:r.timestamp,emp:r.employee,num:r.carNumber,plate:r.plate,vin:String(r.vin||''),model:r.model,branch:r.branch,mgr:r.manager,region:r.region,svc:r.service,total:r.total,folder:w?r.folder:'',isNew:!!w,pics:w?w.pics:{car:fid(r.carPhoto),vin:fid(r.vinPhoto)}}});
+  const done=new Set(list.filter(x=>x.isNew).map(x=>x.folder));
+  washes.filter(w=>!done.has(w.folder)).forEach(w=>list.push({k:w.id,t:new Date(w.start),start:w.start,end:'',emp:w.employee,num:w.carNumber,plate:w.plate,vin:String(w.vin),model:w.model,folder:w.folder,isNew:true,open:true,pics:w.pics}));
+  list=list.filter(x=>!isNaN(x.t)).sort((a,b)=>a.t-b.t);
+  list.forEach(x=>{x.w=[];if(x.isNew){const need=x.open?7:12,n=Object.keys(x.pics).length;if(n<need)x.w.push('Faltan '+(need-n)+' fotos');x.full=!x.open&&n>=12;
+      if(!x.open){x.min=Math.max(0,Math.round((new Date(x.end)-new Date(x.start))/6e4));if(x.min<10)x.w.push('Solo '+x.min+' min entre recibido y terminado')}}
+    if(x.vin.length===17){const p=seen[x.vin];if(p&&x.t-p.t<3*864e5&&p.k!==x.k)x.w.push('Repetido: '+p.emp+' el '+fecha(p.t));seen[x.vin]=x}
+    if(x.region&&!/^(cc|dd?|ee|national|nat)$/i.test(x.region))x.w.push('Región: '+x.region)});
+  list.reverse();const es=[...new Set(list.slice(0,1500).map(x=>x.emp).filter(e=>e&&e!=='SIN ASIGNAR'))].sort();
+  $('lvE').innerHTML='<option value="">Todos los empleados</option>'+es.map(e=>`<option ${e===F.e?'selected':''}>${esc(e)}</option>`).join('');paint();
+};
+function pick(){const q=norm(F.s),now=new Date(),h=day(now),y=day(new Date(now-864e5));
+  return list.filter(x=>(!F.e||x.emp===F.e)&&(q?[x.num,x.plate,x.vin,x.model].some(v=>norm(v).includes(q)):F.p==='hoy'?x.open||day(x.t)===h:F.p==='ayer'?day(x.t)===y:F.p==='sem'?now-x.t<7*864e5:true))}
+const ph=(x,s,l,c)=>x.pics[s]?`<button class="ph" data-v="${esc(x.k)}|${s}" aria-label="Ampliar ${l}"><img loading="lazy" src="${img(x.pics[s],500)}" alt="${l}"><b class="${c}">${l}</b></button>`:`<div class="ph" style="display:grid;place-items:center">Sin foto<b class="${c}">${l}</b></div>`;
+function paint(){
+  const L=pick(),nw=L.filter(x=>x.isNew);
+  document.querySelectorAll('#lvP button').forEach(b=>b.classList.toggle('on',!F.s&&b.dataset.p===F.p));
+  $('lvK').innerHTML=[[L.filter(x=>!x.open).length,'carros terminados'],[nw.filter(x=>x.full).length,'con las 12 fotos'],[L.filter(x=>x.w.length).length,'por revisar']].map(k=>`<div><span class="lv-n">${k[0]}</span>${k[1]}</div>`).join('');
+  $('lvL').innerHTML=L.length?L.slice(0,F.n).map(x=>{const o=open.has(x.k),a=x.pics.a1||x.pics.car,b=x.pics.d1||x.pics.vin;
+    return `<article class="lv-i"><button class="lv-h" data-o="${esc(x.k)}" aria-expanded="${o}"><span class="lv-t">${[a,b].map(i=>i?`<img loading="lazy" src="${img(i,200)}" alt="">`:'<i></i>').join('')}</span><span><h3>${esc([x.num,x.model].filter(Boolean).join(' · ')||'Sin datos')}</h3><span class="lv-s">${esc(x.emp)} · Placa ${esc(x.plate||'—')}<br>${fecha(x.t)}, ${x.open?'recibido '+hr(x.start):x.isNew?hr(x.start)+' a '+hr(x.end)+' ('+dur(x.min)+')':hr(x.end)}</span><br>${x.open?'<span class="tag p">En proceso</span>':x.full?'<span class="tag">12 fotos</span>':''}${x.w.map(w=>`<span class="tag w">${esc(w)}</span>`).join('')}</span><span class="go2 tag p">${o?'Cerrar':'Ver detalle'}</span></button>${o?body(x):''}</article>`}).join('')+(L.length>F.n?`<button class="lv-c" id="lvM" style="width:100%">Ver más (${L.length-F.n})</button>`:''):`<p class="lv-s" style="text-align:center;padding:18px">${F.s?'No encontré ningún carro con ese dato.':'Todavía no hay carros en este periodo.'}</p>`;
+}
+function body(x){
+  const D=[['Recibido',x.start?fecha(x.start)+', '+hr(x.start):'—'],['Terminado',x.open?'Todavía no':fecha(x.end)+', '+hr(x.end)],['Tiempo',x.min===undefined?'—':dur(x.min)],['Empleado',x.emp],['N° de auto',x.num],['Placa',x.plate],['VIN',x.vin],['Modelo',x.model],['Servicio',x.svc],['Total',x.total?'$'+x.total:''],['Sucursal',x.branch],['Manager',x.mgr],['Región',x.region]].filter(d=>d[1]!==''&&d[1]!=null);
+  return `<div class="lv-b">${x.isNew?`<div class="lv-g">${POSN.map((n,i)=>`<div><p>${n}</p>${ph(x,'a'+(i+1),'Antes','')}${ph(x,'d'+(i+1),'Después','d')}</div>`).join('')}</div>`:'<p class="lv-s" style="margin-top:12px">Capturado con la app anterior: solo tiene fotos de placa y VIN.</p>'}<div class="lv-g" style="grid-template-columns:repeat(2,minmax(0,170px))">${ph(x,'car','Placa','n')}${ph(x,'vin','Etiqueta','n')}</div><dl class="lv-d">${D.map(d=>`<div><dt>${d[0]}</dt><dd>${esc(d[1])}</dd></div>`).join('')}</dl>${x.folder?`<a href="${esc(x.folder)}" target="_blank" rel="noopener">Abrir carpeta en Drive</a>`:''}</div>`;
+}
+// Visor: compara antes y después de la misma puerta
+function show(){const {x,seq,i}=vw,s=seq[i],pair=/^[1-5]$/.test(s),P=pair?[['a'+s,'Antes',''],['d'+s,'Después','d']]:[[s,s==='car'?'Placa':'Etiqueta','n']];
+  $('vwT').textContent=[x.num,pair?POSN[s-1]:P[0][1]].filter(Boolean).join(' · ');$('vwB').className='vw-p'+(pair?'':' one');
+  $('vwB').innerHTML=P.map(p=>`<figure><figcaption class="${p[2]}">${p[1]}</figcaption>${x.pics[p[0]]?`<img src="${img(x.pics[p[0]],1600)}" alt="${p[1]}">`:'<p style="margin:auto">Sin foto</p>'}</figure>`).join('');$('vw').classList.add('on')}
+const mv=n=>{vw.i=(vw.i+n+vw.seq.length)%vw.seq.length;show()},close=()=>{$('vw').classList.remove('on');vw=null};
+$('vwP').onclick=()=>mv(-1);$('vwN').onclick=()=>mv(1);$('vwX').onclick=close;
+document.addEventListener('keydown',e=>{if(!vw)return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')mv(-1);if(e.key==='ArrowRight')mv(1)});
+$('lvL').addEventListener('click',e=>{const v=e.target.closest('[data-v]'),o=e.target.closest('[data-o]');
+  if(v){const [k,s]=v.dataset.v.split('|'),x=list.find(y=>y.k===k),seq=(x.isNew?['1','2','3','4','5']:[]).concat(['car','vin'].filter(z=>x.pics[z]));vw={x,seq,i:Math.max(0,seq.indexOf(/^[ad]\d/.test(s)?s[1]:s))};show();$('vwX').focus()}
+  else if(o){const k=o.dataset.o;open.has(k)?open.delete(k):open.add(k);paint()}else if(e.target.id==='lvM'){F.n+=30;paint()}});
+$('lvP').addEventListener('click',e=>{if(e.target.dataset.p){F.p=e.target.dataset.p;F.s=$('lvS').value='';F.n=20;paint()}});
+$('lvE').onchange=e=>{F.e=e.target.value;F.n=20;paint()};let to;$('lvS').oninput=e=>{clearTimeout(to);to=setTimeout(()=>{F.s=e.target.value.trim();F.n=20;paint()},200)};
+}
+</script>
 </body>
 </html>
