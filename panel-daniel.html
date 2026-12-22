@@ -306,7 +306,7 @@ body{font-weight:400}b,strong{font-weight:500}h1,h2,h3,.section-title{font-weigh
 <div id="hoursBox"><div class="empty-state">Cargando...</div></div><div class="g3"><div><div class="section-title">Ranking por $ generado <span id="rankPeriodLabel"></span></div>
 <div id="rankList"></div></div><div><div class="section-title">Ranking de sucursales <span id="branchPeriodLabel"></span></div>
 <div id="branchRankList"></div></div></div></section>
-<section class="vista" id="v-numeros" hidden><div class="slot"><div id="perBar"><div class="period-toggle">
+<section class="vista" id="v-numeros" hidden><div class="card" id="entCard"><h2>Reporte para Enterprise</h2><p class="lv-s" style="margin:0 0 12px">En inglés, con el folio de cada carro. No incluye precios ni horarios.</p><div class="lv-f" style="margin:0 0 10px" id="entPer"></div><div class="rpt-dates" id="entDates" style="max-width:420px;margin:0 0 10px"><input type="date" id="entFrom" aria-label="Desde"><input type="date" id="entTo" aria-label="Hasta"></div><p class="lv-s" id="entMsg" style="margin:0 0 12px"></p><div class="lv-f" style="margin:0"><button class="lv-c on" id="entPdf">Descargar PDF</button><button class="lv-c on" id="entXls">Descargar Excel</button></div></div><div class="slot"><div id="perBar"><div class="period-toggle">
 <button class="period-btn active" id="thisWeekBtn" onclick="setThisWeek()">Esta semana (lun–dom)</button>
 <button class="period-btn" id="customBtn" onclick="toggleCustomRange()">Personalizado</button>
 </div>
@@ -1626,6 +1626,63 @@ async function makeXlsx(c){
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fname(c.from,c.to,'xlsx');document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},2000);
 }
 window.__rpt={compute,range};
+
+// ── Reporte para Enterprise (en inglés, por mes, año o fechas) ──
+(function(){
+ const E={per:'mes'},P=[['dia','Hoy'],['mes','Este mes'],['mesant','Mes pasado'],['anio','Este año'],['anioant','Año pasado'],['custom','Otras fechas']];
+ const en=(k,o)=>{const [y,m,d]=k.split('-').map(Number);return new Date(Date.UTC(y,m-1,d,12)).toLocaleDateString('en-US',Object.assign({timeZone:'UTC'},o));};
+ const rng=()=>{const h=dayOf(new Date()),[y,m]=h.split('-').map(Number),iso=(a,b,c)=>new Date(Date.UTC(a,b,c)).toISOString().slice(0,10);
+  return {dia:[h,h],mes:[h.slice(0,8)+'01',h],mesant:[iso(y,m-2,1),iso(y,m-1,0)],anio:[y+'-01-01',h],anioant:[(y-1)+'-01-01',(y-1)+'-12-31'],custom:[$('entFrom').value||h,$('entTo').value||h]}[E.per];};
+ const svc=s=>String(s||'').replace(/COMPLET INT/i,'Complete Interior').replace(/Detallado Completo/gi,'Full Detail').split(' + ').sort().join(' + ')||'Full Detail';
+ const url=u=>/^https:/.test(String(u||''))?String(u):'';
+ const NOMBRE=/^[A-Za-zÁÉÍÓÚÑáéíóúñ]+$/;
+ function data(){const [a,b]=rng();const L=allRecordsCache.map(r=>({r,d:new Date(r.timestamp)})).filter(x=>!isNaN(x.d)).map(x=>({...x,k:dayOf(x.d)})).filter(x=>x.k>=a&&x.k<=b).sort((x,y)=>x.d-y.d||(String(x.r.tracking)<String(y.r.tracking)?-1:1))
+   .map(({r,k})=>({t:r.tracking||'',k,num:/^(#?N\/A$|NO SE VE|DON.?T HAVE)/i.test(String(r.carNumber).trim())?'':r.carNumber,plate:r.plate,vin:r.vin,model:r.model,svc:svc(r.service),br:[r.branch,r.region].map(v=>String(v||'').trim().replace(/^(NAT|NATIONAL)$/i,'National')).filter((v,i,z)=>v&&z.indexOf(v)===i&&v!=='POR CONFIRMAR').join(' / '),tec:NOMBRE.test(r.employee||'')?r.employee:'',ph:url(r.folder)||url(r.carPhoto)}));
+  return {a,b,L};}
+ const cuenta=(L,f)=>{const o={};L.forEach(x=>{const k=f(x);o[k]=(o[k]||0)+1;});return o;};
+ const per=(a,b)=>a===b?en(a,{month:'long',day:'numeric',year:'numeric'}):en(a,{month:'long',day:'numeric',year:'numeric'})+' to '+en(b,{month:'long',day:'numeric',year:'numeric'});
+ const resumen=D=>{const mes=D.a.slice(0,7)!==D.b.slice(0,7);const c=cuenta(D.L,x=>mes?x.k.slice(0,7):x.k);return {mes,filas:Object.keys(c).sort().map(k=>[mes?en(k+'-01',{month:'long',year:'numeric'}):en(k,{weekday:'long',month:'long',day:'numeric'}),c[k]]),sv:Object.entries(cuenta(D.L,x=>x.svc)).sort((x,y)=>y[1]-x[1])};};
+ const nombre=(D,x)=>`ShinyDetail_Report_${D.a}_to_${D.b}.${x}`;
+ function pinta(){$('entPer').innerHTML=P.map(p=>`<button class="lv-c ${E.per===p[0]?'on':''}" data-ep="${p[0]}">${p[1]}</button>`).join('');$('entDates').classList.toggle('on',E.per==='custom');const D=data();$('entMsg').textContent=D.L.length?D.L.length.toLocaleString('en-US')+' carros, del '+lab(D.a,{day:'numeric',month:'long',year:'numeric'})+' al '+lab(D.b,{day:'numeric',month:'long',year:'numeric'}):'No hay carros en esas fechas.';$('entPdf').disabled=$('entXls').disabled=!D.L.length;}
+ async function logo(){try{const b=await(await fetch('/logo-shiny.png')).blob();return await new Promise(o=>{const r=new FileReader();r.onload=()=>o(r.result);r.readAsDataURL(b);});}catch(e){return null;}}
+ async function pdf(D){
+  await loadJs(CDN+'jspdf/2.5.1/jspdf.umd.min.js');await loadJs(CDN+'jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js');
+  const doc=new window.jspdf.jsPDF({unit:'pt',format:'letter',orientation:'landscape',compress:true}),W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight(),M=36,R=resumen(D),lg=await logo();
+  if(lg)doc.addImage(lg,'PNG',M,28,140,31);else{doc.setFontSize(20);doc.text('Shiny Detail',M,50);}
+  doc.setFontSize(10);doc.setTextColor(90,107,123);doc.text('Vehicle Detailing Report',W-M,40,{align:'right'});doc.text(per(D.a,D.b),W-M,54,{align:'right'});
+  doc.setDrawColor(240,185,58);doc.setLineWidth(2);doc.line(M,72,W-M,72);
+  doc.setFont('helvetica','bold');doc.setFontSize(20);doc.setTextColor(47,106,151);doc.text(D.L.length.toLocaleString('en-US')+(D.L.length===1?' vehicle detailed':' vehicles detailed'),M,102);
+  const base={theme:'plain',styles:{fontSize:9,cellPadding:4,textColor:[34,56,76],lineColor:[221,230,236],lineWidth:{bottom:.5}},headStyles:{textColor:[90,107,123],fontStyle:'normal',lineWidth:{bottom:1},lineColor:[47,106,151]}};
+  doc.autoTable({...base,startY:118,margin:{left:M},tableWidth:300,head:[[R.mes?'Month':'Date','Vehicles']],body:R.filas.map(f=>[f[0],f[1].toLocaleString('en-US')]),columnStyles:{1:{halign:'right'}},didParseCell:c=>{if(c.section==='head'&&c.column.index===1)c.cell.styles.halign='right';}});
+  const y=doc.lastAutoTable.finalY,pg=doc.internal.getNumberOfPages();doc.setPage(1);
+  doc.autoTable({...base,startY:118,margin:{left:M+340},tableWidth:260,head:[['Service','Vehicles']],body:R.sv.map(f=>[f[0],f[1].toLocaleString('en-US')]),columnStyles:{1:{halign:'right'}},didParseCell:c=>{if(c.section==='head'&&c.column.index===1)c.cell.styles.halign='right';}});
+  doc.addPage();
+  doc.autoTable({...base,startY:M,margin:{left:M,right:M,top:M,bottom:40},styles:{...base.styles,fontSize:8,cellPadding:3.5},head:[['Tracking no.','Date','Vehicle no.','Plate','VIN','Model','Service','Branch','Technician','Photos']],
+   body:D.L.map(x=>[x.t,en(x.k,{month:'2-digit',day:'2-digit',year:'numeric'}),x.num,x.plate,x.vin,x.model,x.svc,x.br,x.tec,x.ph?{content:'View',url:x.ph}:'']),rowPageBreak:'avoid',columnStyles:{0:{cellWidth:72},1:{cellWidth:56},4:{cellWidth:104}},
+   didParseCell:c=>{if(c.section==='body'&&c.column.index===9)c.cell.styles.textColor=[42,100,150];},
+   didDrawCell:c=>{if(c.section==='body'&&c.column.index===9){const u=c.cell.raw&&c.cell.raw.url;if(u)doc.link(c.cell.x,c.cell.y,c.cell.width,c.cell.height,{url:u});}}});
+  const n=doc.internal.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(120,135,150);doc.text('Shiny Detail, Dallas, TX',M,H-20);doc.text('Page '+i+' of '+n,W-M,H-20,{align:'right'});}
+  doc.save(nombre(D,'pdf'));}
+ async function xls(D){
+  await loadJs(CDN+'exceljs/4.4.0/exceljs.min.js');const wb=new ExcelJS.Workbook(),R=resumen(D),lg=await logo();wb.creator='Shiny Detail';
+  const A={argb:'FF2F6A97'},G={argb:'FF5A6B7B'};
+  const s=wb.addWorksheet('Summary',{views:[{showGridLines:false}]});s.columns=[{width:34},{width:14},{width:6},{width:34},{width:14}];
+  if(lg)s.addImage(wb.addImage({base64:lg,extension:'png'}),{tl:{col:0,row:0},ext:{width:180,height:40}});s.getRow(1).height=36;
+  s.getCell('A3').value='Vehicle Detailing Report';s.getCell('A3').font={size:14,bold:true,color:A};s.getCell('A4').value=per(D.a,D.b);s.getCell('A4').font={color:G};
+  s.getCell('A6').value='Total vehicles detailed';s.getCell('B6').value=D.L.length;['A6','B6'].forEach(c=>s.getCell(c).font={bold:true,size:12});
+  const tabla=(c1,c2,h,F)=>{[[c1,h],[c2,'Vehicles']].forEach(([c,v])=>{const x=s.getCell(c+8);x.value=v;x.font={bold:true,color:A};x.border={bottom:{style:'thin',color:A}};if(c===c2)x.alignment={horizontal:'right'};});F.forEach((f,i)=>{s.getCell(c1+(9+i)).value=f[0];const n=s.getCell(c2+(9+i));n.value=f[1];n.numFmt='#,##0';});};
+  tabla('A','B',R.mes?'Month':'Date',R.filas);tabla('D','E','Service',R.sv);
+  const v=wb.addWorksheet('Vehicles',{views:[{state:'frozen',ySplit:1}]});
+  v.columns=[['Tracking no.',17],['Date',12],['Vehicle no.',12],['Plate',12],['VIN',21],['Model',32],['Service',28],['Branch',18],['Technician',14],['Photos',14]].map(x=>({header:x[0],width:x[1]}));
+  D.L.forEach(x=>{const [yy,mm,dd]=x.k.split('-').map(Number);const w=v.addRow([x.t,new Date(Date.UTC(yy,mm-1,dd)),String(x.num||''),String(x.plate||''),String(x.vin||''),x.model,x.svc,x.br,x.tec,x.ph?{text:'View photos',hyperlink:x.ph}:'']);w.getCell(2).numFmt='mm/dd/yyyy';if(x.ph)w.getCell(10).font={color:{argb:'FF2A6496'},underline:true};});
+  v.getRow(1).eachCell(c=>{c.font={bold:true,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:A};});v.autoFilter={from:'A1',to:'J1'};
+  const b=new Blob([await wb.xlsx.writeBuffer()],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nombre(D,'xlsx');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000);}
+ const corre=f=>async()=>{const D=data();if(D.a>D.b){$('entMsg').textContent='La fecha inicial es posterior a la final.';return;}$('entPdf').disabled=$('entXls').disabled=true;$('entMsg').textContent='Preparando '+D.L.length.toLocaleString('en-US')+' carros…';await new Promise(r=>setTimeout(r,60));try{await f(D);pinta();$('entMsg').textContent+=' Listo, se descargó.';}catch(e){console.error(e);pinta();$('entMsg').textContent='No se pudo generar: '+e.message;}};
+ $('entPdf').onclick=corre(pdf);$('entXls').onclick=corre(xls);
+ $('entCard').addEventListener('click',e=>{const b=e.target.closest('[data-ep]');if(b){E.per=b.dataset.ep;if(E.per==='custom'&&!$('entFrom').value){const h=dayOf(new Date());$('entFrom').value=h.slice(0,8)+'01';$('entTo').value=h;}pinta();}});
+ ['entFrom','entTo'].forEach(i=>$(i).addEventListener('change',pinta));
+ addEventListener('hashchange',()=>{if(location.hash==='#numeros')pinta();});setTimeout(function esp(){typeof allRecordsCache!=='undefined'&&allRecordsCache.length?pinta():setTimeout(esp,1500);},1500);
+})();
 })();
 </script>
 
