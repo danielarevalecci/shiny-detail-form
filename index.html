@@ -1,1371 +1,182 @@
 <!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
-<meta http-equiv="Pragma" content="no-cache"/>
-<meta http-equiv="Expires" content="0"/>
-<title>Shiny Detail — Ingreso de Vehículos</title>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+<html lang="es"><head><meta charset="UTF-8"><title>Shiny Detail</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111417">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
-:root{
-  --bg:#f5f4f0;--white:#fff;--border:#e2e0db;--border-focus:#1a1a1a;
-  --text:#1a1a1a;--muted:#8a8680;--muted2:#b8b4ae;
-  --accent:#1a1a1a;--gold:#f0a500;
-  --green:#22c55e;--green-bg:#f0fdf4;--green-border:#86efac;
-  --radius:16px;--radius-sm:10px;
-  --shadow:0 2px 12px rgba(0,0,0,0.07);
-}
-html{background:var(--bg);}
-body{font-family:'Nunito',sans-serif;color:var(--text);min-height:100vh;padding-bottom:90px;}
-.header{background:var(--white);border-bottom:1px solid var(--border);padding:13px 18px;display:flex;align-items:center;gap:11px;position:sticky;top:0;z-index:100;}
-.logo{width:34px;height:34px;border-radius:9px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
-.h-title{font-size:15px;font-weight:800;letter-spacing:-.3px;}
-.h-sub{font-size:10px;color:var(--muted);font-weight:600;}
-.prog-wrap{background:var(--white);padding:12px 18px 0;border-bottom:1px solid var(--border);}
-.prog-labels{display:flex;justify-content:space-between;margin-bottom:7px;}
-.prog-lbl{font-size:9px;font-weight:800;color:var(--muted2);text-transform:uppercase;letter-spacing:.5px;transition:color .3s;}
-.prog-lbl.active{color:var(--accent);}
-.prog-bg{height:3px;background:var(--border);border-radius:3px;margin-bottom:0;}
-.prog-fill{height:3px;background:var(--accent);border-radius:3px;transition:width .4s cubic-bezier(.4,0,.2,1);}
-.page{display:none;padding:18px;animation:si .28s ease;}
-.page.active{display:block;}
-@keyframes si{from{opacity:0;transform:translateX(14px);}to{opacity:1;transform:none;}}
-.step-num{font-size:10px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:3px;}
-.step-title{font-size:22px;font-weight:900;letter-spacing:-.5px;line-height:1.1;margin-bottom:5px;}
-.step-desc{font-size:13px;color:var(--muted);font-weight:600;line-height:1.4;margin-bottom:22px;}
-.card{background:var(--white);border-radius:var(--radius);border:1px solid var(--border);padding:18px;margin-bottom:14px;box-shadow:var(--shadow);}
-.card-title{font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:14px;}
-.field{margin-bottom:14px;}
-.field:last-child{margin-bottom:0;}
-.flabel{font-size:13px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:5px;}
-.req{color:var(--gold);font-size:15px;line-height:1;}
-input[type=text],input[type=number],input[type=url],input[type=password],textarea,select{
-  width:100%;padding:13px 15px;background:var(--bg);border:2px solid var(--border);
-  border-radius:var(--radius-sm);font-size:15px;font-weight:600;color:var(--text);
-  font-family:'Nunito',sans-serif;transition:border-color .2s,background .2s;outline:none;-webkit-appearance:none;
-}
-input:focus,select:focus,textarea:focus{border-color:var(--border-focus);background:var(--white);}
-input.ai-filled{border-color:var(--green);background:var(--green-bg);}
-select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='8' viewBox='0 0 13 8'%3E%3Cpath d='M1 1l5.5 5.5L12 1' stroke='%238a8680' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 15px center;padding-right:42px;}
-select option{background:var(--white);}
-.emp-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
-.emp-card{background:var(--bg);border:2px solid var(--border);border-radius:var(--radius-sm);padding:14px 12px;cursor:pointer;transition:all .15s;text-align:center;}
-.emp-card.selected{border-color:var(--accent);background:var(--accent);}
-.emp-card.selected .emp-name{color:#fff;}
-.emp-card.selected .emp-icon{background:rgba(255,255,255,.18);}
-.emp-counter{font-size:11px;font-weight:700;color:var(--text-muted);margin-top:5px;min-height:14px;transition:color .2s;}
-.emp-card.selected .emp-counter{color:rgba(255,255,255,.85);}
-.emp-counter.loaded{color:var(--accent);}
-.emp-card.selected .emp-counter.loaded{color:#fff;}
-.emp-counter.zero{color:var(--text-muted);opacity:.6;}
-
-.emp-icon{width:38px;height:38px;border-radius:50%;background:var(--white);margin:0 auto 8px;display:flex;align-items:center;justify-content:center;font-size:18px;transition:background .15s;border:1px solid var(--border);}
-.emp-name{font-size:14px;font-weight:800;}
-.emp-card:active{transform:scale(.96);}
-.region-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
-.r-chip{background:var(--bg);border:2px solid var(--border);border-radius:var(--radius-sm);padding:18px 10px;cursor:pointer;transition:all .15s;text-align:center;}
-.r-chip.selected{border-color:var(--accent);background:var(--accent);color:#fff;}
-.r-chip-label{font-size:12px;font-weight:800;}
-.r-chip-sub{font-size:10px;color:var(--muted);margin-top:1px;font-weight:600;}
-.r-chip.selected .r-chip-sub{color:rgba(255,255,255,.7);}
-.r-chip:active{transform:scale(.97);}
-.photo-guide{margin-bottom:14px;}
-.photo-guide-title{font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px;}
-.photo-tip{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-sm);padding:13px;display:flex;align-items:center;gap:13px;margin-bottom:9px;}
-.photo-tip-img{width:68px;height:52px;border-radius:8px;background:var(--bg);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:28px;border:1px solid var(--border);position:relative;overflow:hidden;}
-.photo-tip-name{font-size:13px;font-weight:800;margin-bottom:2px;}
-.photo-tip-desc{font-size:11px;color:var(--muted);font-weight:600;line-height:1.4;}
-.photo-zone{background:var(--bg);border:2px dashed var(--border);border-radius:var(--radius);padding:18px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;position:relative;overflow:hidden;min-height:120px;transition:border-color .2s,background .2s;margin-bottom:10px;}
-.photo-zone.has-photo{border-style:solid;border-color:var(--green);background:var(--green-bg);}
-.photo-zone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
-.pz-prev{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;border-radius:calc(var(--radius) - 2px);pointer-events:none;}
-.pz-prev.show{display:block;}
-.pz-overlay{position:absolute;inset:0;background:rgba(0,0,0,.35);display:none;align-items:center;justify-content:center;border-radius:calc(var(--radius) - 2px);pointer-events:none;}
-.pz-overlay.show{display:flex;}
-.pz-change{background:rgba(255,255,255,.9);color:#1a1a1a;font-size:11px;font-weight:700;padding:5px 12px;border-radius:20px;}
-.pz-done{position:absolute;top:8px;right:8px;width:22px;height:22px;background:var(--green);border-radius:50%;display:none;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:800;pointer-events:none;}
-.pz-done.show{display:flex;}
-.pz-icon{font-size:26px;margin-bottom:6px;}
-.pz-label{font-size:12px;font-weight:800;text-align:center;}
-.pz-sub{font-size:10px;color:var(--muted);font-weight:600;margin-top:2px;}
-.scan-cta{width:100%;background:var(--accent);color:#fff;border:none;border-radius:var(--radius);padding:16px;font-size:15px;font-weight:800;font-family:'Nunito',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;transition:transform .15s,opacity .2s;margin-bottom:11px;}
-.scan-cta:disabled{opacity:.3;cursor:not-allowed;}
-.scan-cta:active:not(:disabled){transform:scale(.98);}
-.scan-anim{display:none;background:var(--white);border-radius:var(--radius);padding:28px 18px;text-align:center;border:1px solid var(--border);margin-bottom:11px;}
-.scan-anim.show{display:block;}
-.scan-rings{width:56px;height:56px;margin:0 auto 14px;position:relative;}
-.ring{position:absolute;border-radius:50%;border:2px solid var(--accent);animation:rp 2s ease-in-out infinite;}
-.ring:nth-child(1){inset:0;animation-delay:0s;}
-.ring:nth-child(2){inset:-8px;opacity:.45;animation-delay:.3s;}
-.ring:nth-child(3){inset:-16px;opacity:.2;animation-delay:.6s;}
-@keyframes rp{0%,100%{transform:scale(.9);opacity:.8;}50%{transform:scale(1.1);opacity:1;}}
-.scan-dot{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:20px;}
-.scan-msg{font-size:14px;font-weight:700;}
-.scan-sub{font-size:11px;color:var(--muted);font-weight:600;margin-top:3px;}
-.ai-tag{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:700;background:#dcfce7;color:#15803d;padding:2px 8px;border-radius:20px;margin-left:6px;}
-.svc-list{display:flex;flex-direction:column;gap:9px;}
-.svc-item{background:var(--bg);border:2px solid var(--border);border-radius:var(--radius-sm);padding:14px 16px;cursor:pointer;transition:all .15s;display:flex;align-items:center;gap:14px;}
-.svc-item.selected{border-color:var(--accent);background:#f8f8f6;}
-.svc-check{width:22px;height:22px;border-radius:6px;border:2px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;transition:all .15s;background:var(--white);}
-.svc-item.selected .svc-check{background:var(--accent);border-color:var(--accent);color:#fff;}
-.svc-body{flex:1;}
-.svc-name{font-size:14px;font-weight:800;}
-.svc-desc{font-size:11px;color:var(--muted);font-weight:600;margin-top:1px;}
-.svc-price{display:none;}
-.svc-item:active{transform:scale(.98);}
-.total-bar{display:none;}
-.total-bar-label{font-size:13px;font-weight:700;color:rgba(255,255,255,.75);}
-.total-bar-val{font-size:24px;font-weight:900;color:#fff;}
-.review-block{background:var(--white);border-radius:var(--radius);border:1px solid var(--border);overflow:hidden;margin-bottom:12px;}
-.rv-section{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);padding:10px 15px 8px;background:var(--bg);border-bottom:1px solid var(--border);}
-.rv-row{display:flex;justify-content:space-between;align-items:flex-start;padding:11px 15px;border-bottom:1px solid var(--border);}
-.rv-row:last-child{border-bottom:none;}
-.rv-k{font-size:12px;font-weight:700;color:var(--muted);flex-shrink:0;}
-.rv-v{font-size:13px;font-weight:800;text-align:right;max-width:58%;}
-.rv-v.empty{color:var(--muted2);font-weight:600;font-style:italic;}
-.submit-btn{width:100%;padding:22px;background:var(--gold);font-size:18px;letter-spacing:-.3px;box-shadow:0 4px 18px rgba(240,165,0,0.45);color:#fff;border:none;border-radius:var(--radius);font-size:16px;font-weight:800;font-family:'Nunito',sans-serif;cursor:pointer;transition:transform .15s,opacity .2s;display:flex;align-items:center;justify-content:center;gap:8px;}
-.submit-btn:disabled{opacity:.4;cursor:not-allowed;}
-.submit-btn:active:not(:disabled){transform:scale(.98);}
-.suc-circle{width:72px;height:72px;border-radius:50%;background:var(--green-bg);border:3px solid var(--green);display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 18px;}
-.suc-title{font-size:24px;font-weight:900;letter-spacing:-.4px;text-align:center;margin-bottom:5px;}
-.suc-sub{font-size:13px;color:var(--muted);font-weight:600;text-align:center;line-height:1.5;margin-bottom:22px;}
-.nav-bar{position:fixed;bottom:0;left:0;right:0;background:var(--white);border-top:1px solid var(--border);padding:11px 18px;display:flex;gap:9px;z-index:100;}
-.nav-back{width:50px;height:50px;border-radius:var(--radius-sm);background:var(--bg);border:2px solid var(--border);font-size:19px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:border-color .2s;}
-.nav-back:hover{border-color:var(--accent);}
-.nav-fwd{flex:1;height:50px;border-radius:var(--radius-sm);background:var(--accent);color:#fff;border:none;font-size:15px;font-weight:800;font-family:'Nunito',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;transition:transform .15s,opacity .2s;}
-.nav-fwd:disabled{opacity:.3;cursor:not-allowed;}
-.nav-fwd:active:not(:disabled){transform:scale(.98);}
-.toast{position:fixed;bottom:72px;left:50%;transform:translateX(-50%) translateY(10px);background:var(--accent);color:#fff;font-size:12px;font-weight:700;padding:9px 18px;border-radius:28px;opacity:0;transition:all .3s;white-space:nowrap;z-index:200;pointer-events:none;}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
-.toast.green{background:var(--green);}
-.spin{display:inline-block;width:17px;height:17px;border-radius:50%;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;animation:sp .7s linear infinite;}
-@keyframes sp{to{transform:rotate(360deg);}}
-.lang-toggle{display:flex;align-items:center;border:1px solid var(--border);border-radius:20px;overflow:hidden;flex-shrink:0;}
-.lang-pill{font-size:10px;font-weight:800;padding:3px 9px;cursor:pointer;color:var(--muted);background:var(--white);transition:all .15s;}
-.lang-pill.active{background:var(--accent);color:#fff;}
-.carnum-card{background:var(--white);border-radius:var(--radius);border:2px solid var(--gold);padding:16px 18px;margin-bottom:14px;box-shadow:var(--shadow);}
-.carnum-title{font-size:11px;font-weight:800;color:#7c3d00;text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px;display:flex;align-items:center;gap:5px;}
-.carnum-help{font-size:11px;color:var(--muted);font-weight:600;line-height:1.4;margin-bottom:10px;}
-</style>
-</head>
-<body>
-
-<div class="header">
-  <div class="logo">✦</div>
-  <div>
-    <div class="h-title">Shiny Detail</div>
-    <div class="h-sub" data-i18n="appSub">Ingreso de Vehículos</div>
-  </div>
-  <div style="margin-left:auto;display:flex;align-items:center;gap:8px;">
-    <div class="lang-toggle">
-      <span class="lang-pill" id="langPillEs" onclick="setLang('es')">ES</span>
-      <span class="lang-pill" id="langPillEn" onclick="setLang('en')">EN</span>
-    </div>
-    <span id="pendingBadge" onclick="syncPending()" style="font-size:10px;font-weight:800;color:var(--green);background:var(--green-bg);padding:3px 8px;border-radius:10px;cursor:pointer;">✓ <span data-i18n="upToDate">Al día</span></span>
-    <span onclick="openHistory()" style="font-size:11px;font-weight:800;color:var(--muted);cursor:pointer;text-decoration:underline;">📋 <span data-i18n="history">Historial</span></span>
-    <a href='/panel-daniel' style='font-size:11px;font-weight:800;color:var(--muted);text-decoration:underline;'>📊 <span data-i18n="panel">Panel</span></a>
-  </div>
-</div>
-
-<div class="prog-wrap" id="progWrap">
-  <div class="prog-labels">
-    <span class="prog-lbl active" id="lbl0" data-i18n="stepWho">Quién</span>
-    <span class="prog-lbl" id="lbl1" data-i18n="stepVehicle">Vehículo</span>
-    <span class="prog-lbl" id="lbl2" data-i18n="stepService">Servicio</span>
-    <span class="prog-lbl" id="lbl3" data-i18n="stepReview">Revisión</span>
-  </div>
-  <div class="prog-bg"><div class="prog-fill" id="progFill" style="width:25%"></div></div>
-</div>
-
-<!-- PAGE 0: EMPLEADO -->
-<div class="page active" id="page0">
-  <div class="step-num" data-i18n="step1of4">Paso 1 de 4</div>
-  <div class="step-title" data-i18n="whoTitle">¿Quién está registrando?</div>
-  <div class="step-desc" data-i18n="whoDesc">Toca tu nombre y llena los datos de tu sucursal 👇</div>
-  <div class="card">
-    <div class="card-title"><span data-i18n="selectYourName">Selecciona tu nombre</span> <span class="req">*</span></div>
-    <div class="emp-grid" id="empGrid"></div>
-    <input type="hidden" id="fEmployee"/>
-    <div id="clockBox" style="display:none;margin-top:12px;padding:12px;border:2px dashed var(--border);border-radius:var(--radius-sm);align-items:center;justify-content:space-between;gap:10px;">
-      <div id="clockStatus" style="font-size:12px;font-weight:700;color:var(--text-muted);">···</div>
-      <button type="button" id="clockBtn" onclick="doClock()" style="border:none;border-radius:10px;padding:10px 16px;font-weight:800;font-size:13px;color:#fff;background:#16a34a;cursor:pointer;white-space:nowrap;">Entrada</button>
-    </div>
-  </div>
-  <div class="card">
-    <div class="card-title"><span data-i18n="region">Región</span> <span class="req">*</span></div>
-    <div class="region-grid" id="regionGrid"></div>
-    <input type="hidden" id="fRegion"/>
-  </div>
-  <div class="card">
-    <div class="card-title" data-i18n="branchData">Datos de la sucursal</div>
-    <div class="field"><div class="flabel"><span data-i18n="receivedBy">Recibido por (Manager)</span> <span class="req">*</span></div><input type="text" id="fManager" data-i18n-placeholder="managerPlaceholder" placeholder="Nombre del manager"/></div>
-    <div class="field"><div class="flabel"><span data-i18n="branchNumber">Número de sucursal</span> <span class="req">*</span></div><input type="text" id="fBranch" data-i18n-placeholder="branchPlaceholder" placeholder="ej. 1212 o A-12"/></div>
-    <div class="field" id="zonaField" style="display:none;">
-      <div class="flabel"><span data-i18n="branchZone">Zona de la sucursal</span> <span class="req">*</span></div>
-      <select id="fZona" onchange="onZonaChange()">
-        <option value="" data-i18n="selectZone">Selecciona la zona...</option>
-      </select>
-      <input type="text" id="fZonaCustom" data-i18n-placeholder="typeZonePlaceholder" placeholder="Escribe tu zona" style="display:none;margin-top:10px;"/>
-    </div>
-  </div>
-</div>
-
-<!-- PAGE 1: VEHÍCULO -->
-<div class="page" id="page1">
-  <div class="step-num" data-i18n="step2of4">Paso 2 de 4</div>
-  <div class="step-title" data-i18n="scanTitle">Escanea el vehículo</div>
-  <div class="step-desc" data-i18n="scanDesc">Toma las fotos de abajo — la IA llena los datos ✨</div>
-
-  <div class="carnum-card">
-    <div class="carnum-title">🔢 <span data-i18n="carNumberTitle">Número de Auto</span> <span class="req">*</span></div>
-    <div class="carnum-help" data-i18n="carNumberHelp">Este dato es obligatorio. Escríbelo directamente desde la tarjeta del carro.</div>
-    <input type="text" id="fCarNumberMain" data-i18n-placeholder="carNumberPlaceholder" placeholder="ej. 7XV3RK" />
-  </div>
-
-  <div class="photo-guide">
-    <div class="photo-guide-title" data-i18n="photoGuideTitle">📸 Guía de fotos</div>
-    <div class="photo-tip">
-      <div class="photo-tip-img">
-        <svg width="68" height="52" viewBox="0 0 68 52" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect width="68" height="52" fill="#f0ede8" rx="7"/>
-          <rect x="8" y="22" width="52" height="18" rx="4" fill="#1a1a1a"/>
-          <rect x="16" y="13" width="36" height="13" rx="3" fill="#333"/>
-          <rect x="19" y="15" width="13" height="9" rx="2" fill="#7ec8e3"/>
-          <rect x="36" y="15" width="13" height="9" rx="2" fill="#7ec8e3"/>
-          <rect x="24" y="31" width="20" height="7" rx="2" fill="#fff"/>
-          <text x="34" y="37" font-size="5" font-weight="700" fill="#1a1a1a" text-anchor="middle" font-family="monospace">ABC 123</text>
-          <circle cx="18" cy="40" r="5" fill="#555"/><circle cx="18" cy="40" r="2.5" fill="#888"/>
-          <circle cx="50" cy="40" r="5" fill="#555"/><circle cx="50" cy="40" r="2.5" fill="#888"/>
-          <path d="M3 8 L3 3 L8 3" stroke="#f0a500" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-          <path d="M65 8 L65 3 L60 3" stroke="#f0a500" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-          <path d="M3 44 L3 49 L8 49" stroke="#f0a500" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-          <path d="M65 44 L65 49 L60 49" stroke="#f0a500" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-        </svg>
-      </div>
-      <div class="photo-tip-body"><div class="photo-tip-name" data-i18n="tipCarName">Frente o parte trasera del carro</div><div class="photo-tip-desc" data-i18n="tipCarDesc">Captura la placa completa + el modelo del carro. Párate a 1.5–2.5 m de distancia.</div></div>
-    </div>
-    <div class="photo-tip">
-      <div class="photo-tip-img">
-        <svg width="68" height="52" viewBox="0 0 68 52" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect width="68" height="52" fill="#f0ede8" rx="7"/>
-          <rect x="12" y="5" width="44" height="42" rx="4" fill="#ccc"/>
-          <rect x="16" y="9" width="36" height="34" rx="3" fill="#888"/>
-          <rect x="18" y="28" width="32" height="12" rx="2" fill="#fff"/>
-          <text x="34" y="36" font-size="4" fill="#1a1a1a" text-anchor="middle" font-family="monospace">VIN: 1HGBH41J...</text>
-          <path d="M34 23 L34 27" stroke="#f0a500" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-          <path d="M31 25.5 L34 28.5 L37 25.5" stroke="#f0a500" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M3 5 L3 2 L6 2" stroke="#f0a500" stroke-width="1.2" fill="none" stroke-linecap="round"/>
-          <path d="M65 5 L65 2 L62 2" stroke="#f0a500" stroke-width="1.2" fill="none" stroke-linecap="round"/>
-          <path d="M3 47 L3 50 L6 50" stroke="#f0a500" stroke-width="1.2" fill="none" stroke-linecap="round"/>
-          <path d="M65 47 L65 50 L62 50" stroke="#f0a500" stroke-width="1.2" fill="none" stroke-linecap="round"/>
-        </svg>
-      </div>
-      <div class="photo-tip-body"><div class="photo-tip-name" data-i18n="tipVinName">VIN en el marco de la puerta</div><div class="photo-tip-desc" data-i18n="tipVinDesc">Abre la puerta del conductor — busca la calcomanía blanca en el marco.</div></div>
-    </div>
-    <div style="background:#fff3cd;border:1px solid #f0a500;border-radius:10px;padding:11px 13px;font-size:11px;font-weight:700;color:#7c3d00;line-height:1.6;" data-i18n-html="photoDosDonts">
-      ✅ Buena luz · foto derecha (no inclinada) · texto completo y enfocado<br/>
-      ❌ Evita fotos borrosas, muy oscuras, con reflejos, o cortadas
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="card-title" data-i18n="uploadPhotos">Sube tus fotos</div>
-    <div class="photo-zone" id="carZone">
-      <input type="file" id="carInput" accept="image/*" capture="environment"/>
-      <img class="pz-prev" id="carPrev"/>
-      <div class="pz-overlay" id="carOvr"><div class="pz-change" data-i18n="changePhoto">Cambiar foto</div></div>
-      <div class="pz-done" id="carDone">✓</div>
-      <div id="carPh"><div class="pz-icon">🚗</div><div class="pz-label" data-i18n="carPhotoLabel">Foto del carro</div><div class="pz-sub" data-i18n="carPhotoSub">Frente o trasera — placa visible</div></div>
-    </div>
-    <div class="photo-zone" id="vinZone">
-      <input type="file" id="vinInput" accept="image/*" capture="environment"/>
-      <img class="pz-prev" id="vinPrev"/>
-      <div class="pz-overlay" id="vinOvr"><div class="pz-change" data-i18n="changePhoto">Cambiar foto</div></div>
-      <div class="pz-done" id="vinDone">✓</div>
-      <div id="vinPh"><div class="pz-icon">🔢</div><div class="pz-label" data-i18n="vinPhotoLabel">Número VIN</div><div class="pz-sub" data-i18n="vinPhotoSub">Tablero o calcomanía del marco</div></div>
-    </div>
-
-    <div style="display:flex;gap:9px;margin-bottom:11px;">
-      <button class="scan-cta" id="scanBtn" disabled onclick="runScan()" style="margin-bottom:0;flex:2;">
-        <span id="scanBtnTxt">✦  <span data-i18n="scanWithAi">Escanear con IA</span></span>
-      </button>
-      <button class="scan-cta" id="manualBtn" onclick="showManualEntry()" style="margin-bottom:0;flex:1;background:var(--bg);color:var(--text);border:2px solid var(--border);">
-        ✏️ <span data-i18n="manual">Manual</span>
-      </button>
-    </div>
-    <div class="scan-anim" id="scanAnim">
-      <div class="scan-rings"><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="scan-dot">✦</div></div>
-      <div class="scan-msg" id="scanMsg" data-i18n="analyzing">Analizando imágenes...</div>
-      <div class="scan-sub" id="scanSub" data-i18n="takesSeconds">Esto toma unos segundos</div>
-    </div>
-  </div>
-
-  <div class="card" id="vCard" style="display:none;">
-    <div class="card-title"><span data-i18n="vehicleData">Datos del vehículo</span> <span class="ai-tag">✦ <span data-i18n="aiFilled">Llenado por IA</span></span></div>
-    <div class="field"><div class="flabel" data-i18n="plate">Placa</div><input type="text" id="fPlate" placeholder="ej. XKX7590"/></div>
-    <div class="field"><div class="flabel" data-i18n="vinNumber">Número VIN</div><input type="text" id="fVin" data-i18n-placeholder="vin17" placeholder="VIN de 17 caracteres" style="font-family:monospace;font-size:13px;letter-spacing:1px;"/></div>
-    <div class="field"><div class="flabel" data-i18n="modelYear">Modelo y Año</div><input type="text" id="fModel" placeholder="ej. Chevrolet Tahoe 2025"/></div>
-    <div id="vCardOk" style="background:#f0fdf4;border:1px solid #86efac;border-radius:9px;padding:9px 13px;display:flex;align-items:center;gap:8px;margin-top:4px;">
-      <span style="font-size:16px;">✅</span>
-      <span style="font-size:12px;font-weight:700;color:#15803d;" data-i18n="dataExtracted">¡Datos extraídos! Edita si es necesario.</span>
-    </div>
-    <div id="vCardWarn" style="display:none;background:#fff3cd;border:1px solid #f0a500;border-radius:9px;padding:9px 13px;margin-top:4px;font-size:12px;font-weight:700;color:#7c3d00;line-height:1.5;">
-      <span data-i18n="notReadWell">⚠️ No se leyó muy bien — revisa los datos abajo o</span>
-      <span onclick="retakePhotos()" style="text-decoration:underline;cursor:pointer;" data-i18n="retakePhotos">vuelve a tomar las fotos</span>.
-    </div>
-  </div>
-
-  <div class="card" id="manualCard" style="display:none;">
-    <div class="card-title" data-i18n="enterManually">Ingresar manualmente</div>
-    <div class="field"><div class="flabel" data-i18n="plate">Placa</div><input type="text" id="fPlate2" placeholder="ej. XKX7590"/></div>
-    <div class="field"><div class="flabel" data-i18n="vinNumber">Número VIN</div><input type="text" id="fVin2" data-i18n-placeholder="vin17" placeholder="VIN de 17 caracteres" style="font-family:monospace;font-size:13px;"/></div>
-    <div class="field"><div class="flabel" data-i18n="modelYear">Modelo y Año</div><input type="text" id="fModel2" placeholder="ej. Chevrolet Tahoe 2025"/></div>
-  </div>
-</div>
-
-<!-- PAGE 2: SERVICIO -->
-<div class="page" id="page2">
-  <div class="step-num" data-i18n="step3of4">Paso 3 de 4</div>
-  <div class="step-title" data-i18n="servicesTitle">Servicios</div>
-  <div class="step-desc" data-i18n="servicesDesc">Selecciona uno o más</div>
-  <div class="card">
-    <div class="card-title" data-i18n="selectServices">Selecciona servicios (toca para agregar)</div>
-    <div style="background:#fff3cd;border:1px solid #f0a500;border-radius:10px;padding:9px 13px;margin-bottom:12px;font-size:12px;font-weight:700;color:#7c3d00;" id="priceNote" data-i18n="priceNoteDefault">
-      ⚠️ Los precios dependen de tu región. Selecciona tu región en el Paso 1.
-    </div>
-    <div class="svc-list" id="svcList"></div>
-    <div class="total-bar">
-      <div class="total-bar-label" data-i18n="total">Total</div>
-      <div class="total-bar-val" id="totalVal">$0</div>
-    </div>
-  </div>
-  <div style="background:var(--accent);border-radius:var(--radius);padding:20px 18px;margin-bottom:14px;text-align:center;">
-    <div style="font-size:28px;margin-bottom:6px;">💪</div>
-    <div style="font-size:17px;font-weight:900;color:#fff;letter-spacing:-.3px;" data-i18n="greatWorkToday">¡Buen trabajo hoy!</div>
-    <div style="font-size:13px;font-weight:600;color:rgba(255,255,255,.7);margin-top:4px;" data-i18n="keepShining">Que siga brillando.</div>
-  </div>
-</div>
-
-<!-- PAGE 3: REVISIÓN -->
-<div class="page" id="page3">
-  <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
-    <button onclick="goPrev()" style="background:var(--bg);border:2px solid var(--border);border-radius:var(--radius-sm);padding:8px 14px;font-size:13px;font-weight:800;font-family:'Nunito',sans-serif;cursor:pointer;color:var(--text);" data-i18n="back">← Regresar</button>
-    <span style="font-size:10px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:1px;" data-i18n="step4of4">Paso 4 de 4</span>
-  </div>
-  <div class="step-title" data-i18n="reviewTitle">¿Todo se ve bien?</div>
-  <div class="step-desc" data-i18n-html="reviewDesc">Revisa tu información — luego presiona el <strong>botón amarillo</strong> de abajo para guardar 👇</div>
-  <div id="rvContent"></div>
-  <button class="submit-btn" id="submitBtn" onclick="submitData()">
-    <span id="submitTxt">✅  <span data-i18n="confirmSave">Confirmar y Guardar — Toca aquí para terminar</span></span>
-  </button>
-  <div id="submitNote" style="text-align:center;font-size:11px;color:var(--muted);font-weight:600;margin-top:8px;"></div>
-</div>
-
-<!-- PAGE 4: ÉXITO -->
-<div class="page" id="page4">
-  <div style="padding-top:30px;">
-    <div class="suc-circle">✅</div>
-    <div class="suc-title" data-i18n="done">¡Listo!</div>
-    <div class="suc-sub" data-i18n-html="savedSub">Registro guardado en Google Sheets.<br/>¿Listo para el siguiente vehículo?</div>
-    <div id="sucSummary"></div>
-    <button onclick="resetAll()" style="width:100%;padding:15px;background:var(--accent);color:#fff;border:none;border-radius:var(--radius);font-size:15px;font-weight:800;font-family:'Nunito',sans-serif;cursor:pointer;margin-top:20px;" data-i18n="newVehicle">+ Nuevo Vehículo</button>
-  </div>
-</div>
-
-<!-- PAGE HISTORIAL -->
-<div class="page" id="pageHistory"></div>
-
-<div class="nav-bar" id="navBar">
-  <div class="nav-back" id="navBack" onclick="goPrev()" style="display:none;">←</div>
-  <button class="nav-fwd" id="navFwd" onclick="goNext()"><span data-i18n="continue">Continuar →</span></button>
-</div>
-<div id="pinOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:300;align-items:center;justify-content:center;padding:20px;">
-  <div style="background:#fff;border-radius:16px;padding:22px 20px;width:100%;max-width:300px;text-align:center;">
-    <div style="font-size:30px;margin-bottom:6px;">🔒</div>
-    <div id="pinWho" style="font-size:16px;font-weight:800;margin-bottom:4px;"></div>
-    <div id="pinMsg" style="font-size:12px;font-weight:600;color:var(--text-muted);margin-bottom:12px;">Escribe tu PIN de 4 dígitos</div>
-    <input id="pinInput" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" style="width:100%;text-align:center;font-size:26px;letter-spacing:10px;padding:10px;border:2px solid var(--border);border-radius:10px;font-family:inherit;"/>
-    <div id="pinErr" style="min-height:16px;font-size:12px;font-weight:700;color:#dc2626;margin-top:8px;"></div>
-    <div style="display:flex;gap:8px;margin-top:10px;">
-      <button type="button" onclick="closePin()" style="flex:1;padding:11px;border:2px solid var(--border);background:#fff;border-radius:10px;font-weight:800;font-family:inherit;cursor:pointer;">Cancelar</button>
-      <button type="button" id="pinOk" onclick="submitPin()" style="flex:1;padding:11px;border:none;background:var(--accent);color:#fff;border-radius:10px;font-weight:800;font-family:inherit;cursor:pointer;">Entrar</button>
-    </div>
-  </div>
-</div>
-<div class="toast" id="toast"></div>
-
+:root{color-scheme:light;--bg:#f3f4f2;--card:#fff;--ink:#111417;--mut:#5c6368;--line:#d5d9d8;--gold:#ffb400;--ok:#0b7a43;--okbg:#e2f5ea;--warn:#7a4a00;--warnbg:#fff1cc;--err:#b3261e}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--ink);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+header b{font-size:19px;font-weight:900;margin-right:auto}
+header button{min-height:36px;padding:4px 12px;border-radius:18px;border:1px solid #fff5;background:none;color:#fff;font-size:14px}
+main{max-width:540px;margin:auto;padding:18px 16px 120px}
+h1{font-size:30px;line-height:1.08;font-weight:900;margin:0 0 6px}h2{font-size:19px;font-weight:900;margin:26px 0 10px}p{margin:0 0 14px}
+.mut{color:var(--mut);font-size:15px}
+button,input,select{font:inherit;color:inherit}
+button{font-weight:700;cursor:pointer;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--card);padding:8px 14px}
+button:disabled{opacity:.45}button:active:not(:disabled){transform:scale(.98)}
+:focus-visible{outline:3px solid #2f7df6;outline-offset:2px}
+.go{width:100%;min-height:60px;background:var(--gold);border-color:var(--gold);color:#111417;font-size:19px;font-weight:900}
+.link{background:none;border:0;text-decoration:underline;color:var(--mut);min-height:44px;padding:4px 0;font-size:15px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:4}
+.bar div{max-width:508px;margin:auto;display:flex;gap:8px}.bar .back{flex:none;width:92px;min-height:60px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.emp{min-height:84px;font-size:20px;font-weight:900}
+.pick[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+label{display:block;font-weight:700;margin:0 0 12px}label input,label select{display:block;width:100%;min-height:52px;margin-top:4px;padding:8px 14px;font-size:18px;font-weight:700;border:2px solid var(--line);border-radius:12px;background:var(--card);text-transform:uppercase}
+label input::placeholder{font-weight:500;text-transform:none;color:#8a9195}label input.ai{border-color:var(--ok);background:var(--okbg)}
+.place{display:flex;align-items:center;gap:8px;margin-bottom:14px}.place span{flex:1;font-weight:700}
+.note{background:var(--warnbg);color:var(--warn);border-radius:12px;padding:12px 14px;margin:0 0 14px;font-weight:700}.note.ok{background:var(--okbg);color:var(--ok)}
+.item{background:var(--card);border-radius:14px;padding:14px;margin-bottom:10px;border:2px solid var(--line)}.item b{font-size:18px;display:block}.item .go{margin-top:10px;min-height:52px;font-size:17px}
+.shot{width:100%;height:118px;background:var(--card) center/cover;font-size:16px;line-height:1.2;border-style:dashed}
+.done{border:3px solid var(--ok)!important}.done.shot,.slot.done{color:#fff;text-shadow:0 0 3px #000,0 1px 5px #000}
+.car{position:relative;height:400px;margin:4px 0 10px}.car svg{position:absolute;left:50%;top:0;height:100%;transform:translateX(-50%)}
+.slot{position:absolute;width:31.5%;height:88px;padding:4px;font-size:15px;line-height:1.15;background:var(--card) center/cover}.slot.next{border-color:var(--gold);border-width:4px}.slot.na{border-style:dashed;color:var(--mut);background:var(--bg)}
+.pins{display:flex;justify-content:center;gap:14px;margin:18px 0}.pins i{width:18px;height:18px;border-radius:50%;border:2px solid var(--ink)}.pins i.on{background:var(--ink)}
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:320px;margin:auto}.keys button{min-height:66px;font-size:26px}
+#toast{position:fixed;left:16px;right:16px;bottom:96px;max-width:508px;margin:auto;background:var(--ink);color:#fff;border-radius:12px;padding:14px 16px;font-weight:700;z-index:9}#toast.ok{background:var(--ok)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<header><b>Shiny Detail</b><button id="sync" aria-live="polite"></button><button id="lang"></button></header>
+<main id="app"></main><div class="bar" id="bar" hidden><div id="barIn"></div></div>
+<div id="toast" role="status" hidden></div>
+<input type="file" id="cam" accept="image/*" capture="environment" hidden>
 <script>
-let cur=0, carB64=null, vinB64=null, aiDone=false;
-let selectedSvcs=new Set();
-
-var SHEETS_URL='https://script.google.com/macros/s/AKfycbwE9v3w5n_CjRu9E0FshcIjf_c5RfCJrklg4UTye-AvnWj2pN9SImjOq_3V94vMvj4L/exec';
-
-let REGIONS=[
-  {key:'National',label:'🌎 Nacional',sub:'Precio especial',price:70,autoFillBranch:true},
-  {key:'Branch Externa',label:'🏢 Sucursal Externa',sub:'Precio estándar',price:75,autoFillBranch:false}
-];
-let SERVICES=[
-  {key:'15-Seat Van',label:'🚐 Van de 15 Asientos',sub:'Detallado completo — van grande',price:115}
-];
-let EMPLOYEES=[
-  {key:'Alan',label:'Alan'},{key:'Adrian',label:'Adrian'}
-];
-let ZONES=[
-  {key:'CC',label:'CC'},{key:'DD',label:'DD'},{key:'EE',label:'EE'},{key:'Otro',label:'Otra zona'}
-];
-let historyRecords=[];
-
-// ═══════════════════════════════════════════════════════════
-// I18N — traducciones ES / EN. Los nombres que vienen de la
-// pestaña Config de Sheets (regiones, servicios, empleados) NO
-// se traducen aquí — se muestran tal cual los escribas en Sheets.
-// ═══════════════════════════════════════════════════════════
-const I18N = {
-  es: {
-    appSub: "Ingreso de Vehículos", upToDate: "Al día", history: "Historial", panel: "Panel",
-    stepWho: "Quién", stepVehicle: "Vehículo", stepService: "Servicio", stepReview: "Revisión",
-    step1of4: "Paso 1 de 4", whoTitle: "¿Quién está registrando?", whoDesc: "Toca tu nombre y llena los datos de tu sucursal 👇",
-    selectYourName: "Selecciona tu nombre", region: "Región", branchData: "Datos de la sucursal",
-    receivedBy: "Recibido por (Manager)", managerPlaceholder: "Nombre del manager",
-    branchNumber: "Número de sucursal", branchPlaceholder: "ej. 1212 o A-12",
-    branchZone: "Zona de la sucursal", selectZone: "Selecciona la zona...", typeZonePlaceholder: "Escribe tu zona",
-    step2of4: "Paso 2 de 4", scanTitle: "Escanea el vehículo", scanDesc: "Toma las fotos de abajo — la IA llena los datos ✨",
-    carNumberTitle: "Número de Auto",
-    carNumberHelp: "Este dato es obligatorio. Escríbelo directamente desde la tarjeta del carro.",
-    carNumberPlaceholder: "ej. 42",
-    photoGuideTitle: "📸 Guía de fotos",
-    tipCarName: "Frente o parte trasera del carro", tipCarDesc: "Captura la placa completa + el modelo del carro. Párate a 1.5–2.5 m de distancia.",
-    tipVinName: "VIN en el marco de la puerta", tipVinDesc: "Abre la puerta del conductor — busca la calcomanía blanca en el marco.",
-    photoDosDonts: "✅ Buena luz · foto derecha (no inclinada) · texto completo y enfocado<br/>❌ Evita fotos borrosas, muy oscuras, con reflejos, o cortadas",
-    uploadPhotos: "Sube tus fotos", changePhoto: "Cambiar foto",
-    carPhotoLabel: "Foto del carro", carPhotoSub: "Frente o trasera — placa visible",
-    vinPhotoLabel: "Número VIN", vinPhotoSub: "Tablero o calcomanía del marco",
-    
-    scanWithAi: "Escanear con IA", manual: "Manual", analyzing: "Analizando imágenes...", takesSeconds: "Esto toma unos segundos",
-    vehicleData: "Datos del vehículo", aiFilled: "Llenado por IA",
-    plate: "Placa", vinNumber: "Número VIN", vin17: "VIN de 17 caracteres", modelYear: "Modelo y Año",
-    dataExtracted: "¡Datos extraídos! Edita si es necesario.",
-    notReadWell: "⚠️ No se leyó muy bien — revisa los datos abajo o", retakePhotos: "vuelve a tomar las fotos",
-    enterManually: "Ingresar manualmente",
-    step3of4: "Paso 3 de 4", servicesTitle: "Servicios", servicesDesc: "Selecciona uno o más",
-    selectServices: "Selecciona servicios (toca para agregar)",
-    priceNoteDefault: "⚠️ Los precios dependen de tu región. Selecciona tu región en el Paso 1.",
-    total: "Total", greatWorkToday: "¡Buen trabajo hoy!", keepShining: "Que siga brillando.",
-    fullDetailName: "Detallado Completo", fullDetailDesc: "Limpieza interior y exterior completa",
-    back: "← Regresar", step4of4: "Paso 4 de 4", reviewTitle: "¿Todo se ve bien?",
-    reviewDesc: "Revisa tu información — luego presiona el <strong>botón amarillo</strong> de abajo para guardar 👇",
-    confirmSave: "Confirmar y Guardar — Toca aquí para terminar",
-    done: "¡Listo!", savedSub: "Registro guardado en Google Sheets.<br/>¿Listo para el siguiente vehículo?",
-    newVehicle: "+ Nuevo Vehículo", continue: "Continuar →",
-    rvEmployeeSection: "Empleado", rvVehicleSection: "Vehículo", rvServiceSection: "Servicio",
-    rvName: "Nombre", rvManager: "Manager", rvBranch: "Sucursal", rvRegion: "Región",
-    rvCarNumber: "Número de Auto", rvPlate: "Placa", rvVin: "VIN", rvModel: "Modelo",
-    rvServices: "Servicios", rvTotal: "Total",
-    savedRecord: "Registro guardado", folioLabel: "Folio", employeeLabel: "Empleado", carNumShort: "N° Auto",
-    savingToSheets: "Guardando en Google Sheets...", saving: "Guardando...",
-    pendingBanner: "⏳ Guardado en este celular — se subirá solo cuando regrese la conexión.",
-    pendingUploaded: "✦ Registro pendiente ya se subió",
-    protectedHistory: "Historial protegido", askManagerPassword: "Pide la contraseña a tu manager",
-    password: "Contraseña", enter: "Entrar", wrongPassword: "Contraseña incorrecta.",
-    loadingHistory: "Cargando historial...", couldNotLoad: "No se pudo cargar",
-    checkConnection: "Revisa tu conexión e intenta de nuevo.",
-    historyTitle: "Historial", carsPerDay: "Carros registrados por día", allEmployees: "Todos los empleados",
-    noRecordsYet: "Sin registros todavía.", carSingular: "carro", carPlural: "carros",
-    tapYourName: "Toca tu nombre 👆", selectYourRegion: "Selecciona tu región",
-    enterManagerName: "Ingresa el nombre del manager", enterBranchNumber: "Ingresa el número de sucursal",
-    selectBranchZone: "Selecciona la zona de la sucursal", typeYourZone: "Escribe el nombre de tu zona",
-    addPlateNumber: "Agrega el número de placa", addCarNumber: "Agrega el número de auto",
-    goBackSelectRegion: "Regresa y selecciona tu región primero", selectOneService: "Selecciona al menos un servicio",
-    didntReadWell: "⚠️ No se leyó muy bien", dataExtractedShort: "✦ ¡Datos extraídos!",
-    couldNotAnalyze: "No se pudo analizar — ingresa manualmente",
-    regionSelectedNote: (label,price)=>`✅ Región "${label}" seleccionada — Detallado Completo`,
-    localeCode: "es-MX"
-  },
-  en: {
-    appSub: "Vehicle Intake", upToDate: "Up to date", history: "History", panel: "Dashboard",
-    stepWho: "Who", stepVehicle: "Vehicle", stepService: "Service", stepReview: "Review",
-    step1of4: "Step 1 of 4", whoTitle: "Who's checking in?", whoDesc: "Tap your name and fill in your branch info 👇",
-    selectYourName: "Select your name", region: "Region", branchData: "Branch info",
-    receivedBy: "Received by (Manager)", managerPlaceholder: "Manager's name",
-    branchNumber: "Branch number", branchPlaceholder: "e.g. 1212 or A-12",
-    branchZone: "Branch zone", selectZone: "Select zone...", typeZonePlaceholder: "Type your zone",
-    step2of4: "Step 2 of 4", scanTitle: "Scan the vehicle", scanDesc: "Take the photos below — AI fills in the data ✨",
-    carNumberTitle: "Car Number (keychain)",
-    carNumberHelp: "This field is required. Type it directly from the car keychain.",
-    carNumberPlaceholder: "e.g. 42",
-    photoGuideTitle: "📸 Photo guide",
-    tipCarName: "Front or back of the car", tipCarDesc: "Capture the full plate + car model. Stand 1.5–2.5 m away.",
-    tipVinName: "VIN in the door frame", tipVinDesc: "Open the driver's door — look for the white sticker in the frame.",
-    photoDosDonts: "✅ Good light · straight photo (not tilted) · full, focused text<br/>❌ Avoid blurry, too dark, glare, or cropped photos",
-    uploadPhotos: "Upload your photos", changePhoto: "Change photo",
-    carPhotoLabel: "Car photo", carPhotoSub: "Front or back — plate visible",
-    vinPhotoLabel: "VIN number", vinPhotoSub: "Dashboard or door-frame sticker",
-    
-    scanWithAi: "Scan with AI", manual: "Manual", analyzing: "Analyzing images...", takesSeconds: "This takes a few seconds",
-    vehicleData: "Vehicle data", aiFilled: "AI filled",
-    plate: "Plate", vinNumber: "VIN number", vin17: "17-character VIN", modelYear: "Make/Model and Year",
-    dataExtracted: "Data extracted! Edit if needed.",
-    notReadWell: "⚠️ Didn't read well — check the data below or", retakePhotos: "retake the photos",
-    enterManually: "Enter manually",
-    step3of4: "Step 3 of 4", servicesTitle: "Services", servicesDesc: "Select one or more",
-    selectServices: "Select services (tap to add)",
-    priceNoteDefault: "⚠️ Prices depend on your region. Select your region in Step 1.",
-    total: "Total", greatWorkToday: "Great work today!", keepShining: "Keep it shining.",
-    fullDetailName: "Full Detail", fullDetailDesc: "Complete interior and exterior cleaning",
-    back: "← Back", step4of4: "Step 4 of 4", reviewTitle: "Does everything look good?",
-    reviewDesc: "Review your info — then tap the <strong>yellow button</strong> below to save 👇",
-    confirmSave: "Confirm and Save — Tap here to finish",
-    done: "Done!", savedSub: "Record saved to Google Sheets.<br/>Ready for the next vehicle?",
-    newVehicle: "+ New Vehicle", continue: "Continue →",
-    rvEmployeeSection: "Employee", rvVehicleSection: "Vehicle", rvServiceSection: "Service",
-    rvName: "Name", rvManager: "Manager", rvBranch: "Branch", rvRegion: "Region",
-    rvCarNumber: "Car Number", rvPlate: "Plate", rvVin: "VIN", rvModel: "Model",
-    rvServices: "Services", rvTotal: "Total",
-    savedRecord: "Record saved", folioLabel: "Folio", employeeLabel: "Employee", carNumShort: "Car #",
-    savingToSheets: "Saving to Google Sheets...", saving: "Saving...",
-    pendingBanner: "⏳ Saved on this phone — it'll upload automatically once you're back online.",
-    pendingUploaded: "✦ Pending record uploaded",
-    protectedHistory: "Protected history", askManagerPassword: "Ask your manager for the password",
-    password: "Password", enter: "Enter", wrongPassword: "Incorrect password.",
-    loadingHistory: "Loading history...", couldNotLoad: "Couldn't load",
-    checkConnection: "Check your connection and try again.",
-    historyTitle: "History", carsPerDay: "Cars registered by day", allEmployees: "All employees",
-    noRecordsYet: "No records yet.", carSingular: "car", carPlural: "cars",
-    tapYourName: "Tap your name 👆", selectYourRegion: "Select your region",
-    enterManagerName: "Enter the manager's name", enterBranchNumber: "Enter the branch number",
-    selectBranchZone: "Select the branch zone", typeYourZone: "Type your zone name",
-    addPlateNumber: "Add the plate number", addCarNumber: "Add the car number (keychain)",
-    goBackSelectRegion: "Go back and select your region first", selectOneService: "Select at least one service",
-    didntReadWell: "⚠️ Didn't read well", dataExtractedShort: "✦ Data extracted!",
-    couldNotAnalyze: "Couldn't analyze — enter manually",
-    regionSelectedNote: (label,price)=>`✅ Region "${label}" selected — Full Detail`,
-    localeCode: "en-US"
-  }
-};
-let LANG = localStorage.getItem('shinyLang') || 'es';
-function t(key){ return (I18N[LANG] && I18N[LANG][key] !== undefined) ? I18N[LANG][key] : (I18N.es[key] || key); }
-
-function setLang(lang){
-  LANG = lang;
-  localStorage.setItem('shinyLang', lang);
-  applyLang();
+const DEMO=!!window.SHINY_DEMO;
+const URL_API='https://script.google.com/macros/s/AKfycbwE9v3w5n_CjRu9E0FshcIjf_c5RfCJrklg4UTye-AvnWj2pN9SImjOq_3V94vMvj4L/exec';
+const TX={es:{who:'¿Quién eres?',whoS:'Toca tu nombre.',pin:'Escribe tu PIN',cancel:'Cancelar',hi:'Hola, ',exit:'Salir',naT:'No aplica: ',change:'Cambiar',receive:'Recibir carro',open:'Carros por terminar',none:'No tienes carros por terminar.',finish:'Terminar',since:'Recibido ',place:'¿Dónde trabajas hoy?',placeS:'Se queda guardado hasta que lo cambies.',mgr:'Manager',branch:'Número de sucursal',zone:'Zona',zoneNo:'No sé la zona',save:'Guardar',back:'Atrás',data:'Identifica el carro',dataS:'Toma las dos fotos y los datos se llenan solos.',tag:'Etiqueta del vidrio o VIN',plateP:'Frente o atrás, con placa',num:'N° de auto',plate:'Placa',vin:'VIN',model:'Modelo y año',svc:'Servicio',full:'Detallado completo',next:'Continuar',before:'Fotos de cómo llegó',after:'Fotos de cómo quedó',photoS:'Abre cada puerta y toma la foto hacia dentro: asientos y tablero.',take:'Tomar foto: ',skip:'No aplica o no se puede: ',startB:'Listo, empezar a lavar',endB:'Terminar carro',reading:'Leyendo los datos',readOk:'Datos leídos. Revísalos.',readNo:'No se pudo leer. Escríbelos a mano.',needPhoto:'Falta la foto: ',without:'Seguir sin esa foto',needId:'Escribe el N° de auto y la placa',needNum:'Escribe el N° de auto',needPlate:'Escribe la placa',vinBad:'Revisa el VIN: parece que una letra o número está mal. Puedes continuar.',started:'Carro recibido. Ya puedes lavarlo.',ended:'Carro terminado',synced:'Al día',pend:' por subir',offline:'Sin señal. Se guarda aquí y se sube solo.',pinBad:'PIN incorrecto',pinLock:'Demasiados intentos. Espera 10 minutos.',noNet:'Sin conexión. Intenta de nuevo.',rep:'Este carro ya lo registró ',rep2:'. Confirma que sea otro lavado.',repK:'Sí, es otro lavado',del:'Borrar, fue error',delQ:'Toca otra vez para borrar',photoErr:'No se pudo leer la foto. Tómala otra vez.',full5:'Este celular no tiene espacio. Libera memoria e intenta otra vez.',repin:'Tu PIN cambió. Escríbelo otra vez.',draft:'Continuar',draftT:'Sin acabar de recibir',err:'No se subió: ',S:['Piloto','Copiloto','Atrás izquierda','Atrás derecha','Cajuela o caja']},
+en:{who:'Who are you?',whoS:'Tap your name.',pin:'Enter your PIN',cancel:'Cancel',hi:'Hi, ',exit:'Sign out',naT:'N/A: ',change:'Change',receive:'Receive car',open:'Cars to finish',none:'You have no cars to finish.',finish:'Finish',since:'Received ',place:'Where are you working today?',placeS:'It stays saved until you change it.',mgr:'Manager',branch:'Branch number',zone:'Zone',zoneNo:"I don't know the zone",save:'Save',back:'Back',data:'Identify the car',dataS:'Take both photos and the details fill in by themselves.',tag:'Window label or VIN',plateP:'Front or back, with plate',num:'Car number',plate:'Plate',vin:'VIN',model:'Model and year',svc:'Service',full:'Full detail',next:'Continue',before:'Photos: how it arrived',after:'Photos: how you left it',photoS:'Open each door and shoot inward: seats and dashboard.',take:'Take photo: ',skip:"Doesn't apply or can't: ",startB:'Done, start washing',endB:'Finish car',reading:'Reading the details',readOk:'Details read. Please check them.',readNo:"Couldn't read it. Type the details.",needPhoto:'Missing photo: ',without:'Continue without it',needId:'Enter the car number and plate',needNum:'Enter the car number',needPlate:'Enter the plate',vinBad:'Check the VIN: one character looks wrong. You can continue.',started:'Car received. You can wash it now.',ended:'Car finished',synced:'Up to date',pend:' to upload',offline:'No signal. Saved here; it will upload by itself.',pinBad:'Wrong PIN',pinLock:'Too many tries. Wait 10 minutes.',noNet:'No connection. Try again.',rep:'This car was already logged by ',rep2:'. Confirm this is another wash.',repK:"Yes, it's another wash",del:'Delete, it was a mistake',delQ:'Tap again to delete',photoErr:"Couldn't read the photo. Take it again.",full5:'This phone is out of space. Free some up and try again.',repin:'Your PIN changed. Enter it again.',draft:'Continue',draftT:'Not fully received',err:'Not uploaded: ',S:['Driver','Passenger','Rear left','Rear right','Trunk or bed']}};
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let L=ls.get('sdLang','es'),t=TX[L],me=null,place=ls.get('sdPlace',null),cars={},thumbs={},cur=null,view='who',busy=false,again=false,online=true,camSlot=null,camBusy=0,allow=false,cfg=ls.get('sdCfg',{regions:[{key:'National',label:'Nacional',price:70,autoFillBranch:true},{key:'Branch Externa',label:'Sucursal externa',price:75}],services:[{key:'15-Seat Van',label:'Van de 15 asientos',price:115}],employees:['Alan','Adrian','Erick','Noel'].map(k=>({key:k,label:k}))});
+{const u=ls.get('shinyUnlocked',null);if(u&&u.name&&Date.now()-u.t<432e5)me={name:u.name,pin:u.pin||''}}
+const plain=s=>String(s||'').replace(/[^\p{L}\p{N} .,()/-]/gu,'').trim();
+const POS=['left:0;top:104px','right:0;top:104px','left:0;top:216px','right:0;top:216px','left:34.2%;top:310px'];
+// ── Datos en el celular (IndexedDB: aguanta muchos carros con fotos)
+const dbP=new Promise((ok,no)=>{const r=indexedDB.open('shiny11',1);r.onupgradeneeded=()=>{r.result.createObjectStore('cars',{keyPath:'id'});r.result.createObjectStore('pics')};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const tx=async(st,mode,fn)=>{const d=await dbP;return new Promise((ok,no)=>{const x=d.transaction(st,mode),q=fn(x.objectStore(st));x.oncomplete=()=>ok(q&&q.result);x.onabort=x.onerror=()=>no(x.error)})};
+const keep=c=>tx('cars','readwrite',s=>s.put(c));
+async function drop(id){await tx('cars','readwrite',s=>s.delete(id));await tx('pics','readwrite',s=>s.delete(IDBKeyRange.bound(id+'/',id+'/~')));delete cars[id];for(const k in thumbs)if(k.startsWith(id+'/')){URL.revokeObjectURL(thumbs[k]);delete thumbs[k]}}
+// ── Servidor
+async function post(body,ms=60000){
+  if(DEMO){await new Promise(r=>setTimeout(r,350));return{success:true,action:body.action}}
+  const c=new AbortController(),k=setTimeout(()=>c.abort(),ms);
+  try{const r=await fetch(URL_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body),signal:c.signal});return await r.json()}finally{clearTimeout(k)}
 }
-
-function applyLang(){
-  document.documentElement.lang = LANG;
-  document.getElementById('langPillEs').classList.toggle('active', LANG==='es');
-  document.getElementById('langPillEn').classList.toggle('active', LANG==='en');
-
-  document.querySelectorAll('[data-i18n]').forEach(el=>{
-    el.textContent = t(el.dataset.i18n);
-  });
-  document.querySelectorAll('[data-i18n-html]').forEach(el=>{
-    el.innerHTML = t(el.dataset.i18nHtml);
-  });
-  document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{
-    el.placeholder = t(el.dataset.i18nPlaceholder);
-  });
-
-  updatePendingBadge();
-  updateNav();
-  renderServices();
-  if(cur===3) buildReview();
-  const histPage=document.getElementById('pageHistory');
-  if(histPage && histPage.classList.contains('active') && historyRecords.length>0){
-    const sel=document.getElementById('histFilter');
-    renderHistory(sel?sel.value:'__all__');
-  }
-  const regionKey=document.getElementById('fRegion') ? document.getElementById('fRegion').value : '';
-  if(regionKey){
-    const region=REGIONS.find(r=>r.key===regionKey);
-    const note=document.getElementById('priceNote');
-    if(note && region) note.textContent = t('regionSelectedNote')(region.label, region.price);
-  }
-}
-
-async function loadConfig(){
-  async function fetchConfig(){
-    const res=await fetch(SHEETS_URL+'?action=config');
-    return res.json();
-  }
-  try{
-    const data=await fetchConfig();
-    if(data.regions && data.regions.length) REGIONS=data.regions;
-    if(data.services && data.services.length) SERVICES=data.services;
-    if(data.employees && data.employees.length) EMPLOYEES=data.employees;
-    if(data.zones && data.zones.length) ZONES=data.zones;
-  }catch(e){
-    try{
-      await new Promise(r=>setTimeout(r,1500));
-      const data=await fetchConfig();
-      if(data.regions && data.regions.length) REGIONS=data.regions;
-      if(data.services && data.services.length) SERVICES=data.services;
-      if(data.employees && data.employees.length) EMPLOYEES=data.employees;
-      if(data.zones && data.zones.length) ZONES=data.zones;
-    }catch(e2){
-      console.warn('No se pudo cargar Config tras reintentar, usando valores por defecto:',e2);
-      toast(LANG==='es'
-        ? '⚠️ No se pudo cargar la lista actualizada — verifica tu conexión'
-        : '⚠️ Could not load the updated list — check your connection');
-    }
-  }
-  renderRegions();
-  renderServices();
-  renderEmployees();
-  renderZonaOptions();
-}
-
-function renderEmployees(){
-  const grid=document.getElementById('empGrid');
-  grid.innerHTML=EMPLOYEES.map(emp=>`
-    <div class="emp-card" data-name="${emp.key}" onclick="pickEmp(this)">
-      <div class="emp-icon">👤</div>
-      <div class="emp-name">${emp.label}</div>
-      <div class="emp-counter" id="counter-${emp.key}">···</div>
-    </div>`).join('');
-  loadEmployeeCounters();
-}
-
-async function loadEmployeeCounters(){
-  try{
-    const res=await fetch(SHEETS_URL+'?action=history');
-    const data=await res.json();
-    const recs=data.records||[];
-    const now=new Date();
-    const todayKey=now.toLocaleDateString('en-US');
-    const d=new Date(now);
-    const diff=d.getDay()===0?6:d.getDay()-1;
-    const monday=new Date(d.getFullYear(),d.getMonth(),d.getDate()-diff,0,0,0,0);
-    const counts={};
-    recs.forEach(r=>{
-      const emp=r.employee||'';
-      if(!counts[emp])counts[emp]={today:0,week:0};
-      const rd=new Date(r.timestamp);
-      if(isNaN(rd))return;
-      if(rd.toLocaleDateString('en-US')===todayKey)counts[emp].today++;
-      if(rd>=monday)counts[emp].week++;
-    });
-    EMPLOYEES.forEach(emp=>{
-      const el=document.getElementById('counter-'+emp.key);
-      if(!el)return;
-      const c=counts[emp.key]||{today:0,week:0};
-      if(c.today>0){
-        el.textContent=`${c.today} hoy · ${c.week} esta semana`;
-        el.className='emp-counter loaded';
-      } else if(c.week>0){
-        el.textContent=`0 hoy · ${c.week} esta semana`;
-        el.className='emp-counter';
-      } else {
-        el.textContent='0 hoy';
-        el.className='emp-counter zero';
-      }
-    });
-  }catch(e){
-    EMPLOYEES.forEach(emp=>{
-      const el=document.getElementById('counter-'+emp.key);
-      if(el)el.textContent='';
-    });
-  }
-}
-
-
-const HISTORY_PASSWORD='shiny2026'; // ⚠️ cámbiala antes de subir el archivo
-
-async function openHistory(){
-  document.getElementById('progWrap').style.display='none';
-  document.getElementById('navBar').style.display='none';
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  const hp=document.getElementById('pageHistory');
-  hp.classList.add('active');
-  window.scrollTo(0,0);
-
-  if(localStorage.getItem('shinyHistoryUnlocked')==='1'){
-    loadHistoryData();
-    return;
-  }
-  hp.innerHTML=`
-    <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px;">
-      <button onclick="closeHistory()" style="background:var(--bg);border:2px solid var(--border);border-radius:var(--radius-sm);padding:8px 14px;font-size:13px;font-weight:800;font-family:'Nunito',sans-serif;cursor:pointer;">${t('back')}</button>
-    </div>
-    <div style="text-align:center;padding:30px 0;">
-      <div style="font-size:36px;margin-bottom:10px;">🔒</div>
-      <div class="step-title" style="font-size:18px;">${t('protectedHistory')}</div>
-      <div class="step-desc" style="margin-bottom:18px;">${t('askManagerPassword')}</div>
-      <input type="password" id="histPassInput" placeholder="${t('password')}" style="width:100%;max-width:220px;padding:12px 14px;background:var(--bg);border:2px solid var(--border);border-radius:var(--radius-sm);font-size:15px;font-weight:600;font-family:'Nunito',sans-serif;text-align:center;outline:none;margin-bottom:10px;"/>
-      <br/>
-      <button onclick="checkHistoryPassword()" style="padding:11px 26px;background:var(--accent);color:#fff;border:none;border-radius:var(--radius-sm);font-size:14px;font-weight:800;font-family:'Nunito',sans-serif;cursor:pointer;">${t('enter')}</button>
-      <div id="histPassError" style="font-size:12px;color:#a32d2d;font-weight:700;margin-top:10px;min-height:16px;"></div>
-    </div>`;
-  document.getElementById('histPassInput').addEventListener('keydown',e=>{ if(e.key==='Enter')checkHistoryPassword(); });
-}
-
-function checkHistoryPassword(){
-  const val=document.getElementById('histPassInput').value;
-  if(val===HISTORY_PASSWORD){
-    localStorage.setItem('shinyHistoryUnlocked','1');
-    loadHistoryData();
-  }else{
-    document.getElementById('histPassError').textContent=t('wrongPassword');
-  }
-}
-
-async function loadHistoryData(){
-  const hp=document.getElementById('pageHistory');
-  hp.innerHTML=`<div class="step-title">${t('loadingHistory')}</div>`;
-  try{
-    const res=await fetch(SHEETS_URL+'?action=history');
-    const data=await res.json();
-    historyRecords=data.records||[];
-    renderHistory('__all__');
-  }catch(e){
-    hp.innerHTML=`<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;"><button onclick="closeHistory()" style="background:var(--bg);border:2px solid var(--border);border-radius:var(--radius-sm);padding:8px 14px;font-size:13px;font-weight:800;font-family:'Nunito',sans-serif;cursor:pointer;">${t('back')}</button></div><div class="step-title">${t('couldNotLoad')}</div><div class="step-desc">${t('checkConnection')}</div>`;
-  }
-}
-function renderHistory(filterEmp){
-  const groups={};
-  historyRecords.forEach(r=>{
-    if(filterEmp && filterEmp!=='__all__' && r.employee!==filterEmp) return;
-    const dObj=new Date(r.timestamp);
-    const day=isNaN(dObj)?'—':dObj.toLocaleDateString(t('localeCode'),{weekday:'long',day:'numeric',month:'short'});
-    if(!groups[day])groups[day]=[];
-    groups[day].push(r);
-  });
-  const empNames=[...new Set(historyRecords.map(r=>r.employee).filter(Boolean))];
-  const empOptions=`<option value="__all__">${t('allEmployees')}</option>`+
-    empNames.map(e=>`<option value="${e}">${e}</option>`).join('');
-  let html=`
-    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
-      <button onclick="closeHistory()" style="background:var(--bg);border:2px solid var(--border);border-radius:var(--radius-sm);padding:8px 14px;font-size:13px;font-weight:800;font-family:'Nunito',sans-serif;cursor:pointer;">${t('back')}</button>
-    </div>
-    <div class="step-title">${t('historyTitle')}</div>
-    <div class="step-desc">${t('carsPerDay')}</div>
-    <select id="histFilter" onchange="renderHistory(this.value)" style="margin-bottom:16px;">${empOptions}</select>`;
-  const days=Object.keys(groups);
-  if(days.length===0){
-    html+=`<div class="card"><div style="text-align:center;color:var(--muted);font-weight:600;padding:20px 0;">${t('noRecordsYet')}</div></div>`;
-  }
-  days.forEach(day=>{
-    const items=groups[day];
-    const dayTotal=items.reduce((s,r)=>s+(parseFloat(r.total)||0),0);
-    const carWord=items.length===1?t('carSingular'):t('carPlural');
-    html+=`<div class="card"><div class="card-title">${day} — ${items.length} ${carWord}</div>`;
-    items.forEach(r=>{
-      html+=`<div class="rv-row"><span class="rv-k">${r.folio?`#${r.folio} · `:''}${t('carNumShort')} ${r.carNumber||'—'} · ${r.plate||'—'} · ${r.model||''}</span><span class="rv-v">${r.employee||''}</span></div>`;
-    });
-    html+='</div>';
-  });
-  document.getElementById('pageHistory').innerHTML=html;
-  const sel=document.getElementById('histFilter');
-  if(sel)sel.value=filterEmp;
-}
-function closeHistory(){
-  document.getElementById('pageHistory').classList.remove('active');
-  document.getElementById('progWrap').style.display='block';
-  goTo(0);
-}
-
-function renderRegions(){
-  const grid=document.getElementById('regionGrid');
-  grid.innerHTML=REGIONS.map(r=>`
-    <div class="r-chip" data-key="${r.key}" onclick="pickRegion(this)">
-      <div class="r-chip-label">${r.label}</div>
-      <div class="r-chip-sub">${r.sub}</div>
-    </div>`).join('');
-}
-
-function renderZonaOptions(){
-  const sel=document.getElementById('fZona');
-  if(!sel)return;
-  sel.innerHTML=`<option value="">${t('selectZone')}</option>`+
-    ZONES.map(z=>`<option value="${z.key}">${z.label}</option>`).join('');
-}
-
-function renderServices(){
-  const list=document.getElementById('svcList');
-  if(!list)return;
-  const region=REGIONS.find(r=>r.key===document.getElementById('fRegion').value);
-  let html='';
-  if(region){
-    const isSel=selectedSvcs.has('Detallado Completo');
-    html+=`
-      <div class="svc-item${isSel?' selected':''}" data-svc="Detallado Completo" data-price="${region.price}" onclick="toggleSvc(this)">
-        <div class="svc-check">${isSel?'✓':''}</div>
-        <div class="svc-body"><div class="svc-name">${t('fullDetailName')}</div><div class="svc-desc">${t('fullDetailDesc')}</div></div>
-        <div class="svc-price">$${region.price}</div>
-      </div>`;
-  }
-  const regionKey=document.getElementById('fRegion').value;
-
-  // Agrupa SERVICES por "Key" — si hay varias filas con la misma Key pero
-  // distinta Region, elige el precio que corresponda a la región activa.
-  // Si una fila no tiene Region (vacía), es el precio por defecto/universal.
-  const byKey={};
-  SERVICES.forEach(s=>{
-    if(!byKey[s.key])byKey[s.key]={label:s.label,sub:s.sub,priceDefault:null,priceByRegion:{}};
-    if(s.region){
-      byKey[s.key].priceByRegion[s.region]=s.price;
-    }else{
-      byKey[s.key].priceDefault=s.price;
-      byKey[s.key].label=s.label;
-      byKey[s.key].sub=s.sub;
-    }
-  });
-
-  Object.entries(byKey).forEach(([key,s])=>{
-    const price=(regionKey && s.priceByRegion[regionKey]!==undefined)?s.priceByRegion[regionKey]:s.priceDefault;
-    if(price===null)return; // no aplica a esta región y no hay precio por defecto
-    const isSel=selectedSvcs.has(key);
-    html+=`
-      <div class="svc-item${isSel?' selected':''}" data-svc="${key}" data-price="${price}" onclick="toggleSvc(this)">
-        <div class="svc-check">${isSel?'✓':''}</div>
-        <div class="svc-body"><div class="svc-name">${s.label}</div><div class="svc-desc">${s.sub}</div></div>
-        <div class="svc-price">$${price}</div>
-      </div>`;
-  });
-  list.innerHTML=html;
-  recalc();
-}
-
-function goTo(n){
-  cur=n;
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  document.getElementById('page'+n).classList.add('active');
-  updateProg();updateNav();
-  if(n===3)buildReview();
-  window.scrollTo(0,0);
-}
-function goNext(){if(validate(cur))goTo(cur+1);}
-function goPrev(){if(cur>0)goTo(cur-1);}
-function updateProg(){
-  const pct=[25,50,75,100];
-  document.getElementById('progFill').style.width=pct[cur]+'%';
-  for(let i=0;i<4;i++){document.getElementById('lbl'+i).classList.toggle('active',i===cur);}
-}
-function updateNav(){
-  const navBar=document.getElementById('navBar');
-  if(cur===3||cur===4){navBar.style.display='none';return;}
-  navBar.style.display='flex';
-  document.getElementById('navBack').style.display=cur>0?'flex':'none';
-  const fwd=document.getElementById('navFwd');
-  fwd.style.display='flex';
-  fwd.innerHTML=`<span>${t('continue')}</span>`;
-}
-function validate(n){
-  if(n===0){
-    if(!document.getElementById('fEmployee').value){toast(t('tapYourName'));return false;}
-    if(!document.getElementById('fRegion').value){toast(t('selectYourRegion'));return false;}
-    if(!document.getElementById('fManager').value.trim()){toast(t('enterManagerName'));return false;}
-    if(!document.getElementById('fBranch').value.trim()){toast(t('enterBranchNumber'));return false;}
-    if(document.getElementById('zonaField').style.display!=='none'){
-      const zonaKey=document.getElementById('fZona').value;
-      if(!zonaKey){toast(t('selectBranchZone'));return false;}
-      if(zonaKey==='Otro' && !document.getElementById('fZonaCustom').value.trim()){toast(t('typeYourZone'));return false;}
-    }
-  }
-  if(n===1){
-    if(!document.getElementById('fCarNumberMain').value.trim()){toast(t('addCarNumber'));return false;}
-    const p=document.getElementById('fPlate').value||document.getElementById('fPlate2').value;
-    if(!p){toast(t('addPlateNumber'));return false;}
-  }
-  if(n===2){
-    if(!document.getElementById('fRegion').value){toast(t('goBackSelectRegion'));return false;}
-    if(selectedSvcs.size===0){toast(t('selectOneService'));return false;}
-  }
-  return true;
-}
-
-// ── PIN por empleado ──
-// Solo se recuerda el PIN del último empleado desbloqueado, y solo en memoria
-// (se borra al cerrar la app). Si eliges otro nombre, se pide su PIN.
-var UNLOCKED={name:null,pin:null}, pinTarget=null, pinBusy=false;
-// Recordar el PIN en este teléfono por 12 h (el navegador a veces recarga la página
-// al abrir la cámara y se perdía el PIN). Si otro empleado elige su nombre, se pide su PIN.
-var PIN_KEEP_MS=12*3600*1000;
-function saveUnlocked(){try{localStorage.setItem('shinyUnlocked',JSON.stringify({name:UNLOCKED.name,pin:UNLOCKED.pin,t:Date.now()}));}catch(e){}}
-function clearUnlocked(){try{localStorage.removeItem('shinyUnlocked');}catch(e){}}
-try{var _u=JSON.parse(localStorage.getItem('shinyUnlocked')||'null');if(_u&&_u.name&&(Date.now()-_u.t)<PIN_KEEP_MS)UNLOCKED={name:_u.name,pin:_u.pin};else if(_u)clearUnlocked();}catch(e){}
-function pickEmp(el){
-  var name=el.dataset.name;
-  if(UNLOCKED.name===name){applyEmp(el);return;}
-  openPin(el);
-}
-function applyEmp(el){
-  document.querySelectorAll('.emp-card').forEach(c=>c.classList.remove('selected'));
-  el.classList.add('selected');
-  document.getElementById('fEmployee').value=el.dataset.name;
-  refreshClock();
-}
-function openPin(el){
-  pinTarget=el;
-  document.getElementById('pinWho').textContent=el.dataset.name;
-  document.getElementById('pinMsg').textContent='Escribe tu PIN de 4 dígitos';
-  document.getElementById('pinErr').textContent='';
-  var inp=document.getElementById('pinInput');inp.value='';
-  document.getElementById('pinOverlay').style.display='flex';
-  setTimeout(function(){inp.focus();},50);
-}
-function closePin(){
-  document.getElementById('pinOverlay').style.display='none';
-  pinTarget=null;
-}
-async function submitPin(){
-  if(pinBusy||!pinTarget)return;
-  var name=pinTarget.dataset.name, pin=document.getElementById('pinInput').value.trim();
-  if(pin.length<4){document.getElementById('pinErr').textContent='Son 4 dígitos';return;}
-  pinBusy=true;
-  var ok=document.getElementById('pinOk');ok.disabled=true;ok.style.opacity=.5;
-  try{
-    var res=await fetch(SHEETS_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'verifypin',employee:name,pin:pin})});
-    var d=await res.json();
-    if(d.success){
-      UNLOCKED={name:name,pin:d.required===false?'':pin};saveUnlocked();
-      var el=pinTarget;closePin();applyEmp(el);
-    }else if(d.error==='PIN_LOCKED'){
-      document.getElementById('pinErr').textContent='Demasiados intentos. Espera 10 minutos.';
-    }else{
-      document.getElementById('pinErr').textContent='PIN incorrecto';
-      document.getElementById('pinInput').value='';
-    }
-  }catch(e){
-    document.getElementById('pinErr').textContent='Sin conexión — intenta de nuevo';
-  }finally{
-    pinBusy=false;ok.disabled=false;ok.style.opacity=1;
-  }
-}
-document.addEventListener('keydown',function(e){
-  if(e.key==='Enter'&&document.getElementById('pinOverlay').style.display==='flex')submitPin();
-});
-function pinFor(name){return UNLOCKED.name===name?UNLOCKED.pin:'';}
-function lockOut(msg){
-  UNLOCKED={name:null,pin:null};clearUnlocked();
-  document.getElementById('fEmployee').value='';
-  document.querySelectorAll('.emp-card').forEach(c=>c.classList.remove('selected'));
-  document.getElementById('clockBox').style.display='none';
-  toast(msg||'Vuelve a escribir tu PIN');
-  goTo(0);
-}
-
-// ── Entrada / Salida ──
-var clockOpen=false, clockBusy=false;
-function fmtClockTime(iso){
-  try{return new Date(iso).toLocaleTimeString('es-MX',{timeZone:'America/Chicago',hour:'numeric',minute:'2-digit'})+' (Dallas)';}catch(e){return '';}
-}
-function paintClock(open,since,msg){
-  clockOpen=open;
-  var box=document.getElementById('clockBox'),st=document.getElementById('clockStatus'),btn=document.getElementById('clockBtn');
-  box.style.display='flex';
-  st.textContent=msg||(open?'🟢 Entrada registrada — turno abierto':'⚪ Sin turno abierto');
-  btn.textContent=open?'Salida':'Entrada';
-  btn.style.background=open?'#dc2626':'#16a34a';
-  btn.disabled=false;btn.style.opacity=1;
-}
-async function refreshClock(){
-  var emp=document.getElementById('fEmployee').value;
-  if(!emp)return;
-  var box=document.getElementById('clockBox');
-  box.style.display='flex';
-  document.getElementById('clockStatus').textContent='···';
-  try{
-    var res=await fetch(SHEETS_URL+'?action=clockstatus&employee='+encodeURIComponent(emp));
-    var d=await res.json();
-    if(document.getElementById('fEmployee').value!==emp)return;
-    paintClock(!!d.open,d.since);
-  }catch(e){
-    document.getElementById('clockStatus').textContent='No se pudo consultar el turno';
-  }
-}
-async function doClock(){
-  if(clockBusy)return;
-  var emp=document.getElementById('fEmployee').value;
-  if(!emp){toast('Toca tu nombre primero');return;}
-  var btn=document.getElementById('clockBtn'), st=document.getElementById('clockStatus');
-  var wasOpen=clockOpen, label=btn.textContent;
-  clockBusy=true;btn.disabled=true;btn.style.opacity=.5;
-  btn.textContent='···';
-  st.textContent=wasOpen?'⏳ Registrando salida…':'⏳ Registrando entrada…';
-  var timer=null;
-  try{
-    var controller=new AbortController();
-    timer=setTimeout(function(){controller.abort();},25000);
-    var res=await fetch(SHEETS_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},signal:controller.signal,body:JSON.stringify({type:'clock',action:wasOpen?'out':'in',employee:emp,pin:pinFor(emp)})});
-    var d=await res.json();
-    if(!d.success&&(d.error==='PIN_INVALID'||d.error==='PIN_LOCKED')){lockOut('Vuelve a escribir tu PIN');return;}
-    if(!d.success){
-      if(d.error==='No hay una entrada abierta.'){paintClock(false,null);toast('No tenías una entrada abierta');return;}
-      throw new Error(d.error||'error');
-    }
-    if(d.action==='out'){
-      paintClock(false,null,'⚪ Salida registrada ✓');
-      toast('Salida registrada',true);
-    }else{
-      paintClock(true,d.since||d.at);
-      toast(d.already?'Ya tenías un turno abierto':'Entrada registrada',true);
-    }
-  }catch(e){
-    toast(e&&e.name==='AbortError'?'Tardó demasiado — revisa tu internet e intenta de nuevo':'No se pudo registrar — intenta de nuevo');
-    refreshClock(); // vuelve a consultar el estado real del turno
-  }finally{
-    if(timer)clearTimeout(timer);
-    clockBusy=false;btn.style.opacity=1;btn.disabled=false;
-  }
-}
-function pickRegion(el){
-  document.querySelectorAll('.r-chip').forEach(c=>c.classList.remove('selected'));
-  el.classList.add('selected');
-  const key=el.dataset.key;
-  document.getElementById('fRegion').value=key;
-  const region=REGIONS.find(r=>r.key===key);
-  const branchEl=document.getElementById('fBranch');
-  if(region && region.autoFillBranch){
-    branchEl.value=region.key;
-    branchEl.readOnly=true;
-    branchEl.style.background='#f0fdf4';
-    branchEl.style.borderColor='#22c55e';
-    branchEl.style.color='#15803d';
-  } else {
-    branchEl.value='';
-    branchEl.readOnly=false;
-    branchEl.style.background='';
-    branchEl.style.borderColor='';
-    branchEl.style.color='';
-    branchEl.focus();
-  }
-  // El campo Zona solo aplica a sucursales que no son la de autollenado (ej. no-National)
-  const zonaField=document.getElementById('zonaField');
-  if(region && !region.autoFillBranch){
-    zonaField.style.display='block';
-  }else{
-    zonaField.style.display='none';
-    document.getElementById('fZona').value='';
-    document.getElementById('fZonaCustom').style.display='none';
-    document.getElementById('fZonaCustom').value='';
-  }
-  const note=document.getElementById('priceNote');
-  if(note && region){
-    note.textContent=t('regionSelectedNote')(region.label, region.price);
-    note.style.background='#d4edda';
-    note.style.borderColor='#28a745';
-    note.style.color='#155724';
-  }
-  selectedSvcs.clear();
-  renderServices();
-}
-
-function onZonaChange(){
-  const key=document.getElementById('fZona').value;
-  const customInput=document.getElementById('fZonaCustom');
-  if(key==='Otro'){
-    customInput.style.display='block';
-    customInput.focus();
-  }else{
-    customInput.style.display='none';
-    customInput.value='';
-  }
-}
-
-function getZonaValueForSave(){
-  const key=document.getElementById('fZona').value;
-  if(!key)return'';
-  if(key==='Otro')return document.getElementById('fZonaCustom').value.trim()||'Otro';
-  return key;
-}
-function getEffectiveRegionForSave(){
-  const key=document.getElementById('fRegion').value;
-  const region=REGIONS.find(r=>r.key===key);
-  if(region && region.autoFillBranch) return key; // Nacional — se queda igual
-  return getZonaValueForSave() || key; // Externa — se reemplaza por CC/DD/EE/lo que escriban
-}
-function setupPhoto(inId,prevId,ovrId,doneId,phId,kind){
-  document.getElementById(inId).addEventListener('change',async(e)=>{
-    const f=e.target.files[0];if(!f)return;
-    const url=URL.createObjectURL(f);
-    const prev=document.getElementById(prevId);
-    prev.src=url;prev.classList.add('show');
-    document.getElementById(ovrId).classList.add('show');
-    document.getElementById(doneId).classList.add('show');
-    document.getElementById(phId).style.display='none';
-    document.getElementById(kind+'Zone').classList.add('has-photo');
-    const b64=await f2b64(f);
-    if(kind==='vin')vinB64=b64;
-    else carB64=b64;
-    checkScan();
-  });
-}
-setupPhoto('carInput','carPrev','carOvr','carDone','carPh','car');
-setupPhoto('vinInput','vinPrev','vinOvr','vinDone','vinPh','vin');
-// key photo removed
-function f2b64(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=(e)=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');const max=2200;let w=img.width,h=img.height;if(w>max){h=Math.round(h*max/w);w=max;}if(h>max){w=Math.round(w*max/h);h=max;}c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);res(c.toDataURL('image/jpeg',0.95).split(',')[1]);};img.onerror=rej;img.src=e.target.result;};r.onerror=rej;r.readAsDataURL(file);});}
-function checkScan(){
-  document.getElementById('scanBtn').disabled=!(carB64||vinB64);
-}
-
-async function runScan(){
-  document.getElementById('scanBtn').style.display='none';
-  const anim=document.getElementById('scanAnim');anim.classList.add('show');
-  const msg=document.getElementById('scanMsg'),sub=document.getElementById('scanSub');
-  const content=[];
-  if(carB64){
-    msg.textContent=t('analyzing');
-    content.push({type:'image',source:{type:'base64',media_type:'image/jpeg',data:carB64}});
-    content.push({type:'text',text:'Photo of a vehicle in the USA (could be any state). Extract the following:\n1. LICENSE PLATE: This is the MOST IMPORTANT field. Read the plate number VERY carefully — zoom in mentally, read each character one by one. US plates are typically 6-7 characters (letters and digits). If the plate is at an angle or partially visible, still attempt to read what you can. Use null ONLY if truly impossible.\n2. Make (brand) — look for the logo/emblem on the trunk or front, or the brand name written on the back of the vehicle (e.g. NISSAN, TOYOTA, CHEVROLET).\n3. Model — look for the model name badge usually on the trunk or side (e.g. Altima, Camry, Silverado).\n4. Year — estimate from body style if not visible.\nAlways attempt every field before using null.'});
-  }
-  if(vinB64){
-    msg.textContent=t('analyzing');
-    content.push({type:'image',source:{type:'base64',media_type:'image/jpeg',data:vinB64}});
-    content.push({type:'text',text:'Photo with a VIN number. Read the exact VIN string. Use null if unreadable.'});
-  }
-  // key photo removed from AI scan
-  content.push({type:'text',text:'Reply ONLY with valid JSON, no backticks, no extra text:\n{"make":"...","model":"...","year":"...","plate":"...","vin":"...","carNumber":"...","confidence":"high|medium|low"}'});
-  try{
-    msg.textContent=t('analyzing');sub.textContent=t('takesSeconds');
-    const res=await fetch('/.netlify/functions/scan',{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({content})
-    });
-    if(!res.ok){
-      const err=await res.json().catch(()=>({}));
-      throw new Error(err.error?.message||'API error '+res.status);
-    }
-    const data=await res.json();
-    const text=data.content?.map(i=>i.text||'').join('').replace(/```json|```/g,'').trim();
-    const ai=JSON.parse(text);
-    if(ai.plate){const el=document.getElementById('fPlate');el.value=ai.plate;el.classList.add('ai-filled');}
-    if(ai.vin){const el=document.getElementById('fVin');el.value=ai.vin;el.classList.add('ai-filled');}
-    const ms=[ai.make,ai.model,ai.year].filter(Boolean).join(' ');
-    if(ms){const el=document.getElementById('fModel');el.value=ms;el.classList.add('ai-filled');}
-    if(ai.carNumber){
-      const cnEl=document.getElementById('fCarNumberMain');
-      if(!cnEl.value.trim()){ cnEl.value=ai.carNumber; cnEl.classList.add('ai-filled'); }
-    }
-    aiDone=true;
-    anim.classList.remove('show');
-    document.getElementById('scanBtn').style.display='flex';
-    document.getElementById('vCard').style.display='block';
-    const lowConfidence=ai.confidence==='low'||(!ai.plate&&!ai.vin);
-    document.getElementById('vCardOk').style.display=lowConfidence?'none':'flex';
-    document.getElementById('vCardWarn').style.display=lowConfidence?'block':'none';
-    toast(lowConfidence?t('didntReadWell'):t('dataExtractedShort'),!lowConfidence);
-  }catch(err){
-    console.error('Scan error:',err);
-    anim.classList.remove('show');
-    document.getElementById('scanBtn').style.display='flex';
-    document.getElementById('manualCard').style.display='block';
-    toast(t('couldNotAnalyze'));
-  }
-}
-
-// Botón "Manual" — disponible siempre, sin necesidad de foto ni de
-// haber intentado el escaneo con IA. Pensado para emergencias/prisa.
-function showManualEntry(){
-  document.getElementById('manualCard').style.display='block';
-  document.getElementById('fPlate2').focus();
-  document.getElementById('manualCard').scrollIntoView({behavior:'smooth',block:'start'});
-}
-
-function retakePhotos(){
-  carB64=null;vinB64=null;aiDone=false;
-  document.querySelectorAll('.pz-prev').forEach(p=>{p.src='';p.classList.remove('show');});
-  document.querySelectorAll('.pz-overlay,.pz-done').forEach(e=>e.classList.remove('show'));
-  document.querySelectorAll('.photo-zone').forEach(z=>z.classList.remove('has-photo'));
-  document.querySelectorAll('#carPh,#vinPh').forEach(e=>e.style.display='');
-  document.getElementById('vCard').style.display='none';
-  document.getElementById('manualCard').style.display='none';
-  document.getElementById('scanBtn').disabled=true;
-  document.getElementById('scanBtn').style.display='flex';
-  window.scrollTo(0,0);
-}
-
-function toggleSvc(el){
-  const svc=el.dataset.svc;
-  if(selectedSvcs.has(svc)){selectedSvcs.delete(svc);el.classList.remove('selected');el.querySelector('.svc-check').textContent='';}
-  else{selectedSvcs.add(svc);el.classList.add('selected');el.querySelector('.svc-check').textContent='✓';}
-  recalc();
-}
-function recalc(){
-  let total=0;
-  document.querySelectorAll('.svc-item.selected').forEach(el=>total+=parseInt(el.dataset.price)||0);
-  document.getElementById('totalVal').textContent='$'+total;
-}
-
-function buildReview(){
-  const carNumber=(document.getElementById('fCarNumberMain').value||'').toUpperCase();
-  const plate=(document.getElementById('fPlate').value||document.getElementById('fPlate2').value||'').toUpperCase();
-  const vin=(document.getElementById('fVin').value||document.getElementById('fVin2').value||'').toUpperCase();
-  const model=(document.getElementById('fModel').value||document.getElementById('fModel2').value||'').toUpperCase();
-  const svcs=[...selectedSvcs].join(' + ');
-  const total=document.getElementById('totalVal').textContent;
-  const blocks=[
-    {s:t('rvEmployeeSection'),rows:[[t('rvName'),document.getElementById('fEmployee').value],[t('rvManager'),document.getElementById('fManager').value],[t('rvBranch'),document.getElementById('fBranch').value],[t('rvRegion'),getEffectiveRegionForSave()]]},
-    {s:t('rvVehicleSection'),rows:[[t('rvCarNumber'),carNumber],[t('rvPlate'),plate],[t('rvVin'),vin],[t('rvModel'),model]]},
-    {s:t('rvServiceSection'),rows:[[t('rvServices'),svcs]]},
-  ];
-  document.getElementById('rvContent').innerHTML=blocks.map(b=>`
-    <div class="review-block">
-      <div class="rv-section">${b.s}</div>
-      ${b.rows.map(([k,v])=>`<div class="rv-row"><span class="rv-k">${k}</span><span class="rv-v${!v?' empty':''}">${v||'—'}</span></div>`).join('')}
-    </div>`).join('');
-}
-async function submitData(){
-  const carNumber=(document.getElementById('fCarNumberMain').value||'').toUpperCase();
-  const plate=(document.getElementById('fPlate').value||document.getElementById('fPlate2').value||'').toUpperCase();
-  const vin=(document.getElementById('fVin').value||document.getElementById('fVin2').value||'').toUpperCase();
-  const model=(document.getElementById('fModel').value||document.getElementById('fModel2').value||'').toUpperCase();
-  const svcs=[...selectedSvcs].join(' + ');
-  let totalNum=0;
-  document.querySelectorAll('.svc-item.selected').forEach(el=>totalNum+=parseInt(el.dataset.price)||0);
-  const payload={
-    timestamp:new Date().toISOString(),
-    employee:document.getElementById('fEmployee').value,
-    pin:pinFor(document.getElementById('fEmployee').value),
-    branch:document.getElementById('fBranch').value,
-    manager:document.getElementById('fManager').value,
-    region:getEffectiveRegionForSave(),
-    plate,vin,model,carNumber,
-    serviceType:svcs,
-    subtotal:String(totalNum),total:String(totalNum),
-    carPhoto:carB64||'',
-    vinPhoto:vinB64||''
-  };
-  const btn=document.getElementById('submitBtn');
-  const note=document.getElementById('submitNote');
-  btn.disabled=true;
-  document.getElementById('submitTxt').innerHTML=`<span class="spin"></span>  ${t('saving')}`;
-  note.textContent=t('savingToSheets');
-  try{
-    const controller=new AbortController();
-    const timer=setTimeout(()=>controller.abort(),30000);
-    const res=await fetch(SHEETS_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload),signal:controller.signal});
-    clearTimeout(timer);
-    const data=await res.json();
-    if(!data.success&&(data.error==='PIN_INVALID'||data.error==='PIN_LOCKED')){
-      btn.disabled=false;
-      document.getElementById('submitTxt').innerHTML=`✅  <span>${t('confirmSave')}</span>`;
-      note.textContent='';
-      lockOut(data.error==='PIN_LOCKED'?'Demasiados intentos. Espera 10 minutos.':'PIN incorrecto — vuelve a escribirlo');
-      return;
-    }
-    if(!data.success){ throw new Error(data.error||'El servidor no pudo guardar el registro.'); }
-    payload.folio=data.folio;
-    buildSuccess(payload,false);goTo(4);
-  }catch(err){
-    console.error('Submit error:',err);
-    queuePending(payload);
-    btn.disabled=false;
-    document.getElementById('submitTxt').innerHTML=`✅  <span>${t('confirmSave')}</span>`;
-    note.textContent='';
-    buildSuccess(payload,true);goTo(4);
-  }
-}
-function buildSuccess(p,pending){
-  const banner=pending
-    ? `<div style="background:#fff3cd;border:1px solid #f0a500;border-radius:9px;padding:9px 13px;margin-bottom:10px;font-size:12px;font-weight:700;color:#7c3d00;">${t('pendingBanner')}</div>`
-    : '';
-  document.getElementById('sucSummary').innerHTML=`
-    ${banner}
-    <div class="review-block">
-      <div class="rv-section">${t('savedRecord')}</div>
-      ${p.folio?`<div class="rv-row"><span class="rv-k">${t('folioLabel')}</span><span class="rv-v" style="font-size:17px;">#${p.folio}</span></div>`:''}
-      <div class="rv-row"><span class="rv-k">${t('employeeLabel')}</span><span class="rv-v">${p.employee}</span></div>
-      <div class="rv-row"><span class="rv-k">${t('carNumShort')}</span><span class="rv-v">${p.carNumber||'—'}</span></div>
-      <div class="rv-row"><span class="rv-k">${t('rvPlate')}</span><span class="rv-v">${p.plate||'—'}</span></div>
-      <div class="rv-row"><span class="rv-k">${t('rvModel')}</span><span class="rv-v">${p.model||'—'}</span></div>
-      <div class="rv-row"><span class="rv-k">${t('rvServices')}</span><span class="rv-v">${p.serviceType||'—'}</span></div>
-  
-    </div>`;
-}
-
-// ── Modo sin conexión — cola local en el celular ─────────────
-const QUEUE_KEY='shinyDetailPendingQueue';
-let isSyncing=false;
-function getQueue(){ try{ return JSON.parse(localStorage.getItem(QUEUE_KEY)||'[]'); }catch(e){ return []; } }
-function queuePending(payload){
-  const q=getQueue();
-  q.push(payload);
-  localStorage.setItem(QUEUE_KEY,JSON.stringify(q));
-  updatePendingBadge();
-}
-async function syncPending(){
-  if(isSyncing)return; // ya hay un reintento en curso — no lo dupliques
-  const q=getQueue();
-  if(q.length===0)return;
-  isSyncing=true;
-  try{
-    while(true){
-      const current=getQueue();
-      if(current.length===0)break;
-      const item=current[0];
+const b64=buf=>new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.readAsDataURL(new Blob([buf],{type:'image/jpeg'}))});
+const ready=(c,s)=>c.pics[s]===1&&(s[0]!=='d'||c.status==='done');
+const left=c=>c.status==='draft'?0:c.status==='cancel'?1:(c.sent.start?0:1)+(c.status==='done'&&!c.sent.finish?1:0)+Object.keys(c.pics).filter(s=>ready(c,s)).length;
+const pinErr=r=>r.error==='PIN_INVALID'||r.error==='PIN_LOCKED';
+async function send(c,body){const r=await post({...body,id:c.id,employee:c.emp,pin:c.pin,startedAt:c.t0,plate:c.plate,carNumber:c.num,vin:c.vin,model:c.model});
+  if(!r.success){const e=new Error(r.error||'error');e.pin=pinErr(r);e.server=1;throw e}return r}
+async function up(c,slot){const buf=await tx('pics','readonly',s=>s.get(c.id+'/'+slot));if(buf)await send(c,{type:'wash_photo',slot,data:await b64(buf)});if(c.pics[slot]===1)c.pics[slot]=2;await keep(c)}
+async function sync(){
+  if(busy){again=true;return}busy=true;
+  try{do{again=false;
+    // Pendientes que dejó la versión anterior de la app
+    let old=ls.get('shinyDetailPendingQueue',[]);while(old.length&&!DEMO){const r=await post(old[0]);if(!r.success)break;old=old.slice(1);ls.set('shinyDetailPendingQueue',old)}
+    for(const c of Object.values(cars).sort((a,b)=>a.t0<b.t0?-1:1)){
+      if(c.status==='draft'||c.hold)continue;
       try{
-        item.timestamp=new Date().toISOString(); // hora real del reintento, universal
-        const res=await fetch(SHEETS_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(item)});
-        const data=await res.json();
-        if(!data.success&&(data.error==='PIN_INVALID'||data.error==='PIN_LOCKED')){const qq=getQueue();qq.push(qq.shift());localStorage.setItem(QUEUE_KEY,JSON.stringify(qq));break;}
-        if(!data.success)throw new Error('fail');
-        // Éxito confirmado — lo quitamos de la cola AHORA MISMO, antes de
-        // intentar el siguiente. Así, si otro reintento arranca en paralelo,
-        // ya no encuentra este registro para volver a mandarlo.
-        const remaining=getQueue().slice(1);
-        localStorage.setItem(QUEUE_KEY,JSON.stringify(remaining));
-        updatePendingBadge();
-        toast(t('pendingUploaded'),true);
+        if(c.status==='cancel'){if(c.sent.start)await send(c,{type:'wash_cancel'});await drop(c.id);continue}
+        if(!c.sent.start){const r=await send(c,{type:'wash_start'});c.sent.start=1;if(r.repeated&&c.status!=='done')c.rep=r.repeated;await keep(c);paintHome()}
+        for(const s of['car','vin'])if(c.pics[s]===1)await up(c,s);
+        if(c.status==='done'&&!c.sent.finish){await send(c,{type:'wash_finish',...c.place,serviceType:c.svc.join(' + '),total:String(c.total),finishedAt:c.t1,skipped:Object.keys(c.pics).filter(k=>c.pics[k]==='na')});c.sent.finish=1;await keep(c)}
+        for(const s in c.pics)if(ready(c,s)){await up(c,s);badge()}
+        c.err='';if(c.status==='done'&&c.sent.finish&&!left(c))await drop(c.id);online=true;
       }catch(e){
-        break; // probablemente sigue sin señal — reintenta en el próximo ciclo
+        if(e.pin){c.hold=1;if(me&&me.name===c.emp){logout();toast(t.repin)}}
+        else if(e.server)c.err=e.message;else{online=false;break}
       }
-    }
-  }finally{
-    isSyncing=false;
-  }
+      badge();
+    }}while(again)
+  }catch(e){online=false}finally{busy=false;badge();paintHome()}
 }
-function updatePendingBadge(){
-  const q=getQueue();
-  const badge=document.getElementById('pendingBadge');
-  if(!badge)return;
-  if(q.length>0){
-    badge.innerHTML=`⏳ ${q.length} ${LANG==='es'?('pendiente'+(q.length===1?'':'s')):'pending'}`;
-    badge.style.color='#b45309';
-    badge.style.background='#fff3cd';
-  }else{
-    badge.innerHTML=`✓ <span>${t('upToDate')}</span>`;
-    badge.style.color='var(--green)';
-    badge.style.background='var(--green-bg)';
-  }
+function badge(){const n=Object.values(cars).reduce((a,c)=>a+left(c),0)+ls.get('shinyDetailPendingQueue',[]).length;$('sync').textContent=n?n+t.pend:t.synced;$('sync').style.background=n?'#7a4a00':'none'}
+// ── Fotos
+function shrink(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const max=camSlot==='car'||camSlot==='vin'?2000:1600,k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(0),'image/jpeg',max===2000?.85:.75)};im.onerror=()=>no(0);im.src=u})}
+function shoot(slot){if(camBusy)return;camSlot=slot;ls.set('sdBack',{view,id:cur.id});$('cam').click()}
+$('cam').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||!cur)return;camBusy=1;const c=cur,s=camSlot,k=c.id+'/'+s;
+  try{const b=await shrink(f),buf=await b.arrayBuffer();try{await tx('pics','readwrite',o=>o.put(buf,k));c.pics[s]=1;await keep(c)}catch(_){toast(t.full5);return}
+    if(thumbs[k])URL.revokeObjectURL(thumbs[k]);thumbs[k]=URL.createObjectURL(b);allow=false;render();
+    if((s==='car'||s==='vin')&&c.pics.car===1&&c.pics.vin===1)scan(c);
+  }catch(_){toast(t.photoErr)}finally{camBusy=0}};
+async function scan(c){c.scan='run';render();
+  try{const g=async s=>b64(await tx('pics','readonly',o=>o.get(c.id+'/'+s)));let a;
+    if(DEMO){await new Promise(r=>setTimeout(r,1200));a={make:'Chrysler',model:'Pacifica',year:'2027',plate:'ABC1234',vin:'1M8GDM9AXKP042788',carNumber:'7Y0000'}}
+    else{const r=await fetch('/.netlify/functions/scan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({car:await g('car'),vin:await g('vin')})});if(!r.ok)throw 0;const d=await r.json();a=JSON.parse(d.content.map(x=>x.text||'').join('').replace(/```json|```/g,'').trim())}
+    if(c!==cur)return;const ok=v=>v&&v!=='null'?String(v).toUpperCase():'';
+    const yr=yearOf(ok(a.vin))||ok(a.year);c.ai={};
+    for(const [k,v] of[['num',ok(a.carNumber)],['plate',ok(a.plate).replace(/[^A-Z0-9]/g,'')],['vin',ok(a.vin).replace(/[^A-Z0-9]/g,'')],['model',[ok(a.make),ok(a.model),yr].filter(Boolean).join(' ')]])if(v&&!c[k]){c[k]=v;c.ai[k]=1}
+    c.scan=c.plate||c.vin?'ok':'no';
+  }catch(_){c.scan='no'}
+  await keep(c);if(c===cur&&view==='data')render()}
+// Dígito verificador y año del VIN (norma de EE. UU.)
+const VT={A:1,B:2,C:3,D:4,E:5,F:6,G:7,H:8,J:1,K:2,L:3,M:4,N:5,P:7,R:9,S:2,T:3,U:4,V:5,W:6,X:7,Y:8,Z:9};
+function vinOk(v){if(v.length!==17)return false;const W=[8,7,6,5,4,3,2,10,0,9,8,7,6,5,4,3,2];let s=0;for(let i=0;i<17;i++){const n=/\d/.test(v[i])?+v[i]:VT[v[i]];if(n===undefined)return false;s+=n*W[i]}s%=11;return v[8]===(s===10?'X':String(s))}
+function yearOf(v){if(!vinOk(v))return'';const i='LMNPRSTVWXY'.indexOf(v[9]);return i<0?'':String(2020+i)}
+// ── Pantallas
+const bar=h=>{$('bar').hidden=!h;$('barIn').innerHTML=h||''};
+let toastT;function toast(m,ok){const e=$('toast');e.textContent=m;e.className=ok?'ok':'';e.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>e.hidden=true,3200)}
+function go(v){view=v;$('toast').hidden=true;allow=false;ls.set('sdBack',cur?{view:v,id:cur.id}:null);render();scrollTo(0,0)}
+function logout(){me=null;ls.set('shinyUnlocked',null);cur=null;go('who')}
+const hour=s=>new Date(s).toLocaleTimeString(L==='es'?'es-MX':'en-US',{timeZone:'America/Chicago',hour:'numeric',minute:'2-digit'});
+const title=c=>esc([c.num,c.model].filter(Boolean).join(' · ')||c.plate||'—');
+function paintHome(){if(view==='home')render()}
+function services(){const r=place?.regionKey,o=[{k:'Detallado Completo',n:t.full,p:cfg.regions.find(x=>x.key===r)?.price||0}],by={};
+  cfg.services.forEach(s=>{const b=by[s.key]=by[s.key]||{k:s.key,n:plain(s.label)};if(s.region===r)b.p=s.price;else if(!s.region&&b.p===undefined)b.p=s.price});
+  return o.concat(Object.values(by).filter(s=>s.p!==undefined))}
+let pinV='',pinWho=null;
+function render(){
+  document.documentElement.lang=L;$('lang').textContent=L==='es'?'EN':'ES';badge();const A=$('app');bar('');
+  if(!me){
+    if(!pinWho)A.innerHTML=`<h1>${t.who}</h1><p class="mut">${t.whoS}</p><div class="grid">${cfg.employees.map(e=>`<button class="emp" data-a="who" data-v="${esc(e.key)}">${esc(e.label)}</button>`).join('')}</div>`;
+    else A.innerHTML=`<h1>${esc(pinWho)}</h1><p class="mut">${t.pin}</p><div class="pins">${[0,1,2,3].map(i=>`<i class="${i<pinV.length?'on':''}"></i>`).join('')}</div><div class="keys">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-a="key" data-v="${n}">${n}</button>`).join('')}<button data-a="pinX" style="font-size:15px">${t.cancel}</button><button data-a="key" data-v="0">0</button><button data-a="keyB" aria-label="Borrar">&larr;</button></div>`;
+    return}
+  if(view==='place'||!place){const d=place||{},R=d.regionKey||cfg.regions[0].key,ext=!cfg.regions.find(r=>r.key===R)?.autoFillBranch;
+    A.innerHTML=`<h1>${t.place}</h1><p class="mut">${t.placeS}</p><div class="grid" id="regs">${cfg.regions.map(r=>`<button class="pick" data-a="reg" data-v="${esc(r.key)}" aria-pressed="${r.key===R}">${esc(plain(r.label))}</button>`).join('')}</div><h2></h2><label>${t.mgr}<input id="pM" autocomplete="off" value="${esc(d.manager||'')}"></label><div id="ext" ${ext?'':'hidden'}><label>${t.branch}<input id="pB" autocomplete="off" value="${esc(ext?d.branch||'':'')}"></label><label>${t.zone}<select id="pZ"><option value=""></option>${['CC','DD','EE'].map(z=>`<option ${d.region===z?'selected':''}>${z}</option>`).join('')}<option value="POR CONFIRMAR" ${d.region==='POR CONFIRMAR'?'selected':''}>${t.zoneNo}</option></select></label></div>`;
+    bar((place?`<button class="back" data-a="home">${t.back}</button>`:'')+`<button class="go" data-a="savePlace">${t.save}</button>`);return}
+  if(view==='data'&&cur){const c=cur,f=(k,x='')=>`<label>${t[k]}<input data-f="${k}" class="${c.ai?.[k]?'ai':''}" value="${esc(c[k])}" autocomplete="off" autocapitalize="characters" spellcheck="false" ${x}></label>`;
+    const sh=(s,n)=>`<button class="shot ${c.pics[s]?'done':''}" data-a="shot" data-v="${s}" style="${thumbs[c.id+'/'+s]?`background-image:linear-gradient(#0003,#0003),url(${thumbs[c.id+'/'+s]})`:''}">${n}</button>`;
+    A.innerHTML=`<h1>${t.data}</h1><p class="mut">${t.dataS}</p><div class="grid">${sh('vin',t.tag)}${sh('car',t.plateP)}</div><p></p>${c.scan?`<p class="note ${c.scan==='ok'?'ok':''}">${c.scan==='run'?t.reading:c.scan==='ok'?t.readOk:t.readNo}</p>`:''}${f('num','placeholder="7XV3RK"')}${f('plate','placeholder="XKX7590"')}${f('vin','maxlength="17"')}<p class="note" id="vinW" ${c.vin&&!vinOk(c.vin)?'':'hidden'}>${t.vinBad}</p>${f('model','placeholder="Chevrolet Tahoe 2027"')}<b>${t.svc}</b><div class="grid" style="margin-top:6px">${services().map(s=>`<button class="pick" data-a="svc" data-v="${esc(s.k)}" aria-pressed="${c.svc.includes(s.k)}">${esc(s.n)}</button>`).join('')}</div>${allow?`<button class="link" data-a="noPhoto">${t.without}</button>`:''}`;
+    bar(`<button class="back" data-a="home">${t.back}</button><button class="go" data-a="toBefore">${t.next}</button>`);return}
+  if((view==='before'||view==='after')&&cur){const p=view==='before'?'a':'d',c=cur,nx=[1,2,3,4,5].find(i=>!c.pics[p+i]);
+    A.innerHTML=`<h1>${view==='before'?t.before:t.after}</h1><p class="mut">${title(c)}<br>${t.photoS}</p><div class="car"><svg viewBox="0 0 150 400" aria-hidden="true"><rect x="22" y="6" width="106" height="388" rx="42" fill="#111417"/><path d="M36 116Q75 88 114 116L106 154H44ZM44 296H106L112 324Q75 342 38 324ZM34 128l7 32v60h-9zM116 128l-7 32v60h9zM32 230h9v58l-6 22zM118 230h-9v58l6 22z" fill="#dfe6e8"/><path d="M34 24q12-10 24-10M116 24q-12-10-24-10" stroke="#ffb400" stroke-width="6" fill="none" stroke-linecap="round"/></svg>${t.S.map((n,i)=>{const s=p+(i+1),v=c.pics[s],th=thumbs[c.id+'/'+s];return`<button class="slot ${v==='na'?'na':v?'done':nx===i+1?'next':''}" data-a="shot" data-v="${s}" style="${POS[i]};${th?`background-image:linear-gradient(#0003,#0003),url(${th})`:''}">${v==='na'?t.naT:''}${n}</button>`}).join('')}</div>${nx?`<button class="link" data-a="na" data-v="${p+nx}">${t.skip}${t.S[nx-1].toLowerCase()}</button>`:''}`;
+    bar(`<button class="back" data-a="${view==='before'?'toData':'home'}">${t.back}</button>`+(nx?`<button class="go" data-a="shot" data-v="${p+nx}">${t.take}${t.S[nx-1].toLowerCase()}</button>`:`<button class="go" data-a="${view==='before'?'start':'end'}">${view==='before'?t.startB:t.endB}</button>`));return}
+  // inicio
+  view='home';cur=null;const mine=Object.values(cars).filter(c=>c.emp===me.name).sort((a,b)=>a.t0<b.t0?-1:1),w=mine.filter(c=>c.status==='draft'||c.status==='work'),er=mine.find(c=>c.err);
+  A.innerHTML=`<h1>${t.hi}${esc(me.name)}</h1><div class="place"><span class="mut">${esc(place.branch)} · ${esc(place.manager)}</span><button class="link" data-a="place">${t.change}</button><button class="link" data-a="logout">${t.exit}</button></div><button class="go" data-a="new" style="min-height:84px;font-size:24px">${t.receive}</button>${online?'':`<p></p><p class="note">${t.offline}</p>`}${er?`<p></p><p class="note">${t.err}${esc(er.err)}</p>`:''}<h2>${t.open}</h2>${w.length?w.map(c=>`<div class="item"><b>${title(c)}</b><span class="mut">${c.status==='draft'?t.draftT:t.since+hour(c.t0)}</span>${c.rep?`<p class="note" style="margin:10px 0">${t.rep}${esc(c.rep.employee)} (${new Date(c.rep.at).toLocaleDateString(L==='es'?'es-MX':'en-US',{timeZone:'America/Chicago',day:'numeric',month:'short'})}, ${hour(c.rep.at)})${t.rep2}</p><button data-a="repOk" data-v="${c.id}">${t.repK}</button>`:''}<button class="go" data-a="${c.status==='draft'?'resume':'finish'}" data-v="${c.id}">${c.status==='draft'?t.draft:t.finish}</button><button class="link" data-a="del" data-v="${c.id}">${t.del}</button></div>`).join(''):`<p class="mut">${t.none}</p>`}`;
 }
-window.addEventListener('online',syncPending);
-setInterval(syncPending,20000);
-function resetAll(){
-  cur=0;carB64=null;vinB64=null;aiDone=false;selectedSvcs=new Set();
-  document.querySelectorAll('input[type=text],input[type=number],input[type=url]').forEach(i=>{i.value='';i.classList.remove('ai-filled');});
-  document.getElementById('fEmployee').value='';document.getElementById('fRegion').value='';
-  document.getElementById('zonaField').style.display='none';
-  document.getElementById('fZona').value='';
-  document.getElementById('fZonaCustom').style.display='none';
-  document.getElementById('fZonaCustom').value='';
-  const br=document.getElementById('fBranch');if(br){br.readOnly=false;br.style.background='';br.style.borderColor='';br.style.color='';}
-  document.querySelectorAll('.pz-prev').forEach(p=>{p.src='';p.classList.remove('show');});
-  document.querySelectorAll('.pz-overlay,.pz-done').forEach(e=>e.classList.remove('show'));
-  document.querySelectorAll('.photo-zone').forEach(z=>z.classList.remove('has-photo'));
-  document.querySelectorAll('#carPh,#vinPh').forEach(e=>e.style.display='');
-  document.getElementById('scanAnim').classList.remove('show');
-  document.getElementById('scanBtn').style.display='flex';document.getElementById('scanBtn').disabled=true;
-  document.getElementById('vCard').style.display='none';document.getElementById('manualCard').style.display='none';
-  document.querySelectorAll('.emp-card').forEach(c=>c.classList.remove('selected'));
-  renderRegions();
-  renderServices();
-  const pn=document.getElementById('priceNote');if(pn){pn.textContent=t('priceNoteDefault');pn.style.background='#fff3cd';pn.style.borderColor='#f0a500';pn.style.color='#7c3d00';}
-  document.getElementById('submitNote').textContent='';
-  document.getElementById('navBar').style.display='flex';
-  goTo(0);
-}
-function toast(msg,green=false){const el=document.getElementById('toast');el.textContent=msg;el.className='toast show'+(green?' green':'');setTimeout(()=>el.className='toast',2700);}
-
-applyLang();
-updateNav();
-loadConfig();
-updatePendingBadge();
-syncPending();
-</script>
-</body>
-</html>
+async function tryPin(){const p=pinV,n=pinWho;try{const r=await post({type:'verifypin',employee:n,pin:p},25000);
+  if(r.success){me={name:n,pin:r.required===false?'':p};ls.set('shinyUnlocked',{...me,t:Date.now()});for(const c of Object.values(cars))if(c.emp===n){c.pin=me.pin;c.hold=0;keep(c)}pinWho=null;pinV='';go('home');sync();return}
+  toast(r.error==='PIN_LOCKED'?t.pinLock:t.pinBad)}catch(e){toast(t.noNet)}pinV='';render()}
+let delId=null;
+const ACT={who(v){pinWho=v;pinV='';render()},key(v){if(pinV.length>3)return;pinV+=v;render();if(pinV.length===4)tryPin()},keyB(){pinV=pinV.slice(0,-1);render()},pinX(){pinWho=null;render()},logout,home(){cur=null;go('home')},place(){go('place')},
+  reg(v){document.querySelectorAll('#regs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));$('ext').hidden=!!cfg.regions.find(r=>r.key===v)?.autoFillBranch},
+  savePlace(){const k=document.querySelector('#regs [aria-pressed=true]').dataset.v,ext=!$('ext').hidden,m=$('pM').value.trim(),b=ext?$('pB').value.trim().toUpperCase():k,z=ext?$('pZ').value:k;
+    if(!m||!b||!z){toast(!m?t.mgr:!b?t.branch:t.zone);return}place={regionKey:k,manager:m,branch:b,region:z};ls.set('sdPlace',place);go('home')},
+  new(){const id=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);cur=cars[id]={id,emp:me.name,pin:me.pin,place:{},num:'',plate:'',vin:'',model:'',svc:['Detallado Completo'],total:0,pics:{},status:'draft',sent:{},t0:new Date().toISOString()};keep(cur);navigator.storage?.persist?.().catch(()=>{});go('data')},
+  resume(v){cur=cars[v];go('data')},shot(v){shoot(v)},na(v){cur.pics[v]='na';keep(cur);render()},
+  svc(v){const D='Detallado Completo',V='15-Seat Van',c=cur;c.svc=c.svc.includes(v)?c.svc.filter(x=>x!==v):c.svc.filter(x=>!(v===D&&x===V||v===V&&x===D)).concat(v);if(!c.svc.length)c.svc=[v];keep(c);render()},
+  toBefore(){const c=cur,m=!c.pics.vin?t.tag:!c.pics.car?t.plateP:'';if(!c.num||!c.plate){toast(!c.num&&!c.plate?t.needId:!c.num?t.needNum:t.needPlate);return}if(m){allow=true;render();toast(t.needPhoto+m);return}go('before')},
+  noPhoto(){for(const s of['vin','car'])if(!cur.pics[s])cur.pics[s]='na';keep(cur);ACT.toBefore()},toData(){go('data')},
+  async start(){const c=cur;c.status='work';const{regionKey,...pl}=place;c.place=pl;c.total=services().filter(s=>c.svc.includes(s.k)).reduce((a,s)=>a+Number(s.p||0),0);await keep(c);cur=null;go('home');toast(t.started,1);sync()},
+  finish(v){cur=cars[v];go('after')},repOk(v){cars[v].rep=null;keep(cars[v]);render()},
+  async end(){const c=cur;c.status='done';c.t1=new Date().toISOString();await keep(c);cur=null;go('home');toast(t.ended,1);sync()},
+  del(v,b){if(delId!==v){delId=v;b.textContent=t.delQ;return}const c=cars[v];if(c.status==='draft'){drop(v).then(render);return}c.status='cancel';keep(c).then(()=>{render();sync()})}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)ACT[b.dataset.a](b.dataset.v,b)});
+$('app').addEventListener('input',e=>{const k=e.target.dataset.f;if(!k||!cur)return;let v=e.target.value.toUpperCase();if(k==='vin')v=v.replace(/[^A-Z0-9]/g,'');cur[k]=v.trim();if(cur.ai)cur.ai[k]=0;e.target.classList.remove('ai');if(k==='vin')$('vinW').hidden=!v||vinOk(v);keep(cur)});
+$('sync').onclick=sync;$('lang').onclick=()=>{L=L==='es'?'en':'es';t=TX[L];ls.set('sdLang',L);render()};
+addEventListener('online',sync);setInterval(()=>{if(Object.values(cars).some(left)||ls.get('shinyDetailPendingQueue',[]).length)sync()},20000);
+(async()=>{render();
+  try{for(const c of await tx('cars','readonly',s=>s.getAll())){cars[c.id]=c;if(c.scan==='run')c.scan=''}
+    // Si el celular recargó la página al abrir la cámara, regresa a donde ibas con tus fotos.
+    const b=ls.get('sdBack',null);if(me&&b&&cars[b.id]&&['draft','work'].includes(cars[b.id].status)){cur=cars[b.id];view=b.view;for(const s in cur.pics)if(cur.pics[s]===1||cur.pics[s]===2){const p=await tx('pics','readonly',o=>o.get(cur.id+'/'+s));if(p)thumbs[cur.id+'/'+s]=URL.createObjectURL(new Blob([p],{type:'image/jpeg'}))}}
+  }catch(e){toast(t.full5)}
+  render();sync();
+  if(!DEMO)try{const d=await(await fetch(URL_API+'?action=config')).json();if(d.employees?.length&&d.regions?.length){cfg=d;ls.set('sdCfg',d);if(!me||view==='home')render()}}catch(e){}
+})();
+</script></body></html>
