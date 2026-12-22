@@ -9,7 +9,19 @@ Reply ONLY with JSON: {"make":"","model":"","year":"","plate":"","vin":"","carNu
 const out = (statusCode, body) => ({ statusCode, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
 const image = data => ({ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data } });
 
-const send = (a, tries) => out(200, { content: [{ type: 'text', text: JSON.stringify(a) }], tries });
+// Marca, modelo y año oficiales según el VIN (NHTSA, gratis). Si no contesta a tiempo, queda lo que leyó la IA.
+async function official(a) {
+  if (!vinOk(a.vin)) return a;
+  const c = new AbortController(), k = setTimeout(() => c.abort(), 4000);
+  try {
+    const r = await fetch('https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/' + String(a.vin).toUpperCase().replace(/[^A-Z0-9]/g, '') + '?format=json', { signal: c.signal });
+    const v = (await r.json()).Results[0];
+    if (v.Make && v.Model) return { ...a, make: v.Make, model: v.Model, year: v.ModelYear || a.year, source: 'vin' };
+  } catch (e) { console.error('NHTSA:', e.message); } finally { clearTimeout(k); }
+  return a;
+}
+const send = async (a, tries) => { a = await official(a); return reply(a, tries); };
+const reply = (a, tries) => out(200, { content: [{ type: 'text', text: JSON.stringify(a) }], tries });
 // Dígito de control del VIN (norma de EE. UU.): detecta una letra o número mal leído
 const VT = { A: 1, B: 2, C: 3, D: 4, E: 5, F: 6, G: 7, H: 8, J: 1, K: 2, L: 3, M: 4, N: 5, P: 7, R: 9, S: 2, T: 3, U: 4, V: 5, W: 6, X: 7, Y: 8, Z: 9 };
 function vinOk(v) {
@@ -40,9 +52,9 @@ exports.handler = async function (event) {
   };
   try {
     const first = await ask({ max_tokens: 1000, thinking: { type: 'disabled' } }).catch(() => null);
-    if (first && vinOk(first.vin)) return send(first, 1);
+    if (first && vinOk(first.vin)) return await send(first, 1);
     const second = await ask({ max_tokens: 6000 }).catch(() => null);
     const best = second && (vinOk(second.vin) || !first) ? second : first || second;
-    return best ? send(best, 2) : out(502, { error: { message: 'No se pudo leer' } });
+    return best ? await send(best, 2) : out(502, { error: { message: 'No se pudo leer' } });
   } catch (e) { console.error(e); return out(500, { error: { message: 'No se pudo leer' } }); }
 };
