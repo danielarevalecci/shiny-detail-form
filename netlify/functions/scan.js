@@ -19,7 +19,7 @@ exports.handler = async function (event) {
     const r = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-api-key': process.env.ANTHROPIC_KEY, 'anthropic-version': '2023-06-01' },
-      body: JSON.stringify({ model: 'claude-sonnet-5', max_tokens: 400, messages: [{ role: 'user', content: [image(b.vin), image(b.car), { type: 'text', text: PROMPT }] }] })
+      body: JSON.stringify({ model: 'claude-sonnet-5', max_tokens: 2000, messages: [{ role: 'user', content: [image(b.vin), image(b.car), { type: 'text', text: PROMPT }] }] })
     });
     const data = await r.json();
     if (!r.ok) { console.error('Anthropic:', data); return out(r.status, { error: { message: 'No se pudo leer' } }); }
