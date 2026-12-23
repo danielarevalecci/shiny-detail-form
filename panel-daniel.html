@@ -260,6 +260,7 @@ body{font-weight:400}b,strong{font-weight:500}h1,h2,h3,.section-title{font-weigh
 .bar{background:#7fb0d3}.cal-cell{background:#f6fafc}.cal-cell.lvl1{background:#fdf3d6}.cal-cell.lvl2{background:#fae3a6}.cal-cell.lvl3{background:#f6d27a}.cal-cell.lvl4{background:#a9cde5}.cal-cell .cal-count{color:#4a4a35!important;font-weight:500}.cal-cell .cal-daynum{color:#66747f!important}.cal-cell.lvl4 .cal-count,.cal-cell.lvl4 .cal-daynum{color:#234a68!important}
 .rpt-btn{background:#e6f0f7;color:#2f6a97;font:500 14px Figtree,sans-serif;padding:8px 14px;border-radius:12px}
 .live-feed-row a{color:#2f6a97!important}
+.lv-dd{display:inline-flex;align-items:stretch;border:1px solid var(--border);border-radius:14px;background:#fff;overflow:hidden;min-height:44px}.lv-dd button{border:0;background:none;color:var(--text);font:500 22px/1 Figtree,sans-serif;width:44px;cursor:pointer}.lv-dd label{display:flex;align-items:center;gap:8px;padding:0 4px;color:var(--muted);font-size:15px}.lv-dd input{border:0!important;background:none!important;padding:0!important;min-height:0!important;width:auto!important;flex:none!important;font:500 15px Figtree,sans-serif;color:var(--text)}.lv-dd.on{background:#e6f0f7;border-color:#b9d5e8}.lv-dd.on input,.lv-dd.on button{color:#2f6a97}@media(max-width:899px){.lv-dd{width:100%}.lv-dd label{flex:1;justify-content:center}.lv-dd input{font-size:16px}}
 .lv .ht{margin:0 0 2px;font-size:22px}.ackp{border-top:1px solid var(--border);padding:14px 0}.goal-history-chart{overflow-x:auto}.ackh{margin-bottom:10px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}.ackh b{font-size:16px;color:var(--text)}.ackb{border:1px solid #b9d5e8;background:#e6f0f7;color:#2f6a97;border-radius:12px;padding:10px 14px;min-height:44px;font:500 15px Figtree,sans-serif;cursor:pointer}.ackb.q{border:0;background:none;color:var(--muted);text-decoration:underline;padding:8px 4px}.ackb:disabled{opacity:.55}#entAck details{border-top:1px solid var(--border)}#entAck summary{cursor:pointer;padding:13px 0;font-weight:500;color:var(--text)}.ackr{align-items:center}
 .ackr{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding:10px 0;border-top:1px solid var(--border);font-size:15px;line-height:1.45;color:var(--muted)}.ackr b{color:var(--text)}.ackr:first-child{border:0}@media(max-width:899px){.ackr{gap:0 24px}}
 @media(max-width:899px){.nav{box-shadow:none!important;border-top:1px solid var(--border)}.nav a{font-size:14px;padding:7px 4px}.hero h1{font-size:27px}.hero dd{font-size:21px}}
@@ -302,7 +303,7 @@ body{font-weight:400}b,strong{font-weight:500}h1,h2,h3,.section-title{font-weigh
 <div id="liveFeed"></div>
 </div></div><div class="pulse-card" id="openBox" style="display:none">
 </div></div></div></section>
-<section class="vista" id="v-fotos" hidden><section class="lv"><h2 class="ht">Historial de trabajo</h2><p class="lv-s" style="margin:0 0 14px">Cada carro con sus datos, horarios y fotos. Toca una foto para comparar el antes y el después.</p><div class="lv-f"><input id="lvS" type="search" placeholder="Busca placa, N° de auto, VIN o modelo" aria-label="Buscar carro"/><select id="lvE" aria-label="Empleado"></select></div><div class="lv-f" id="lvP"><button class="lv-c" data-p="hoy">Hoy</button><button class="lv-c" data-p="ayer">Ayer</button><button class="lv-c" data-p="sem">7 días</button><button class="lv-c" data-p="todo">Todos</button></div><div class="lv-k" id="lvK"></div><div class="md"><div id="lvL"></div><div id="lvDt"></div></div></section></section>
+<section class="vista" id="v-fotos" hidden><section class="lv"><h2 class="ht">Historial de trabajo</h2><p class="lv-s" style="margin:0 0 14px">Cada carro con sus datos, horarios y fotos. Toca una foto para comparar el antes y el después.</p><div class="lv-f"><input id="lvS" type="search" placeholder="Busca placa, N° de auto, VIN o modelo" aria-label="Buscar carro"/><select id="lvE" aria-label="Empleado"></select></div><div class="lv-f" id="lvP"><button class="lv-c" data-p="hoy">Hoy</button><button class="lv-c" data-p="ayer">Ayer</button><button class="lv-c" data-p="sem">7 días</button><button class="lv-c" data-p="todo">Todos</button><span class="lv-dd" id="lvDD"><button type="button" data-dd="-1" aria-label="Día anterior">‹</button><label><span>Elegir día</span><input type="date" id="lvD" aria-label="Elegir día"></label><button type="button" data-dd="1" aria-label="Día siguiente">›</button></span></div><div class="lv-k" id="lvK"></div><div class="md"><div id="lvL"></div><div id="lvDt"></div></div></section></section>
 <section class="vista" id="v-equipo" hidden><div class="slot"></div><div class="section-title">Por empleado <span id="empPeriodLabel"></span></div>
 <div id="empCards"><div class="empty-state">Cargando...</div></div><div class="section-title">Horas trabajadas <span style="font-weight:500;color:var(--muted);font-size:10px;">(1er carro → último carro)</span><button class="rpt-btn" onclick="openReport()">Descargar reporte</button></div>
 <div id="hoursBox"><div class="empty-state">Cargando...</div></div><div class="g3"><div><div class="section-title">Ranking por $ generado <span id="rankPeriodLabel"></span></div>
@@ -1731,11 +1732,11 @@ window.renderWashes=function(washes,records){
   $('lvE').innerHTML='<option value="">Todos los empleados</option>'+es.map(e=>`<option ${e===F.e?'selected':''}>${esc(e)}</option>`).join('');paint();
 };
 function pick(){const q=norm(F.s),now=new Date(),h=day(now),y=day(new Date(now-864e5));
-  return list.filter(x=>(!F.e||x.emp===F.e)&&(q?[x.num,x.plate,x.vin,x.model].some(v=>norm(v).includes(q)):F.p==='hoy'?x.open||day(x.t)===h:F.p==='ayer'?day(x.t)===y:F.p==='sem'?now-x.t<7*864e5:true))}
+  return list.filter(x=>(!F.e||x.emp===F.e)&&(q?[x.num,x.plate,x.vin,x.model].some(v=>norm(v).includes(q)):F.p==='hoy'?x.open||day(x.t)===h:F.p==='ayer'?day(x.t)===y:F.p==='dia'?day(x.t)===F.d:F.p==='sem'?now-x.t<7*864e5:true))}
 const ph=(x,s,l,c)=>x.pics[s]?`<button class="ph" data-v="${esc(x.k)}|${s}" aria-label="Ampliar ${l}"><img loading="lazy" src="${img(x.pics[s],500)}" alt="${l}"><b class="${c}">${l}</b></button>`:`<div class="ph" style="display:grid;place-items:center">Sin foto<b class="${c}">${l}</b></div>`;
 function paint(){
   const L=pick(),nw=L.filter(x=>x.isNew);
-  document.querySelectorAll('#lvP button').forEach(b=>b.classList.toggle('on',!F.s&&b.dataset.p===F.p));
+  $('lvDD').classList.toggle('on',!F.s&&F.p==='dia');$('lvD').max=day(new Date());document.querySelectorAll('#lvP .lv-c').forEach(b=>b.classList.toggle('on',!F.s&&b.dataset.p===F.p));
   $('lvK').innerHTML=[[L.filter(x=>!x.open).length,'carros terminados'],[nw.filter(x=>x.full).length,'con las 12 fotos'],[L.filter(x=>x.w.length).length,'por revisar']].map(k=>`<div><span class="lv-n">${k[0]}</span>${k[1]}</div>`).join('');
   if(wide.matches){const c=L.find(x=>x.k===sel)||L[0];sel=c?c.k:'';$('lvDt').innerHTML=c?`<h2>${esc([c.num,c.model].filter(Boolean).join(' · ')||'Sin datos')}</h2>${c.w.map(w=>`<span class="tag w">${esc(w)}</span>`).join('')}${body(c)}`:''}
   $('lvL').innerHTML=L.length?L.slice(0,F.n).map(x=>{const o=!wide.matches&&open.has(x.k),a=x.pics.a1||x.pics.car,b=x.pics.d1||x.pics.vin;
@@ -1771,7 +1772,11 @@ document.querySelector('.md').addEventListener('click',e=>{const v=e.target.clos
   else if(o&&wide.matches){sel=o.dataset.o;paint()}
   else if(o){const k=o.dataset.o;open.has(k)?open.delete(k):open.add(k);paint()}else if(e.target.id==='lvM'){F.n+=30;paint()}});
 $('lvP').addEventListener('click',e=>{if(e.target.dataset.p){F.p=e.target.dataset.p;F.s=$('lvS').value='';F.n=20;paint()}});
-$('lvE').onchange=e=>{F.e=e.target.value;F.n=20;paint()};let to;$('lvS').oninput=e=>{clearTimeout(to);to=setTimeout(()=>{F.s=e.target.value.trim();F.n=20;paint()},200)};
+$('lvE').onchange=e=>{F.e=e.target.value;F.n=20;paint()};
+const irDia=d=>{const h=day(new Date());if(!d||d>h)return;F.p='dia';F.d=$('lvD').value=d;F.s=$('lvS').value='';F.n=20;sel='';$('lvL').scrollTop=0;paint()};
+$('lvD').addEventListener('change',e=>irDia(e.target.value));$('lvD').addEventListener('click',e=>{try{e.target.showPicker()}catch(_){}});
+$('lvDD').addEventListener('click',e=>{const b=e.target.closest('[data-dd]');if(!b)return;const base=F.p==='dia'&&F.d?F.d:F.p==='ayer'?day(new Date(Date.now()-864e5)):day(new Date()),d=new Date(base+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+ +b.dataset.dd);irDia(d.toISOString().slice(0,10))});
+let to;$('lvS').oninput=e=>{clearTimeout(to);to=setTimeout(()=>{F.s=e.target.value.trim();F.n=20;paint()},200)};
 }
 </script>
 </body>
