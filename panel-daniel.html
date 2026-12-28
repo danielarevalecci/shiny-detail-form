@@ -131,7 +131,8 @@ main{max-width:760px;margin:0 auto;padding:20px;}
 .lock-input{width:100%;max-width:260px;padding:13px 15px;background:var(--bg);border:2px solid var(--border);border-radius:var(--radius-sm);font-size:15px;font-weight:500;font-family:'Nunito',sans-serif;text-align:center;outline:none;margin-bottom:10px;}
 .lock-input:focus{border-color:var(--accent);}
 .lock-btn{padding:12px 28px;background:var(--accent);color:#fff;border:none;border-radius:var(--radius-sm);font-size:14px;font-weight:600;font-family:'Nunito',sans-serif;cursor:pointer;}
-.lock-error{font-size:12px;color:#a32d2d;font-weight:500;margin-top:8px;min-height:16px;}
+.lock-link{margin-top:14px;padding:10px;border:0;background:none;color:#2f6a97;text-decoration:underline;font:500 15px Figtree,sans-serif;cursor:pointer}.lock-link:disabled{opacity:.6}.lock-olv{width:100%;max-width:300px;margin-top:8px}.lock-olv[hidden]{display:none}.lock-olv p{font-size:15px;line-height:1.4;margin:0 0 14px}.lock-olv label{display:block;font-size:14px;color:var(--muted)}.lock-olv .lock-input{display:block;max-width:none;margin:4px 0 12px;font-size:16px}
+.lock-error{font-size:14px;color:#a32d2d;font-weight:500;margin-top:8px;min-height:16px;}
 #dashboardContent{display:none;}
 .inactivity-banner{background:#a32d2d;color:#fff;padding:12px 20px;font-size:12px;font-weight:600;display:flex;align-items:center;gap:8px;}
 .pulse-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;margin-bottom:16px;box-shadow:var(--shadow);}
@@ -273,7 +274,9 @@ body{font-weight:400}b,strong{font-weight:500}h1,h2,h3,.section-title{font-weigh
 <div class="lock-title">Acceso solo para el dueño</div>
 <input type="password" class="lock-input" id="lockInput" placeholder="Contraseña" autocomplete="current-password"/>
 <button class="lock-btn" onclick="tryUnlock()">Entrar</button>
-<div class="lock-error" id="lockError"></div>
+<div class="lock-error" id="lockError" role="status"></div>
+<button type="button" class="lock-link" id="olvB">Olvidé mi contraseña</button>
+<form class="lock-olv" id="olvF" hidden><p id="olvT"></p><label>Código de 8 números<input class="lock-input" id="olvC" inputmode="numeric" autocomplete="one-time-code" maxlength="9" required></label><label>Contraseña nueva<input type="password" class="lock-input" id="olvN" inputmode="numeric" autocomplete="new-password" pattern="[0-9]{4,10}" maxlength="10" title="De 4 a 10 números" required></label><label>Repítela<input type="password" class="lock-input" id="olvR" inputmode="numeric" autocomplete="new-password" maxlength="10" required></label><button class="lock-btn">Guardar y entrar</button></form>
 </div>
 
 <div id="dashboardContent">
@@ -427,13 +430,20 @@ if(!CLAVE)return;
 err.textContent='Entrando…';
 try{
 const r=await fetch(q('panelclave')).then(r=>r.json());
-window.CLAVE_ACTIVA=!!r.activa;if(!r.ok&&r.bloq){err.textContent='Demasiados intentos equivocados. Espera 3 horas.';return;}if(!r.ok){err.textContent=auto?'':'Contraseña incorrecta.';return;}
+window.CLAVE_ACTIVA=!!r.activa;if(!r.ok&&r.bloq){err.textContent='Demasiados intentos equivocados. Espera 3 horas o usa «Olvidé mi contraseña».';return;}if(!r.ok){err.textContent=auto?'':'Contraseña incorrecta.';return;}
 try{localStorage.setItem('shinyPanelClave',CLAVE);}catch(e){}
 err.textContent='';
 showDashboard();
 }catch(e){err.textContent='Sin conexión. Intenta de nuevo.';}
 }
 document.getElementById('lockInput').addEventListener('keydown',e=>{ if(e.key==='Enter')tryUnlock(); });
+
+// Olvidé mi contraseña: código por correo, solo al dueño
+const OLV={YA_ENVIADO:'Ya te mandamos uno. Espera 2 minutos para pedir otro.',MUCHOS:'Ya pediste 5 códigos hoy. Intenta mañana.',CORREO:'No se pudo mandar el correo. Intenta más tarde.',CODIGO:'Ese código no es. Revísalo en tu correo.',VENCIDO:'Ese código ya no sirve. Pide uno nuevo.',CORTA:'Usa solo números, de 4 a 10.',FACIL:'Esa es muy fácil de adivinar. Evita números iguales o seguidos.'};
+async function olvPost(o){const m=document.getElementById('lockError');try{const r=await(await fetch(SHEETS_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'claveolvido',...o})})).json();if(!r.success)m.textContent=OLV[r.error]||'No se pudo. Intenta de nuevo.';return r}catch(e){m.textContent='Sin conexión. Intenta de nuevo.';return{}}}
+document.getElementById('olvB').addEventListener('click',async e=>{const b=e.target,m=document.getElementById('lockError'),f=document.getElementById('olvF');b.disabled=true;m.textContent='Mandando el código…';const r=await olvPost({op:'pedir'});b.disabled=false;b.textContent='Mandar otro código';
+if(r.success){m.textContent='';document.getElementById('olvT').textContent='Te mandamos un código a '+r.a+'. Sirve por 15 minutos. Si no lo ves, busca en spam.'}else if(r.error!=='YA_ENVIADO'){return}else document.getElementById('olvT').textContent='Escribe el código que te llegó por correo.';f.hidden=false;document.getElementById('olvC').focus()});
+document.getElementById('olvF').addEventListener('submit',async e=>{e.preventDefault();const v=i=>document.getElementById(i).value.trim(),m=document.getElementById('lockError'),b=e.target.querySelector('.lock-btn');if(v('olvN')!==v('olvR')){m.textContent='Las dos contraseñas no son iguales.';return}b.disabled=true;m.textContent='Guardando…';const r=await olvPost({op:'usar',codigo:v('olvC'),nueva:v('olvN')});b.disabled=false;if(r.success){CLAVE=v('olvN');document.getElementById('lockInput').value=CLAVE;await tryUnlock()}});
 
 function showDashboard(){
 document.getElementById('lockScreen').style.display='none';
@@ -456,7 +466,7 @@ fetch(q('reviews')).then(r=>r.json()).catch(()=>null)
 ]);
 if(offRes&&Array.isArray(offRes.items)){daysOffMap={};offRes.items.forEach(i=>{daysOffMap[i.employee+'|'+i.date]=i.type;});daysOffOk=true;}
 const employees=cfgRes.employees||[];
-if(histRes.error==='ESPERA')throw new Error('Demasiados intentos con contraseñas equivocadas. Se abre solo en 3 horas.');
+if(histRes.error==='ESPERA')throw new Error('Demasiados intentos con contraseñas equivocadas. Se abre solo en 3 horas, o entra de nuevo con «Olvidé mi contraseña».');
 if(histRes.error==='CLAVE'){try{localStorage.removeItem('shinyPanelClave');}catch(e){}location.reload();return;}
 window.REVISADOS=revRes&&revRes.items||window.REVISADOS||[];window.SEMANAS=revRes&&revRes.weeks||window.SEMANAS||[];
 if(histRes.error)throw new Error(histRes.error);
